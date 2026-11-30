@@ -103,10 +103,16 @@ seis integrantes en caravana sobre una ruta. Acá entra la música, despacio (un
 con la app (tema claro, mapa satelital) y 12 clics: Inicio → *Viaje YA* → *Auto* → sube el teclado de Android
 y se escribe "Buen Pastor" con las teclas iluminándose (las sugerencias reales de Google) → sala de espera
 del viaje *El Viaje Final*, donde se unen los seis integrantes uno por clic, con sonido y un cartel grande a
-cada lado → *Arrancar viaje* con la ruta real en auto desde la UTN → el grupo llega al Buen Pastor y aparece
-"¡Lo logramos! Llegamos a nuestra meta" → la ruta se convierte en la M, sale del celular, el grupo la recorre
-y queda *MESH* con "Muchas gracias por su atención.". Desde ahí sigue sola: a los 5 segundos se va el texto,
-Mesh se achica hacia arriba y entran de a uno los agradecimientos (docentes, familias, amigos). El clic derecho vuelve un paso; un clic en medio de una animación la completa.
+cada lado → *Arrancar viaje* con la ruta real en auto desde la UTN, donde esperan los seis juntos → salen de a uno (Gon
+primero) y el grupo llega al Buen Pastor y aparece
+"¡Lo logramos! Llegamos a nuestra meta" → los seis vuelven rápido a la UTN, la ruta se convierte en la M
+(cada rueda aparece cuando llega su punta) y el grupo espera junto en la rueda de la salida → la M sale del
+celular y el grupo la recorre completa, saliendo de a uno (Gon primero) → queda *MESH* con "Muchas gracias por
+su atención.". Desde ahí sigue sola: a los 5 segundos se va el texto, Mesh sube (queda grande, arriba), entran
+los seis integrantes con su nombre, después "Gracias a nuestros docentes / familias / amigos" (el "Gracias" en
+color de acento) y la firma *El Viaje Final · Córdoba, diciembre de 2026 · UTN FRC*. Durante las preguntas la
+caravana sigue recorriendo la M, una sola a la vez (la próxima sale cuando se fue la anterior), y las ruedas
+giran despacio. El clic derecho vuelve un paso; un clic en medio de una animación la completa.
 La música (`cierre/finale.mp3`) sigue desde la invitación y sube de a poco con cada clic, hasta el 100 % en la
 M: cada subida dura unos 4 segundos, así no hay saltos aunque se hagan clics seguidos. En el final sigue
 sonando al 100 % (también durante las preguntas): se baja a mano con el volumen de la notebook. Se apaga al

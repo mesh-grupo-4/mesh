@@ -300,9 +300,11 @@ El viaje se llama *El Viaje Final*. Es la última pantalla.
 ▸ clic se une Manuel ▸ clic Pedro ▸ clic Joaco ▸ clic Franco ▸ clic Bauti (cada uno suena y aparece su cartel)
 ▸ clic *Arrancar viaje*: la ruta UTN → Buen Pastor y los seis en la UTN
 ▸ clic el grupo llega al Buen Pastor: "¡Lo logramos! Llegamos a nuestra meta · 6 de 6 en destino"
-▸ clic la ruta se convierte en la M, el grupo la recorre y queda *MESH* con "Muchas gracias por su atención."
-A partir de acá no se toca nada: a los 5 segundos se va el texto, Mesh se achica hacia arriba y entran solos,
-de a uno, "Gracias" · "A nuestros docentes" · "A nuestras familias" · "A nuestros amigos".
+▸ clic los seis vuelven a la UTN, la ruta se convierte en la M y el grupo la recorre desde la salida, de a uno;
+queda *MESH* con "Muchas gracias por su atención."
+A partir de acá no se toca nada: a los 5 segundos se va el texto, Mesh sube y entran solos, de a uno, los seis
+integrantes con su nombre; después "Gracias a nuestros docentes" · "Gracias a nuestras familias" · "Gracias a
+nuestros amigos" y la firma. La caravana sigue recorriendo la M durante las preguntas.
 (La música de fondo sube con cada clic hasta el 100 % y sigue sonando: se baja a mano con el volumen de la notebook.)
 Queda esta pantalla para las preguntas. Al terminar: `Ctrl+Alt+Q`, y la pantalla se funde a negro.
 

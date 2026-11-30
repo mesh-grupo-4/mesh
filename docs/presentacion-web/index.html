@@ -981,11 +981,13 @@
   .ci-inv-frase.paso:not(.visto) .marcador { background-size: 0% .085em; transition-delay: 0s; }
 
   #ci-gracias { position: absolute; left: 0; right: 0; top: 770px; text-align: center; font-size: 72px; font-weight: 700; letter-spacing: -0.03em; color: var(--text); opacity: 0; }
-  /* Agradecimientos: debajo de Mesh ya achicado. Cada línea la hace aparecer el JS. */
-  #ci-agradece { position: absolute; left: 0; right: 0; top: 520px; text-align: center; pointer-events: none; }
+  /* Final: Mesh arriba, los seis integrantes con su nombre y un "Gracias" en cada línea. Lo hace aparecer el JS. */
+  #ci-capa .ci-nombre { font-family: var(--font); font-size: 34px; font-weight: 600; fill: var(--text); text-anchor: middle; opacity: 0; }
+  #ci-agradece { position: absolute; left: 0; right: 0; top: 626px; text-align: center; pointer-events: none; }
   #ci-agradece > * { opacity: 0; }
-  #ci-agradece h3 { font-size: 92px; font-weight: 800; letter-spacing: -0.035em; color: var(--accent); margin-bottom: 34px; }
-  #ci-agradece p { font-size: 58px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.45; color: var(--text); }
+  #ci-agradece p { font-size: 60px; font-weight: 600; letter-spacing: -0.02em; line-height: 88px; color: var(--text); }
+  #ci-agradece b { font-weight: 800; color: var(--accent); }
+  #ci-firma { position: absolute; left: 0; right: 0; top: 1000px; text-align: center; font-size: 26px; font-weight: 500; letter-spacing: .08em; color: var(--text-mute); opacity: 0; pointer-events: none; }
 
   /* Teclado de Android (Gboard claro) en "¿A dónde van?" */
   .ci-teclado {
@@ -1688,18 +1690,20 @@
           <g id="ci-m">
             <g id="ci-cuerpo"><path id="ci-cuerpo-path"/></g>
             <g id="ci-ruedas"></g>
+            <!-- Final vivo: la caravana sigue recorriendo la M durante las preguntas -->
+            <g id="ci-vivo"></g>
           </g>
         </g>
         <g id="ci-marcas"></g>
       </svg>
       <div id="ci-gracias">Muchas gracias por su atención.</div>
-      <!-- Agradecimientos: entran solos, de a uno, cuando Mesh se achica hacia arriba. -->
+      <!-- Agradecimientos: entran solos, de a uno, después de los integrantes. -->
       <div id="ci-agradece">
-        <h3>Gracias</h3>
-        <p>A nuestros docentes</p>
-        <p>A nuestras familias</p>
-        <p>A nuestros amigos</p>
+        <p><b>Gracias</b> a nuestros docentes</p>
+        <p><b>Gracias</b> a nuestras familias</p>
+        <p><b>Gracias</b> a nuestros amigos</p>
       </div>
+      <div id="ci-firma">El Viaje Final · Córdoba, diciembre de 2026 · UTN FRC</div>
     </div>
 
     <!-- Música de fondo: sube de volumen con cada paso. -->
@@ -2826,9 +2830,13 @@
     c.style.transform = u >= 1 ? '' : `translateX(${(GRUPO[i].lado === 'izq' ? 1 : -1) * 26 * (1 - u)}px)`
   }
 
-  /** Un marcador por integrante, como MemberMarker.tsx: círculo con iniciales y anillo verde para "vos". */
+  /**
+   * Un marcador por integrante, como MemberMarker.tsx: círculo con iniciales y anillo verde para "vos".
+   * Se apilan al revés: cuando se superponen (esperando en la rueda de la M) queda arriba Gon, que sale primero.
+   */
   const marcas = GRUPO.map((m) => {
-    const g = nodo('g', { opacity: 0 }, $('ci-marcas'))
+    const g = nodo('g', { opacity: 0 })
+    $('ci-marcas').prepend(g)
     const onda = nodo('circle', { r: 1, fill: 'none', stroke: m.color, 'stroke-width': 4, opacity: 0 }, g)
     const anillo = m.yo ? nodo('circle', { r: 1, fill: 'none', stroke: '#15803d' }, g) : null
     const relleno = nodo('circle', { r: 1, fill: m.color }, g)
@@ -2856,7 +2864,7 @@
   const posCartel = (i) => [AVATAR_X[GRUPO[i].lado], FILAS_Y[GRUPO[i].fila]]
 
   // ---- Ruta del viaje en curso, en el escenario, remuestreada para la M -----
-  /** Distancias (dp) de cada integrante desde la UTN: Gon adelante, Bauti atrás. */
+  /** Separación (dp) entre integrantes en la caravana: Gon adelante, Bauti atrás. Al llegar se aprietan. */
   const EN_RUTA_DP = [125, 100, 75, 50, 25, 0]
   function rutaEnEscenario() {
     const pts = RUTA_LOCAL.map((p) => mapas.live.aEscenario(p))
@@ -2871,8 +2879,9 @@
     const f = (d - acum[i - 1]) / (acum[i] - acum[i - 1] || 1)
     return [lerp(pts[i - 1][0], pts[i][0], f), lerp(pts[i - 1][1], pts[i][1], f)]
   }
+  /** Al arrancar el viaje esperan todos juntos en la UTN (Gon arriba): salen de a uno al avanzar. */
   function posLive(i, ruta = rutaEnEscenario()) {
-    return puntoEnPolilinea(ruta, EN_RUTA_DP[i] * DP)
+    return puntoEnPolilinea(ruta, 0)
   }
   /** Al llegar quedan apretados contra el Buen Pastor, en el mismo orden (Gon en la meta). */
   const dLlegada = (i, ruta) => ruta.largo - (EN_RUTA_DP[0] - EN_RUTA_DP[i]) * DP * 0.32
@@ -2892,9 +2901,9 @@
   const LETRAS_Y = 236
   const LETRA_DURACION = 460
   const LETRAS = [
-    { d: 'M0 22 Q0 0 22 0 L283 0 Q305 0 305 22 L305 94 Q305 116 283 116 L182 116 Q170 116 170 128 L170 148 Q170 160 182 160 L268 160 Q290 160 290 182 L290 250 Q290 272 268 272 L182 272 Q170 272 170 284 L170 296 Q170 308 182 308 L290 308 Q312 308 312 330 L312 426 Q312 448 290 448 L22 448 Q0 448 0 426 Z', x: 886, ancho: 312, inicio: 1940 },
-    { d: 'M112 0 L315 0 Q335 0 335 20 L335 100 Q335 120 315 120 L190 120 A20 20 0 0 0 190 160 L268 160 C335 160 378 205 378 268 L378 335 C378 405 335 448 265 448 L72 448 Q52 448 52 428 L52 335 Q52 315 72 315 L205 315 A20 20 0 0 0 205 275 L108 275 C44 275 0 230 0 170 L0 108 C0 44 46 0 112 0 Z', x: 1206, ancho: 378, inicio: 1850 },
-    { d: 'M0 22 Q0 0 22 0 L143 0 Q165 0 165 22 L165 173 Q165 183 175 183 L220 183 Q230 183 230 173 L230 22 Q230 0 252 0 L373 0 Q395 0 395 22 L395 426 Q395 448 373 448 L252 448 Q230 448 230 426 L230 283 Q230 273 220 273 L175 273 Q165 273 165 283 L165 426 Q165 448 143 448 L22 448 Q0 448 0 426 Z', x: 1597, ancho: 395, inicio: 1780 },
+    { d: 'M0 22 Q0 0 22 0 L283 0 Q305 0 305 22 L305 94 Q305 116 283 116 L182 116 Q170 116 170 128 L170 148 Q170 160 182 160 L268 160 Q290 160 290 182 L290 250 Q290 272 268 272 L182 272 Q170 272 170 284 L170 296 Q170 308 182 308 L290 308 Q312 308 312 330 L312 426 Q312 448 290 448 L22 448 Q0 448 0 426 Z', x: 886, ancho: 312, inicio: 2470 },
+    { d: 'M112 0 L315 0 Q335 0 335 20 L335 100 Q335 120 315 120 L190 120 A20 20 0 0 0 190 160 L268 160 C335 160 378 205 378 268 L378 335 C378 405 335 448 265 448 L72 448 Q52 448 52 428 L52 335 Q52 315 72 315 L205 315 A20 20 0 0 0 205 275 L108 275 C44 275 0 230 0 170 L0 108 C0 44 46 0 112 0 Z', x: 1206, ancho: 378, inicio: 2380 },
+    { d: 'M0 22 Q0 0 22 0 L143 0 Q165 0 165 22 L165 173 Q165 183 175 183 L220 183 Q230 183 230 173 L230 22 Q230 0 252 0 L373 0 Q395 0 395 22 L395 426 Q395 448 373 448 L252 448 Q230 448 230 426 L230 283 Q230 273 220 273 L175 273 Q165 273 165 283 L165 426 Q165 448 143 448 L22 448 Q0 448 0 426 Z', x: 1597, ancho: 395, inicio: 2310 },
   ]
   const RUTA_LARGO = 1760.2
   const RUTA_PASO = 12
@@ -2915,12 +2924,14 @@
     return [c1, v, c2].map((i) => i * RUTA_PASO)
   })()
 
-  // Línea de tiempo de la entrada (ms de la app). Igual que IntroMesh, pero el grupo ya
-  // arranca sobre la M (viene del mapa), así que el recorrido dura menos y todo se corre 500 ms.
-  const RECORRIDO_FIN = 1500
-  const SALIDA_INICIO = 1580
-  const SALIDA_FIN = 2180
-  const ACHICA_INICIO = 1620
+  // Línea de tiempo de la entrada (ms de la app). Igual que IntroMesh, pero el grupo espera junto en la
+  // rueda de la salida y hace la M completa (RUTA_LARGO + SEPARACION_MAXIMA): a la misma velocidad, el
+  // recorrido dura 530 ms más y todo lo que sigue se corre esos 530 ms.
+  const DESFASE_SALIDA = 530
+  const RECORRIDO_FIN = 1500 + DESFASE_SALIDA
+  const SALIDA_INICIO = 1580 + DESFASE_SALIDA
+  const SALIDA_FIN = 2180 + DESFASE_SALIDA
+  const ACHICA_INICIO = 1620 + DESFASE_SALIDA
   const FIN_LETRAS = Math.max(...LETRAS.map((l) => l.inicio + LETRA_DURACION))
   const FIN = Math.max(SALIDA_INICIO + 800, FIN_LETRAS)
 
@@ -2943,10 +2954,9 @@
   const ESCALA_CELU = 350 / M_CAJA.ancho / ESCENA_K
   /** Avatar de los integrantes sobre la M, en unidades del logo (26 dp con la M grande). */
   const MARCADOR_R = 13 / ESCALA_INICIAL
-  /** Lugar de cada uno sobre la cinta al terminar de formarse la M: Gon adelante. */
+  /** Distancia de cada uno detrás de Gon al recorrer la M (unidades del logo): salen de a uno de la rueda. */
   const SEPARACION = [0, 124, 246, 372, 500, 624]
   const SEPARACION_MAXIMA = 624
-  const BASE_M = SEPARACION.map((s) => SEPARACION_MAXIMA - s)
 
   const avanceC = avance
   const salidaM = (u) => (u < 0.72 ? 1.035 * suave(u / 0.72) : 1.035 - 0.035 * suave((u - 0.72) / 0.28))
@@ -2957,8 +2967,8 @@
   }
   const centroM = (t) => X_INICIAL + (X_FINAL - X_INICIAL) * salidaM(avanceC(t, SALIDA_INICIO, SALIDA_FIN))
   const escalaM = (t) => ESCALA_INICIAL + (ESCALA_FINAL - ESCALA_INICIAL) * suave(avanceC(t, ACHICA_INICIO, SALIDA_FIN))
-  /** Cabeza del grupo sobre la cinta: arranca donde quedó Gon y llega al final con Bauti. */
-  const cabeza = (t) => SEPARACION_MAXIMA + (0.5 - 0.5 * Math.cos(Math.PI * avanceC(t, 0, RECORRIDO_FIN))) * RUTA_LARGO
+  /** Cabeza del grupo sobre la cinta: Gon sale de la rueda de la salida y termina cuando Bauti llega al final. */
+  const cabeza = (t) => (0.5 - 0.5 * Math.cos(Math.PI * avanceC(t, 0, RECORRIDO_FIN))) * (RUTA_LARGO + SEPARACION_MAXIMA)
   function puntoM(distancia) {
     const ultimo = N_M - 1
     const i = Math.min(ultimo - 0.001, Math.max(0, distancia / RUTA_PASO))
@@ -3031,7 +3041,8 @@
     })
     pintarLetras(t)
     GRUPO.forEach((_, i) => {
-      const pos = cabeza(t) - SEPARACION[i]
+      // Los que todavía no salieron esperan en la rueda de la salida.
+      const pos = Math.max(0, cabeza(t) - SEPARACION[i])
       if (pos >= RUTA_LARGO) { marcas[i].g.setAttribute('opacity', 0); return }
       const centro = puntoM(pos), atras = puntoM(pos - 3), adelante = puntoM(pos + 3)
       const nx = -(adelante[1] - atras[1]), ny = adelante[0] - atras[0]
@@ -3114,6 +3125,11 @@
     $('ci-gracias').style.opacity = 0
     $('ci-gracias').style.transform = ''
     agradecimientos.forEach((el) => { el.style.opacity = final ? 1 : 0; el.style.transform = '' })
+    // Final: los seis con su nombre, la firma y la caravana que sigue recorriendo la M.
+    pararVivo()
+    GRUPO.forEach((_, i) => { if (final) pintarIntegrante(i, 1); else nombres[i].style.opacity = 0 })
+    firma.style.opacity = final ? 1 : 0
+    if (final) arrancarVivo()
   }
 
   // --- Llegada y agradecimientos --------------------------------------------
@@ -3131,7 +3147,9 @@
   }
   /** Mesh se achica y sube para dejarle lugar a los agradecimientos (u: 0 al centro, 1 arriba). */
   const ESCENA_CENTRO = { x: ESCENA_X0, y: ESCENA_Y0, s: ESCENA_K }
-  const ESCENA_ARRIBA = { s: 2.7, y: 30 }
+  // Arriba, Mesh queda grande (725 px de ancho) con el centro a 205 px: deja lugar a los integrantes.
+  const ESCENA_ARRIBA = { s: 3.07 }
+  ESCENA_ARRIBA.y = 205 - ESCENA_CENTRO_Y * ESCENA_ARRIBA.s
   ESCENA_ARRIBA.x = 960 - 180 * ESCENA_ARRIBA.s
   function pintarSubida(u) {
     const x = lerp(ESCENA_CENTRO.x, ESCENA_ARRIBA.x, u)
@@ -3140,6 +3158,58 @@
     escena.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${s.toFixed(4)})`)
   }
   const agradecimientos = [...$('ci-agradece').children]
+  const firma = $('ci-firma')
+
+  // --- Final: los seis integrantes con su nombre, debajo de Mesh ---------------
+  const FILA = { y: 445, r: 50, paso: 235 }
+  const posIntegrante = (i) => [960 + (i - (GRUPO.length - 1) / 2) * FILA.paso, FILA.y]
+  const nombres = GRUPO.map((m, i) => {
+    const t = nodo('text', { class: 'ci-nombre', x: posIntegrante(i)[0], y: FILA.y + FILA.r + 44 }, $('ci-capa'))
+    t.textContent = m.nombre.split(' ')[0]
+    return t
+  })
+  /** u = 0: no está; 1: en su lugar. Entra con un pequeño rebote y el nombre aparece después. */
+  function pintarIntegrante(i, u) {
+    const [x, y] = posIntegrante(i)
+    const r = u <= 0 ? 0 : u < 0.7 ? FILA.r * 1.12 * salidaSuave(u / 0.7) : FILA.r * (1.12 - 0.12 * suave((u - 0.7) / 0.3))
+    pintarMarca(i, x, y, r, u > 0 ? 1 : 0)
+    nombres[i].style.opacity = avance(u, 0.3, 1)
+  }
+
+  // --- Final vivo: durante las preguntas, la caravana sigue recorriendo la M -----
+  // Una sola caravana a la vez: entra por la rueda izquierda, sale por la derecha y la próxima
+  // arranca recién cuando se fue la última, después de una pausa. Las ruedas giran despacio.
+  const VIVO_R = 26
+  const VUELTA_VIVO_MS = 14000
+  const PAUSA_VIVO_MS = 2500
+  const vivos = GRUPO.map((m) => nodo('circle', { r: VIVO_R, fill: m.color, stroke: '#fff', 'stroke-width': 4, opacity: 0 }, $('ci-vivo')))
+  let vivoId = 0
+  function pararVivo() {
+    vivoId++
+    vivos.forEach((c) => c.setAttribute('opacity', 0))
+  }
+  function arrancarVivo() {
+    const id = ++vivoId
+    const t0 = performance.now()
+    const cuadro = (ahora) => {
+      if (id !== vivoId) return
+      const ms = ahora - t0
+      const aparece = avance(ms, 0, 1000)
+      const cab = ((ms % (VUELTA_VIVO_MS + PAUSA_VIVO_MS)) / VUELTA_VIVO_MS) * (RUTA_LARGO + SEPARACION_MAXIMA)
+      vivos.forEach((c, i) => {
+        const pos = cab - SEPARACION[i]
+        if (pos <= 0 || pos >= RUTA_LARGO) { c.setAttribute('opacity', 0); return }
+        const [x, y] = puntoM(pos)
+        c.setAttribute('cx', x)
+        c.setAttribute('cy', y)
+        c.setAttribute('r', VIVO_R * Math.min(1, pos / 80, (RUTA_LARGO - pos) / 80))
+        c.setAttribute('opacity', aparece)
+      })
+      pintarRuedas({ rayos: aparece, giro: -ms * 0.03 })
+      requestAnimationFrame(cuadro)
+    }
+    requestAnimationFrame(cuadro)
+  }
   /** Llegaron todos: tres notas que suben y un acorde. */
   function sonidoLlegada() {
     ;[523.25, 659.25, 783.99].forEach((f, i) => nota(f, i * 0.1, 0.5, 0.13))
@@ -3227,7 +3297,7 @@
       await esperar(250)
       await entrarCartel(0)
     },
-    // Arrancar viaje → mapa con la ruta; los carteles vuelan a la UTN
+    // Arrancar viaje → mapa con la ruta; los carteles vuelan a la UTN y esperan ahí, juntos
     10: async () => {
       await tocar($('ci-arrancar'))
       const r = mapas.live.ruta
@@ -3255,13 +3325,16 @@
     // El grupo llega al Buen Pastor: "¡Lo logramos!"
     11: async () => {
       const ruta = rutaEnEscenario()
-      await tween(3200, (u) => {
+      // Salen de la UTN de a uno (Gon primero) y llegan apretados contra el Buen Pastor.
+      const DEMORA = 0.06
+      const tramoDe = (i, lineal) => suave(avance(lineal, i * DEMORA, i * DEMORA + 1 - (GRUPO.length - 1) * DEMORA))
+      await tween(3600, (_, lineal) => {
         GRUPO.forEach((_, i) => {
-          const [x, y] = puntoEnPolilinea(ruta, lerp(EN_RUTA_DP[i] * DP, dLlegada(i, ruta), u))
+          const [x, y] = puntoEnPolilinea(ruta, tramoDe(i, lineal) * dLlegada(i, ruta))
           pintarMarca(i, x, y, R_LIVE)
         })
-        pintarPanel(u)
-      })
+        pintarPanel(tramoDe(0, lineal))
+      }, (u) => u)
       await esperar(250)
       sonidoLlegada()
       await tween(520, (u, lineal) => {
@@ -3278,24 +3351,41 @@
       for (let i = 0; i < N_M; i++) desde.push(puntoEnPolilinea(ruta, (ruta.largo * i) / (N_M - 1)))
       const hasta = []
       for (let i = 0; i < N_M; i++) hasta.push(logoAEscenario([RUTA_M[i * 2], RUTA_M[i * 2 + 1]], X_INICIAL, ESCALA_CELU))
-      // El grupo arranca desde donde llegó, contra el Buen Pastor.
-      const fDesde = GRUPO.map((_, i) => dLlegada(i, ruta) / ruta.largo)
-      const fHasta = BASE_M.map((p) => p / RUTA_LARGO)
       const rDesde = R_LIVE, rHasta = MARCADOR_R * ESCALA_CELU * ESCENA_K
       const anchoM = 133 * ESCALA_CELU * ESCENA_K
 
-      // 1) La interfaz se va y la pantalla queda oscura, como la intro de la app.
+      // 1) La interfaz se va y la pantalla queda oscura, como la intro de la app. Mientras, el grupo
+      //    vuelve rápido a la UTN, de a uno y con un saltito: la M la van a recorrer desde la salida.
       mapas.live.ruta.style.opacity = 0
       linea.setAttribute('opacity', 1)
       linea.setAttribute('stroke', RUTA_COLOR)
       linea.setAttribute('stroke-width', 5 * DP * mapas.live.escala() / mapas.live.escala())
       linea.setAttribute('d', 'M' + desde.map((p) => p.join(' ')).join('L'))
-      await tween(600, (u) => {
+      const llegaron = GRUPO.map((_, i) => posLlegada(i, ruta))
+      const VUELTA_MS = 1150
+      await tween(VUELTA_MS, (_, lineal) => {
+        const ms = lineal * VUELTA_MS
+        const u = suave(avance(ms, 0, 600))
         $('ci-live-cab').style.opacity = 1 - u
         $('ci-live-panel').style.opacity = 1 - u
         capaLlegada.style.opacity = 1 - u
         $('ci-oscuro').style.opacity = u * 0.92
-      })
+        GRUPO.forEach((_, i) => {
+          const w = suave(avance(ms, 100 + i * 60, 800 + i * 60))
+          const [x0, y0] = llegaron[i]
+          pintarMarca(i, lerp(x0, desde[0][0], w), lerp(y0, desde[0][1], w) - Math.sin(Math.PI * w) * 70, R_LIVE)
+        })
+      }, (u) => u)
+
+      // La M de verdad queda armada pero invisible a escala del celular: sus ruedas aparecen
+      // mientras la ruta se transforma, cada una cuando llega su punta.
+      escena.setAttribute('opacity', 1)
+      ubicarM(X_INICIAL, ESCALA_CELU)
+      pintarLetras(0)
+      $('ci-cuerpo').setAttribute('opacity', 0)
+      const escalaRueda = (i, e) => ruedas[i].g.setAttribute('transform', `translate(${ruedas[i].cx} ${ruedas[i].cy}) scale(${Math.max(0.001, e)})`)
+      const popRueda = (u) => salidaSuave(u) * (1 + 0.15 * Math.sin(Math.PI * u))
+      escalaRueda(0, 0); escalaRueda(1, 0)
 
       // 2) Cada punto de la ruta viaja a su lugar en la M (empieza por la UTN).
       const color = (u) => {
@@ -3313,26 +3403,19 @@
         linea.setAttribute('stroke-width', lerp(6, anchoM, suave(avance(lineal, 0.45, 1))))
         linea.setAttribute('stroke', color(suave(avance(lineal, 0.2, 0.8))))
         $('ci-oscuro').style.opacity = 0.92 + 0.08 * g
-        const tramo = { pts, acum: [0], largo: 0 }
-        for (let i = 1; i < pts.length; i++) tramo.acum.push(tramo.acum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]))
-        tramo.largo = tramo.acum[tramo.acum.length - 1]
-        GRUPO.forEach((_, i) => {
-          const [x, y] = puntoEnPolilinea(tramo, lerp(fDesde[i], fHasta[i], g) * tramo.largo)
-          pintarMarca(i, x, y, lerp(rDesde, rHasta, g))
-        })
+        // Las ruedas: la de la UTN cuando llega esa punta, la del Buen Pastor al final.
+        escalaRueda(0, popRueda(avance(lineal, 0.55, 0.78)))
+        escalaRueda(1, popRueda(avance(lineal, 0.85, 1)))
+        // El grupo espera junto en la salida, que termina siendo la rueda izquierda.
+        GRUPO.forEach((_, i) => pintarMarca(i, pts[0][0], pts[0][1], lerp(rDesde, rHasta, g)))
       }, (u) => u)
 
-      // 3) Aparece la M de verdad (cuerpo y ruedas) y la línea se funde.
-      escena.setAttribute('opacity', 1)
-      ubicarM(X_INICIAL, ESCALA_CELU)
-      pintarLetras(0)
-      pintarRuedas({ escala: 0 })
-      $('ci-cuerpo').setAttribute('opacity', 0)
+      // 3) Aparece el cuerpo de la M y la línea se funde (las ruedas ya están).
+      pintarRuedas({ escala: 1 })
       sonidoFormada()
       await tween(450, (u) => {
         $('ci-cuerpo').setAttribute('opacity', u)
         linea.setAttribute('opacity', 1 - u)
-        pintarRuedas({ escala: salidaSuave(u) * (1 + 0.15 * Math.sin(Math.PI * u)) })
       })
       linea.setAttribute('opacity', 0)
 
@@ -3342,10 +3425,8 @@
         ubicarM(X_INICIAL, esc)
         celu.style.opacity = 1 - u
         celu.style.transform = `scale(${1 + 0.06 * u})`
-        GRUPO.forEach((_, i) => {
-          const [x, y] = logoAEscenario(puntoM(BASE_M[i]), X_INICIAL, esc)
-          pintarMarca(i, x, y, MARCADOR_R * esc * ESCENA_K)
-        })
+        const [x, y] = logoAEscenario(puntoM(0), X_INICIAL, esc)
+        GRUPO.forEach((_, i) => pintarMarca(i, x, y, MARCADOR_R * esc * ESCENA_K))
       })
       celu.style.opacity = 0
 
@@ -3353,7 +3434,7 @@
       let sonoLogo = false
       const recorrido = crearSonidoRecorrido()
       let recorridoTermino = false
-      const posAnterior = GRUPO.map((_, i) => BASE_M[i])
+      const posAnterior = GRUPO.map(() => 0)
       try {
         await tween(FIN * LENTO, (_, lineal) => {
           const t = lineal * FIN
@@ -3392,14 +3473,25 @@
       })
       await tween(1500, (u) => pintarSubida(u))
 
-      // 8) Entran los agradecimientos, de a uno.
+      // 8) Entran los seis integrantes, de a uno, con su nombre.
+      for (let i = 0; i < GRUPO.length; i++) {
+        enParalelo(tween(450, (_, lineal) => pintarIntegrante(i, lineal), (u) => u))
+        await esperar(150)
+      }
+      await esperar(600)
+
+      // 9) Un "Gracias" por línea, de a una.
       for (const el of agradecimientos) {
         enParalelo(tween(800, (u) => {
           el.style.opacity = u
           el.style.transform = `translateY(${(1 - u) * 20}px)`
         }, salidaSuave))
-        await esperar(el.tagName === 'H3' ? 1200 : 1000)
+        await esperar(900)
       }
+
+      // 10) La firma, y la caravana vuelve a recorrer la M durante las preguntas.
+      enParalelo(tween(900, (u) => { firma.style.opacity = u }))
+      arrancarVivo()
     },
   }
   // 5 a 9: se une uno más por clic.
@@ -3466,7 +3558,7 @@
   // Al entrar a la pantalla (desde otra), se muestra el estado sin animar.
   new MutationObserver(() => {
     if (seccionCierre.classList.contains('activa')) { reentrada = true; programar() }
-    else { corrida++; silenciar(); musicaFueraDelViaje() }
+    else { corrida++; pararVivo(); silenciar(); musicaFueraDelViaje() }
   }).observe(seccionCierre, { attributes: true, attributeFilter: ['class'] })
   aplicar(objetivo)
 })()
