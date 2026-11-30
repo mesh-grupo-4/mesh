@@ -12,8 +12,8 @@
   docs/presentacion/espejar-celulares.ps1 con los celulares espejados encima.
 
   Controles (pensados para irse pasando el mouse entre presentadores):
-    Clic derecho ........ avanzar (o mostrar el próximo punto de la pantalla)
-    Clic izquierdo ...... retroceder
+    Clic izquierdo ...... avanzar (o mostrar el próximo punto de la pantalla)
+    Clic derecho ........ retroceder
     Flechas / PageUp / PageDown / Espacio: lo mismo con teclado o con un puntero de presentación
     F ................... pantalla completa
     T ................... mostrar u ocultar el cronómetro (arranca con el primer avance)
@@ -28,7 +28,7 @@
     data-celulares          pantalla de demo: se ven los dos celulares espejados (ver más abajo)
     data-celulares="izq"    pantalla de demo con un solo celular, centrado: el de la izquierda
                             (el líder) o, con "der", el de la derecha
-    class="paso"            elementos que aparecen de a uno con cada clic derecho
+    class="paso"            elementos que aparecen de a uno con cada clic izquierdo
     data-evento="x"         en un paso: al verse, la pantalla suma la clase ev-x (y .ev-x se muestra)
     <video class="fondo">   video de fondo: arranca al entrar, se frena al salir.
                             data-velocidad="0.7" = cámara lenta (1 = velocidad normal)
@@ -136,7 +136,7 @@
     pointer-events: none;
   }
 
-  /* Puntos que aparecen con cada clic derecho */
+  /* Puntos que aparecen con cada clic izquierdo */
   .paso { opacity: 0; transform: translateY(calc(var(--u) * 1.4)); transition: opacity .55s ease, transform .55s cubic-bezier(.2, .7, .3, 1); }
   .paso.visto { opacity: 1; transform: none; }
 

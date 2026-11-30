@@ -17,8 +17,8 @@ Pensados para irse pasando el mouse entre presentadores.
 
 | Acción | Qué hace |
 |---|---|
-| **Clic derecho** | Avanzar. Si la pantalla tiene puntos que aparecen de a uno, muestra el siguiente |
-| **Clic izquierdo** | Retroceder |
+| **Clic izquierdo** | Avanzar. Si la pantalla tiene puntos que aparecen de a uno, muestra el siguiente |
+| **Clic derecho** | Retroceder |
 | → / Espacio / PageDown | Avanzar (sirve con un puntero de presentación) |
 | ← / PageUp | Retroceder |
 | F | Pantalla completa |
@@ -50,7 +50,7 @@ Gestión de Sprint) y de la defensa técnica.
 
 Las pantallas de demo (`data-celulares`) dejan el centro libre para los dos celulares, con las etiquetas
 *Líder* / *Participante* y el indicador "en vivo", igual que `docs/presentacion/escenario.html`. A la
-izquierda va el guion del flujo (cada clic derecho enciende el paso siguiente) y a la derecha una nota
+izquierda va el guion del flujo (cada clic izquierdo enciende el paso siguiente) y a la derecha una nota
 técnica.
 
 - En esas pantallas el título de la página pasa a *Mesh · Defensa · Celulares*. El script de espejado
@@ -75,7 +75,7 @@ técnica.
   las dos pantallas de la app (Manu, líder; Bauti, participante) donde irían los espejos, sobre el escenario
   de la demo (halos, etiquetas y la línea "en vivo"). Son 7 partes (alerta con ubicación, parada y cerca mío,
   desvío del grupo, desvío individual, atraso, posible incidente, métricas y gastos), cada una con una foto
-  y un clip, salvo la última, que es solo foto. Cada clic derecho avanza una: el paso del guion muestra la
+  y un clip, salvo la última, que es solo foto. Cada clic izquierdo avanza una: el paso del guion muestra la
   foto y el `.paso.sub` escondido adentro, el clip. La página le manda `postMessage({ mesh: 'ir', n })` al
   video. Se carga al entrar y se descarga al salir. Abierto solo, sin `?embebido`, el archivo sigue siendo
   la presentación de los dos celulares con su marco, nombres y carteles.
@@ -93,7 +93,7 @@ del viaje *El Viaje Final*, donde se unen los seis integrantes uno por clic, con
 cada lado → *Arrancar viaje* con la ruta real en auto desde la UTN → el grupo llega al Buen Pastor y aparece
 "¡Lo logramos! Llegamos a nuestra meta" → la ruta se convierte en la M, sale del celular, el grupo la recorre
 y queda *MESH* con "Muchas gracias por su atención.". Desde ahí sigue sola: a los 5 segundos se va el texto,
-Mesh se achica hacia arriba y entran de a uno los agradecimientos (docentes, familias, amigos). El clic izquierdo vuelve un paso; un clic en medio de una animación la completa.
+Mesh se achica hacia arriba y entran de a uno los agradecimientos (docentes, familias, amigos). El clic derecho vuelve un paso; un clic en medio de una animación la completa.
 La música (`cierre/finale.mp3`) sigue desde la invitación y sube de a poco con cada clic, hasta el 100 % en la
 M: cada subida dura unos 4 segundos, así no hay saltos aunque se hagan clics seguidos. En el final sigue
 sonando al 100 % (también durante las preguntas): se baja a mano con el volumen de la notebook. Se apaga al
@@ -128,7 +128,7 @@ Cada pantalla es un `<section class="slide">` dentro de `index.html`. Para sumar
 
 - `data-seccion="..."`: nombre de la parte; se ve abajo a la izquierda.
 - `data-quien="..."`: quién la presenta (opcional). Si se completa, aparece al lado de la sección.
-- `class="paso"`: ese elemento aparece recién con el próximo clic derecho.
+- `class="paso"`: ese elemento aparece recién con el próximo clic izquierdo.
 - `data-celulares`: pantalla de demo con los dos celulares; `data-celulares="izq"` o `"der"`, con uno solo
   (ver arriba). Copiar una de las existentes y cambiar guion y nota.
 - Video de fondo: `<video class="fondo" src="videos/archivo.mp4" muted loop playsinline preload="auto" data-velocidad="0.7">`

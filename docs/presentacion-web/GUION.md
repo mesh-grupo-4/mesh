@@ -4,7 +4,7 @@ Guion para las 29 pantallas de `index.html`. Duración objetivo: **36 minutos**,
 
 - **Lo que va entre comillas se dice.** No hay que leerlo: es la idea y el tono. Mejor decirlo con
   palabras propias que recitarlo.
-- **▸ clic** marca cada clic derecho. Si la pantalla tiene puntos que aparecen de a uno, cada clic
+- **▸ clic** marca cada clic izquierdo (el que avanza). Si la pantalla tiene puntos que aparecen de a uno, cada clic
   muestra el siguiente; con el último, el próximo clic pasa de pantalla.
 - La pantalla dice poco a propósito: **el detalle lo pone quien habla.** Por eso abajo hay números y
   datos que ya no están escritos en las diapositivas.
