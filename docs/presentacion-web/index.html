@@ -1889,7 +1889,8 @@
     const conCelulares = pideCelulares(s)
     const solo = conCelulares ? ladoSolo(s) : ''
     // Demo grabada con un solo celular (.video-paso): mismo escenario y etiqueta que un celular espejado.
-    const videoUno = !!s.querySelector('.video-paso')
+    // Solo mientras el video se ve: al entrar ("siempre") o desde su paso (ev-video); antes va el celular en vivo.
+    const videoUno = !!s.querySelector('.video-paso.siempre') || (s.classList.contains('ev-video') && !!s.querySelector('.video-paso'))
     // En la demo grabada de dos celulares, el último paso visto dice si se ve una foto o un clip (.paso.sub).
     const vistos = s.querySelector('.video-celulares') ? pasos(s).filter((p) => p.classList.contains('visto')) : []
     document.body.classList.toggle('en-clip', vistos.length > 0 && vistos[vistos.length - 1].classList.contains('sub'))
