@@ -70,7 +70,7 @@ de ahí a la barra de tareas una vez, para tenerlo a mano.
 |---|---|
 | `Ctrl+Alt+M` | Volver a la presentación, con los celulares si la pantalla es de demo (también: doble clic en el ícono) |
 | `Ctrl+Alt+R` | Reconectar los dos espejos |
-| `Ctrl+Alt+I` | Invertir lados (si quedaron al revés de los roles) |
+| `Ctrl+Alt+I` | Invertir lados (si quedaron al revés de los roles). Un Xiaomi ya arranca solo a la izquierda (Líder), que es el que muestran las pantallas con un solo celular |
 | `Ctrl+Alt+C` | Mostrar u ocultar la consola, con los mensajes del script |
 | `Ctrl+Alt+1` | Quitar el celular de la izquierda (para seguir con uno solo). Otra vez: lo vuelve a conectar |
 | `Ctrl+Alt+2` | Lo mismo con el celular de la derecha |
@@ -228,7 +228,7 @@ Acepta `?lento=3.5&espera=1.5`.
 - [ ] Rotación automática apagada, brillo al máximo, tamaño de fuente del sistema por defecto.
 - [ ] Cerrar el resto de las apps y borrar notificaciones viejas de la barra.
 - [ ] Mesh con el **mismo tema** (claro u oscuro) en los dos celulares, para que se vean parejos.
-- [ ] Sesión iniciada en Mesh en cada teléfono con la cuenta de su rol: el líder a la izquierda (`lucia@demo.mesh`), el participante a la derecha (`martin@demo.mesh` o `sofia@demo.mesh`).
+- [ ] Sesión iniciada en Mesh en cada teléfono con la cuenta de su rol: el líder a la izquierda, en el Xiaomi (`lucia@demo.mesh`), el participante a la derecha (`martin@demo.mesh` o `sofia@demo.mesh`).
 - [ ] Ubicación activada y permiso de ubicación de Mesh en *Permitir siempre*.
 - [ ] Datos móviles como respaldo del WiFi de la facultad.
 - [ ] Notebook: notificaciones de Windows silenciadas (*No molestar*), cargador enchufado, escala de pantalla sin tocar entre el ensayo y la presentación.

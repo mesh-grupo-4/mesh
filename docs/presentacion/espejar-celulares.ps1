@@ -643,6 +643,15 @@ if ($listos.Count -gt 2) {
   Write-Host "  Hay $($listos.Count) celulares; uso los dos primeros. Elegí otros con -Serials." -ForegroundColor Yellow
   $listos = $listos[0..1]
 }
+# El orden de adb depende de cómo se conectó cada uno: el Xiaomi va siempre a la
+# izquierda (Líder), que es el que muestran las pantallas con un solo celular.
+# Se mira la marca porque el modelo es un código. Con -Serials manda ese orden.
+function Es-Xiaomi([string]$serial) {
+  return "$(Adb -s $serial shell getprop ro.product.manufacturer | Select-Object -First 1)".Trim() -match 'xiaomi'
+}
+if (-not $Serials -and $listos.Count -eq 2 -and -not (Es-Xiaomi $listos[0]) -and (Es-Xiaomi $listos[1])) {
+  $listos = @($listos[1], $listos[0])
+}
 if ($Invertir -and $listos.Count -eq 2) { $listos = @($listos[1], $listos[0]) }
 
 function Medir-Celular([string]$serial) {
