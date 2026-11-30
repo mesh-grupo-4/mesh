@@ -71,8 +71,8 @@ if ($Zona) { $Wifi = $true }
 # --- Layout compartido con escenario.html (fracciones de la pantalla) --------
 # Ojo: PowerShell no distingue mayúsculas en variables. Ningún otro nombre de
 # variable puede coincidir con estas constantes.
-$FRACCION_ARRIBA = 0.13          # borde superior de los celulares
-$FRACCION_ALTO = 0.74            # alto de los celulares
+$FRACCION_ARRIBA = 0.115         # borde superior de los celulares
+$FRACCION_ALTO = 0.85            # alto de los celulares (los nombres van al costado, no abajo)
 $CENTROS_DOS = @(0.30, 0.70)
 $CENTROS_UNO = @(0.50)
 
@@ -714,7 +714,7 @@ function Lanzar-Espejo($v) {
     '--disable-screensaver', '--screen-off-timeout=1800',
     '--max-fps=60'
   )
-  # En pantalla cada celular ocupa ~0,74 del alto (unos 890 px en 1200): con 1024
+  # En pantalla cada celular ocupa ~0,85 del alto (unos 1020 px en 1200): con 1024
   # no se pierde nada visible y se manda la mitad. Por el hotspot de un celular el
   # video del otro cruza el aire dos veces, así que conviene.
   if ($Liviano) { $argsScrcpy += '--max-size=1024', '--video-bit-rate=4M' }

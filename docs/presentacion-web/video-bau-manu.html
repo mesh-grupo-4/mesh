@@ -36,14 +36,19 @@ body{cursor:pointer;user-select:none}
 .hide{opacity:0!important}
 #fade{position:fixed;inset:0;background:var(--bg);opacity:1;transition:opacity .22s;pointer-events:none;z-index:8}
 #carga{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:var(--tx2);font-size:15px;z-index:9}
-/* Embebido en la presentación (?embebido): solo las pantallas de la app, sin marco, nombres, título ni carteles;
-   la presentación pone su propio escenario detrás y avanza con postMessage({ mesh: 'ir', n }). */
+/* Embebido en la presentación (?embebido): las pantallas de la app y, entre las dos, qué pasa de un celular al otro;
+   sin marco, nombres, título ni puntos: la presentación pone su propio escenario detrás y avanza con
+   postMessage({ mesh: 'ir', n }). */
 html.emb,html.emb body{background:transparent!important}
 html.emb body{cursor:default}
-html.emb #tit,html.emb .lbl,html.emb #ev,html.emb #dots,html.emb #fade,html.emb #carga{display:none!important}
+html.emb #tit,html.emb .lbl,html.emb #dots,html.emb #fade,html.emb #carga{display:none!important}
 html.emb .bez{width:412px;height:915px;padding:0;border-radius:40px;background:#000;box-shadow:none}
 html.emb .bez iframe{transition:opacity .22s}
 html.emb.fundido .bez iframe{opacity:0}
+/* De lejos: el cartel del medio en proporción a la pantalla. */
+html.emb .evc{gap:1.2vh}
+html.emb .evc .dir{font-size:1.5vh;letter-spacing:.1em}
+html.emb .evc .tx{font-size:2.4vh;padding:1.1vh 1.7vh;border-radius:1.3vh}
 </style></head>
 <body>
 <div id="stage">
@@ -71,7 +76,7 @@ const QS = new URLSearchParams(location.search)
 const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch { return null } }
 const W = { lider: null, part: null }
 let CAPS = [], SLIDES = [], IDX = 0, PLAY = false, SEEK = false, POSE = false, GEN = 0
-/* Embebido en index.html (pantalla 21): ?embebido&arriba=0.13&alto=0.74&c=0.30,0.70 ubica cada pantalla donde
+/* Embebido en index.html (pantalla 21): ?embebido&arriba=0.115&alto=0.85&c=0.30,0.70 ubica cada pantalla donde
    irían los espejos de los celulares. La presentación avanza con postMessage({ mesh: 'ir', n }) (n: diapositiva, desde 0). */
 const EMB = QS.has('embebido')
 if (EMB) document.documentElement.classList.add('emb', 'fundido')
@@ -90,10 +95,14 @@ function fit() {
   if (EMB) {
     const num = (k, d) => { const v = parseFloat(QS.get(k)); return Number.isFinite(v) ? v : d }
     const cs = (QS.get('c') || '0.30,0.70').split(',').map(Number)
-    const h = vh * num('alto', 0.74), sc = h / 915, w = 412 * sc
+    const h = vh * num('alto', 0.85), sc = h / 915, w = 412 * sc
     ;[['#colL', cs[0]], ['#colP', cs[1]]].forEach(([id, c]) => {
-      const col = $(id); col.style.left = (vw * c - w / 2) + 'px'; col.style.top = vh * num('arriba', 0.13) + 'px'; col.style.transform = `scale(${sc})`
+      const col = $(id); col.style.left = (vw * c - w / 2) + 'px'; col.style.top = vh * num('arriba', 0.115) + 'px'; col.style.transform = `scale(${sc})`
     })
+    // Cartel del medio: en el hueco entre las dos pantallas, con la línea a media altura.
+    const ev = $('#ev'), m = vh * 0.03
+    ev.style.left = (vw * cs[0] + w / 2 + m) + 'px'; ev.style.width = (vw * (cs[1] - cs[0]) - w - 2 * m) + 'px'
+    ev.style.top = (vh * (num('arriba', 0.115) + num('alto', 0.85) / 2) - vh * 0.032) + 'px'
     return
   }
   const top = 82, bot = 26

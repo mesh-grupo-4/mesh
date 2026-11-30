@@ -9,7 +9,7 @@
   Fondo para proyectar dos celulares espejados con scrcpy.
   Lo abre espejar-celulares.ps1 con los parámetros del layout; también se puede
   abrir solo. Parámetros (query string):
-    izq, rolIzq, der, rolDer   nombres (opcionales) y roles bajo cada celular
+    izq, rolIzq, der, rolDer   nombres (opcionales) y roles al costado de cada celular
     celulares=1|2              uno centrado o dos lado a lado (default 2)
     arriba, alto               fracciones de pantalla que ocupan los celulares
     enlace=0                   oculta el indicador "en vivo" del medio
@@ -29,8 +29,8 @@
     --accent: #d76655;
     --accent-weak: rgba(215, 102, 85, 0.18);
     --good: #4fb477;
-    --arriba: 0.13;
-    --alto: 0.74;
+    --arriba: 0.115;
+    --alto: 0.85;
     --c1: 0.30;
     --c2: 0.70;
     --font: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -71,16 +71,19 @@
   .marca h1 { font-size: 4.6vh; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
   .marca p { font-size: 1.9vh; color: var(--text-dim); letter-spacing: 0.01em; }
 
+  /* Rol y nombre al costado del celular, a la altura de su borde de arriba (los ubica el JS):
+     con dos, del lado de adentro; con uno solo, a su izquierda. */
   .etiqueta {
     position: fixed;
-    top: calc((var(--arriba) + var(--alto)) * 100vh + 2.2vh);
-    transform: translateX(-50%);
-    display: flex; align-items: center; gap: 1.2vh;
-    white-space: nowrap;
+    top: calc(var(--arriba) * 100vh + 3vh);
+    display: flex; flex-direction: column; align-items: flex-start; gap: 1.1vh;
   }
-  .etiqueta strong { font-size: 3vh; font-weight: 650; letter-spacing: -0.01em; }
+  .etiqueta .rol { order: -1; }
+  .etiqueta.al-otro-lado { transform: translateX(-100%); align-items: flex-end; text-align: right; }
+  .etiqueta strong { font-size: 3.4vh; font-weight: 650; letter-spacing: -0.01em; line-height: 1.1; }
   .rol {
-    font-size: 1.7vh; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    white-space: nowrap;
+    font-size: 1.9vh; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
     padding: 0.5vh 1.3vh; border-radius: 99px;
     border: 1.5px solid var(--accent); color: var(--accent);
   }
@@ -129,7 +132,7 @@
     background: #1c1c1c; border: 2px dashed #3a3a3a;
   }
   footer {
-    position: fixed; left: 0; right: 0; bottom: 2vh;
+    position: fixed; left: 0; right: 0; bottom: 1.2vh;
     text-align: center; font-size: 1.5vh; color: var(--text-mute); letter-spacing: 0.04em;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -168,8 +171,8 @@
   const num = (k, d) => { const v = parseFloat(q.get(k)); return Number.isFinite(v) ? v : d; };
   const raiz = document.documentElement.style;
 
-  const arriba = num('arriba', 0.13);
-  const alto = num('alto', 0.74);
+  const arriba = num('arriba', 0.115);
+  const alto = num('alto', 0.85);
   const dos = q.get('celulares') !== '1';
   const centros = dos ? [0.30, 0.70] : [0.50];
   raiz.setProperty('--arriba', arriba);
@@ -183,7 +186,8 @@
     const etq = document.getElementById(l.etq);
     const halo = document.getElementById(l.halo);
     if (i >= centros.length) { etq.remove(); halo.remove(); return; }
-    etq.style.left = halo.style.left = (centros[i] * 100) + 'vw';
+    halo.style.left = (centros[i] * 100) + 'vw';
+    l.el = etq;
     if (l.nombre) etq.querySelector('strong').textContent = l.nombre;
     else etq.querySelector('strong').remove();
     const rol = etq.querySelector('.rol');
@@ -207,6 +211,30 @@
     enlace.style.width = Math.max(0, hasta - desde) + 'px';
   }
   ubicarEnlace();
+
+  // Cada etiqueta al costado de su celular: medio celular (hasta 0.47 de ancho por alto) más un margen.
+  function ubicarEtiquetas() {
+    const medio = innerHeight * alto * 0.47 / 2 + innerHeight * 0.03;
+    lados.forEach((l, i) => {
+      if (!l.el) return;
+      let x, ancho;
+      if (!dos) { x = innerWidth / 2 - medio; ancho = x - innerWidth * 0.05; }
+      else {
+        ancho = (innerWidth * (centros[1] - centros[0]) - 2 * medio) / 2 - innerHeight * 0.01;
+        x = i === 0 ? innerWidth * centros[0] + medio : innerWidth * centros[1] - medio;
+      }
+      l.el.style.left = x + 'px';
+      l.el.style.maxWidth = Math.max(0, ancho) + 'px';
+      l.el.classList.toggle('al-otro-lado', !dos || i === 1);
+    });
+    // Con dos, la del participante va debajo de la del líder: lado a lado se leerían como un solo cartel.
+    if (dos && lados[0].el && lados[1].el) {
+      const a = lados[0].el;
+      lados[1].el.style.top = (a.offsetTop + a.offsetHeight + innerHeight * 0.025) + 'px';
+    }
+  }
+  ubicarEtiquetas();
+  addEventListener('resize', ubicarEtiquetas);
   if (q.get('guia') === '1') {
     centros.forEach((c) => {
       const g = document.createElement('div');

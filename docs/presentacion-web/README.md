@@ -53,6 +53,11 @@ Las pantallas de demo (`data-celulares`) dejan el centro libre para los dos celu
 izquierda va el guion del flujo (cada clic izquierdo enciende el paso siguiente) y a la derecha una nota
 técnica.
 
+Los celulares ocupan el 85 % del alto (`arriba` 0.115, `alto` 0.85, los mismos valores que usa el script) y
+las etiquetas van al costado, a la altura del borde de arriba: con dos celulares, del lado de adentro (la
+del participante, debajo de la del líder); con uno solo, a su izquierda. Una pantalla puede traer sus
+nombres con `data-izq` / `data-der` (si no, se usan los que le pasa el script).
+
 - En esas pantallas el título de la página pasa a *Mesh · Defensa · Celulares*. El script de espejado
   lo lee y muestra los celulares solo ahí; en el resto quedan escondidos detrás de la presentación.
 - **En la demo, avanzar con clic en los costados**, no sobre un celular: un clic sobre su ventana es un
@@ -61,7 +66,8 @@ técnica.
   (o *derecho*); el script centra ese celular y deja el otro detrás, conectado. Hoy son el viaje
   planificado, la comunidad, el perfil y el superadmin, con el celular del líder; el Viaje Ya usa los dos.
   El viaje en vivo (pantalla 20) y el entrenamiento (pantalla 21) son grabados, sin celulares.
-- Si queda un solo celular (`Ctrl+Alt+1/2` del script), se centra y se ocultan las etiquetas.
+- Si queda un solo celular (`Ctrl+Alt+1/2` del script), se centra y se ocultan las etiquetas. En las
+  pantallas con `data-celulares="izq"` (o `"der"`) la etiqueta de ese celular se ve, a su izquierda.
 - Sin el script (ensayo), se dibuja dónde van a quedar los celulares; la tecla **S** prueba el modo
   de un solo celular.
 - **Entrenamiento grabado (pantalla 21):** no usa celulares. Al entrar arranca `videopepi.html`, una
@@ -70,10 +76,17 @@ técnica.
   pantalla. Los pasos del guion se encienden solos: el video le avisa a la página qué parte muestra
   (`postMessage` con `{ mesh: 'video', paso }`) y se encienden los pasos hasta el que tiene ese
   `data-video`. Para que un video aparezca recién con un paso, en vez de al entrar, se saca la clase
-  `siempre` de `.video-paso` y se le pone `data-evento="video"` a ese paso.
+  `siempre` de `.video-paso` y se le pone `data-evento="video"` a ese paso. Se abre con `?sinEtiqueta`:
+  el nombre no va arriba del celular sino al costado, como en las demás (`data-izq="Lucía Fernández"`).
 - **Viaje en vivo grabado (pantalla 20):** no usa celulares. `video-bau-manu.html?embebido` dibuja solo
-  las dos pantallas de la app (Manu, líder; Bauti, participante) donde irían los espejos, sobre el escenario
-  de la demo (halos, etiquetas y la línea "en vivo"). Son 7 partes (alerta con ubicación, parada y cerca mío,
+  las dos pantallas de la app donde irían los espejos, sobre el escenario de la demo, con las etiquetas de
+  Manu Viale (líder) y Bauti Casoria (participante) por `data-izq` / `data-der`: del lado de afuera de cada
+  celular (`data-etiquetas="afuera"`) y con el avatar de iniciales que tienen en el mapa (`data-avatares`).
+  El guion de la izquierda está escondido (`data-guion-oculto`): sus pasos siguen avanzando con cada clic.
+  En las fotos queda la línea "en vivo" del escenario; en los clips se esconde y en su lugar el video
+  muestra qué pasa de un celular al otro (por ejemplo, *Líder → participante · Alerta de peligro*). El
+  título de la pantalla es el de la parte que se está mostrando (`data-titulo-paso`) y no lleva nota
+  técnica a la derecha. Son 7 partes (alerta con ubicación, parada y cerca mío,
   desvío del grupo, desvío individual, atraso, posible incidente, métricas y gastos), cada una con una foto
   y un clip, salvo la última, que es solo foto. Cada clic izquierdo avanza una: el paso del guion muestra la
   foto y el `.paso.sub` escondido adentro, el clip. La página le manda `postMessage({ mesh: 'ir', n })` al

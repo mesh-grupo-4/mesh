@@ -40,6 +40,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:-appl
 #startov .pl{width:84px;height:84px;border-radius:42px;background:#d76655;display:flex;align-items:center;justify-content:center}
 #startov small{opacity:.7;font-size:13px}
 #carga{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:14px;z-index:9}
+/* ?sinEtiqueta (embebido en index.html): sin el nombre arriba del celular; la presentación lo pone al costado. */
+html.sin-etq .lbl{display:none!important}
 </style></head>
 <body>
 <div id="stage">
@@ -74,10 +76,12 @@ let CAP = 0, PLAY = false, ARRANCADO = false, T = 0
 const W = { lider: null }
 
 /* ---------- Disposición: un celular centrado ---------- */
-const PW = 436, PH = 939, LBL = 58
+const SIN_ETQ = new URLSearchParams(location.search).has('sinEtiqueta')
+if (SIN_ETQ) document.documentElement.classList.add('sin-etq')
+const PW = 436, PH = 939, LBL = SIN_ETQ ? 0 : 58
 function fit() {
   const vw = innerWidth, vh = innerHeight
-  const top = 92, bot = 26
+  const top = 92, bot = SIN_ETQ ? 0 : 26
   const sc = Math.min((vh - top - bot) / (PH + LBL), (vw - 60) / PW)
   const w = PW * sc, x = (vw - w) / 2
   const y0 = top + Math.max(0, (vh - top - bot - (PH + LBL) * sc) / 2)

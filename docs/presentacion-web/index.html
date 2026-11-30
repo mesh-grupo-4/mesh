@@ -56,8 +56,8 @@
     /* Unidad proporcional: mantiene el diseño 16:9 en cualquier pantalla. */
     --u: min(1vw, 1.7778vh);
     /* Lugar de los celulares en la demo (fracciones de la pantalla, como el escenario). */
-    --arriba: 0.13;
-    --alto: 0.74;
+    --arriba: 0.115;
+    --alto: 0.85;
     --font: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -581,15 +581,29 @@
     background: radial-gradient(closest-side, rgba(215,102,85,.22), rgba(215,102,85,.06) 55%, transparent);
     filter: blur(8px);
   }
+  /* Rol y nombre al costado del celular, a la altura de su borde de arriba (los ubica el JS): así los
+     celulares pueden ocupar casi todo el alto. Con dos, cada uno va del lado de adentro (afuera están el
+     guion y el detrás de escena); con uno solo, a su izquierda. */
   .etq {
     position: absolute;
-    top: calc((var(--arriba) + var(--alto)) * 100vh + 2.2vh);
-    transform: translateX(-50%);
-    display: flex; align-items: center; gap: 1.2vh; white-space: nowrap;
+    top: calc(var(--arriba) * 100vh + 3vh);
+    display: flex; flex-direction: column; align-items: flex-start; gap: 1.1vh;
   }
-  .etq strong { font-size: 3vh; font-weight: 650; letter-spacing: -0.01em; }
+  .etq.al-otro-lado { transform: translateX(-100%); align-items: flex-end; text-align: right; }
+  .etq.oculta { opacity: 0; }
+  .etq .rol { order: -1; }
+  /* Avatar con las iniciales, como el de la persona en el mapa de la app (pantallas con data-avatares). */
+  .etq .av {
+    order: -2; display: none; width: 7vh; height: 7vh; border-radius: 50%;
+    place-items: center; font-size: 2.6vh; font-weight: 700; color: #fff;
+  }
+  .etq.con-avatar .av { display: grid; }
+  /* Guion escondido (data-guion-oculto): los pasos siguen avanzando con cada clic, pero no se ven. */
+  .slide[data-guion-oculto] .guion { visibility: hidden; }
+  .etq strong { font-size: 3.4vh; font-weight: 650; letter-spacing: -0.01em; line-height: 1.1; }
   .rol {
-    font-size: 1.7vh; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    white-space: nowrap;
+    font-size: 1.9vh; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
     padding: .5vh 1.3vh; border-radius: 99px;
     border: 1.5px solid var(--accent); color: var(--accent);
   }
@@ -617,7 +631,7 @@
   .etq, .enlace-vivo, .halo, .guia { transition: opacity .35s ease, left .35s ease; }
   /* Lo mismo en las pantallas que piden un solo celular (data-celulares="izq" o "der"). */
   body.solo .etq, body.solo .enlace-vivo, body.solo #halo2, body.solo #guia2,
-  body.uno .etq, body.uno .enlace-vivo, body.uno #halo2, body.uno #guia2 { opacity: 0; }
+  body.uno .enlace-vivo, body.uno #halo2, body.uno #guia2 { opacity: 0; }
   body.solo #halo1, body.solo #guia1, body.uno #halo1, body.uno #guia1 { left: 50vw !important; }
   /* Sin el script (ensayo): dónde van a quedar los celulares. */
   .guia {
@@ -641,6 +655,9 @@
   .guion .paso.sub { display: none; }
   body.con-escenario #escenario { opacity: 1; }
   body.con-escenario .guia { display: none; }
+  /* Demo grabada con dos celulares: en las fotos queda la línea "en vivo"; en los clips se esconde y en su
+     lugar el video muestra qué pasa de un celular al otro. */
+  body.con-escenario.en-clip .enlace-vivo { opacity: 0; }
 
   .demo-cabeza {
     position: absolute; left: 0; right: 0; top: 0; height: calc(var(--arriba) * 100vh);
@@ -1021,8 +1038,8 @@
     <div class="pulso vuelta"></div>
     <div class="vivo"><i></i>EN VIVO</div>
   </div>
-  <div class="etq" id="etq1"><strong></strong><span class="rol"></span></div>
-  <div class="etq" id="etq2"><strong></strong><span class="rol"></span></div>
+  <div class="etq" id="etq1"><strong></strong><span class="rol"></span><span class="av"></span></div>
+  <div class="etq" id="etq2"><strong></strong><span class="rol"></span><span class="av"></span></div>
 </div>
 
 <main id="deck">
@@ -1387,11 +1404,12 @@
     <!-- Sin guion ni "detrás de escena": los dos celulares solos. Lo que se dice está en GUION.md. -->
   </section>
 
-  <section class="slide demo" data-seccion="Demo" data-quien="">
-    <header class="demo-cabeza"><p class="kicker">Demo · 3 de 7 · En movimiento</p><h3>El viaje en vivo</h3></header>
+  <section class="slide demo" data-seccion="Demo" data-quien="" data-titulo-paso data-guion-oculto data-izq="Manu Viale" data-der="Bauti Casoria" data-etiquetas="afuera" data-avatares>
+    <header class="demo-cabeza"><p class="kicker">Demo · 3 de 7 · En movimiento</p><h3>Alerta con ubicación</h3></header>
     <!-- Demo grabada: video-bau-manu.html con las dos pantallas (Manu, líder; Bauti, participante) donde irían los
          espejos, sobre el escenario de la demo. Cada clic avanza una diapositiva del video: el paso del guion
-         muestra la foto de esa parte y su .sub, el clip. "Métricas y gastos" es solo foto. -->
+         muestra la foto de esa parte y su .sub, el clip. "Métricas y gastos" es solo foto.
+         data-titulo-paso: el título es el de la parte que se está mostrando. -->
     <div class="video-celulares"><iframe data-src="video-bau-manu.html?embebido" tabindex="-1" title="El viaje en vivo: alertas, paradas, desvíos, atraso e incidente"></iframe></div>
     <ol class="guion">
       <li class="paso">Alerta con ubicación<span class="paso sub"></span></li>
@@ -1402,14 +1420,13 @@
       <li class="paso">Posible incidente<span class="paso sub"></span></li>
       <li class="paso">Métricas y gastos</li>
     </ol>
-    <aside class="detras"><span>Detrás de escena</span><strong>Una posición cada 5 segundos.</strong><p>El desvío lo detecta el motor, no una persona.</p></aside>
   </section>
 
-  <section class="slide demo" data-seccion="Demo" data-quien="">
+  <section class="slide demo" data-seccion="Demo" data-quien="" data-izq="Lucía Fernández">
     <header class="demo-cabeza"><p class="kicker">Demo · 4 de 7 · Entrenamiento</p><h3>Entrenar y competir</h3></header>
     <!-- Demo grabada: videopepi.html arranca solo al entrar (pestaña Entrenar → fantasma → modo competitivo).
          Los pasos se encienden solos con el video: cada parte avisa su data-video. -->
-    <div class="video-paso siempre"><iframe data-src="videopepi.html?auto" tabindex="-1" title="Entrenamiento: circuitos, fantasma y modo competitivo"></iframe></div>
+    <div class="video-paso siempre"><iframe data-src="videopepi.html?auto&sinEtiqueta" tabindex="-1" title="Entrenamiento: circuitos, fantasma y modo competitivo"></iframe></div>
     <ol class="guion">
       <li class="paso" data-video="circuitos">Circuitos y su evolución</li>
       <li class="paso" data-video="sesiones">Las sesiones de un circuito</li>
@@ -1742,29 +1759,79 @@
   /* ---------- Escenario de la demo (mismos parámetros que escenario.html) ---------- */
   const q = new URLSearchParams(location.search)
   const num = (k, d) => { const v = parseFloat(q.get(k)); return Number.isFinite(v) ? v : d }
-  const alto = num('alto', 0.74)
+  const alto = num('alto', 0.85)
   const dos = q.get('celulares') !== '1'
   const centros = dos ? [0.30, 0.70] : [0.50]
   const estado = q.get('estado')
-  document.documentElement.style.setProperty('--arriba', num('arriba', 0.13))
+  document.documentElement.style.setProperty('--arriba', num('arriba', 0.115))
   document.documentElement.style.setProperty('--alto', alto)
   // Sin el script que espeja (ensayo), se dibuja dónde van a quedar los celulares.
   if (!estado) document.body.classList.add('ensayo')
 
-  ;[
+  const etiquetas = [
     { etq: 'etq1', halo: 'halo1', guia: 'guia1', nombre: q.get('izq') ?? '', rol: q.get('rolIzq') ?? 'Líder' },
     { etq: 'etq2', halo: 'halo2', guia: 'guia2', nombre: q.get('der') ?? '', rol: q.get('rolDer') ?? 'Participante' },
-  ].forEach((l, i) => {
-    const etq = document.getElementById(l.etq)
-    const piezas = [etq, document.getElementById(l.halo), document.getElementById(l.guia)]
-    if (i >= centros.length) { piezas.forEach((p) => p.remove()); return }
-    piezas.forEach((p) => { p.style.left = (centros[i] * 100) + 'vw' })
-    if (l.nombre) etq.querySelector('strong').textContent = l.nombre
-    else etq.querySelector('strong').remove()
-    const rol = etq.querySelector('.rol')
-    if (l.rol) { rol.textContent = l.rol; rol.classList.toggle('lider', /l[ií]der/i.test(l.rol)) }
-    else rol.remove()
+  ]
+  etiquetas.forEach((l, i) => {
+    const piezas = [document.getElementById(l.etq), document.getElementById(l.halo), document.getElementById(l.guia)]
+    if (i >= centros.length) { piezas.forEach((p) => p.remove()); l.el = null; return }
+    l.el = piezas[0]
+    piezas.slice(1).forEach((p) => { p.style.left = (centros[i] * 100) + 'vw' })
   })
+  // Avatar como el de la app (AvatarFallback.tsx): iniciales del primer y último nombre, color según el nombre.
+  const COLORES_AVATAR = ['#4a9eff', '#6bcb77', '#ffd93d', '#ff6b6b', '#c77dff', '#ff922b', '#20c997', '#748ffc']
+  function colorDeNombre(n) { let h = 0; for (let i = 0; i < n.length; i++) h = n.charCodeAt(i) + ((h << 5) - h); return COLORES_AVATAR[Math.abs(h) % COLORES_AVATAR.length] }
+  function inicialesDe(n) { const p = n.trim().split(/\s+/).filter(Boolean); return p.length > 1 ? (p[0][0] + p[p.length - 1][0]).toUpperCase() : (p[0] || '?')[0].toUpperCase() }
+
+  /** Rol y nombre de cada celular, al costado. lado: 'izq' o 'der' si la pantalla muestra un solo celular
+   *  (centrado: su etiqueta va a la izquierda); nombres: los de la pantalla (data-izq / data-der), si trae.
+   *  op.afuera: con dos celulares, cada etiqueta del lado de afuera de su celular (pantallas sin guion ni
+   *  nota técnica); op.avatares: con el avatar de la persona arriba. */
+  let ultimoLugar = ['', [], {}]
+  function ubicarEtiquetas(lado = '', nombres = [], op = {}) {
+    ultimoLugar = [lado, nombres, op]
+    if (centros.length === 1) lado = 'izq'
+    // Medio celular (hasta 0.47 de ancho por alto, como la línea "en vivo") más un margen.
+    const medio = innerHeight * alto * 0.47 / 2 + innerHeight * 0.03
+    etiquetas.forEach((l, i) => {
+      if (!l.el) return
+      const nombre = nombres[i] ?? l.nombre
+      const strong = l.el.querySelector('strong'), rol = l.el.querySelector('.rol'), av = l.el.querySelector('.av')
+      strong.textContent = nombre; strong.style.display = nombre ? '' : 'none'
+      rol.textContent = l.rol; rol.style.display = l.rol ? '' : 'none'
+      rol.classList.toggle('lider', /l[ií]der/i.test(l.rol))
+      const conAvatar = !!(op.avatares && nombre)
+      l.el.classList.toggle('con-avatar', conAvatar)
+      if (conAvatar) { av.textContent = inicialesDe(nombre); av.style.background = colorDeNombre(nombre) }
+      let x, alOtroLado, ancho
+      if (lado) {
+        l.el.classList.toggle('oculta', (lado === 'der') !== (i === 1))
+        x = innerWidth / 2 - medio; alOtroLado = true; ancho = x - innerWidth * 0.2
+      } else if (op.afuera) {
+        // El líder a la izquierda del celular de la izquierda; el participante a la derecha del de la derecha.
+        l.el.classList.remove('oculta')
+        x = i === 0 ? innerWidth * centros[0] - medio : innerWidth * centros[1] + medio
+        ancho = innerWidth * centros[0] - medio - innerWidth * 0.02
+        alOtroLado = i === 0
+      } else {
+        l.el.classList.remove('oculta')
+        // Del lado de adentro: cada una con la mitad del hueco entre los dos celulares.
+        ancho = (innerWidth * (centros[1] - centros[0]) - 2 * medio) / 2 - innerHeight * 0.01
+        x = i === 0 ? innerWidth * centros[0] + medio : innerWidth * centros[1] - medio
+        alOtroLado = i === 1
+      }
+      l.el.style.left = x + 'px'
+      l.el.style.maxWidth = Math.max(0, ancho) + 'px'
+      l.el.classList.toggle('al-otro-lado', alOtroLado)
+      l.el.style.top = ''
+    })
+    // Con dos, la del participante va debajo de la del líder: en el hueco del medio, una al lado de la
+    // otra se leerían como un solo cartel.
+    const [a, b] = etiquetas.map((l) => l.el)
+    if (!lado && !op.afuera && a && b) b.style.top = (a.offsetTop + a.offsetHeight + innerHeight * 0.025) + 'px'
+  }
+  ubicarEtiquetas()
+  addEventListener('resize', () => ubicarEtiquetas(...ultimoLugar))
 
   // La línea "en vivo" va del borde de un celular al del otro (0.5 del alto cubre teléfonos de hasta 18:9).
   const enlace = document.getElementById('enlace')
@@ -1817,9 +1884,16 @@
     const s = slides[actual]
     const conCelulares = pideCelulares(s)
     const solo = conCelulares ? ladoSolo(s) : ''
+    // Demo grabada con un solo celular (.video-paso): mismo escenario y etiqueta que un celular espejado.
+    const videoUno = !!s.querySelector('.video-paso')
+    // En la demo grabada de dos celulares, el último paso visto dice si se ve una foto o un clip (.paso.sub).
+    const vistos = s.querySelector('.video-celulares') ? pasos(s).filter((p) => p.classList.contains('visto')) : []
+    document.body.classList.toggle('en-clip', vistos.length > 0 && vistos[vistos.length - 1].classList.contains('sub'))
     document.body.classList.toggle('con-celulares', conCelulares)
-    document.body.classList.toggle('uno', !!solo)
-    document.body.classList.toggle('con-escenario', !!s.querySelector('.video-celulares'))
+    document.body.classList.toggle('uno', !!solo || videoUno)
+    document.body.classList.toggle('con-escenario', !!s.querySelector('.video-celulares') || videoUno)
+    const lado = solo ? s.dataset.celulares : videoUno ? 'izq' : ''
+    ubicarEtiquetas(lado, [s.dataset.izq, s.dataset.der], { afuera: s.dataset.etiquetas === 'afuera', avatares: s.hasAttribute('data-avatares') })
     if (document.title === TITULO_FIN) return
     document.title = conCelulares ? TITULO_CELULARES + solo : s.hasAttribute('data-final') ? TITULO_CIERRE : TITULO
   }
@@ -1911,6 +1985,13 @@
   function marcarEventos(s) {
     ;[...s.classList].filter((c) => c.startsWith('ev-')).forEach((c) => s.classList.remove(c))
     pasos(s).forEach((p) => { if (p.dataset.evento && p.classList.contains('visto')) s.classList.add('ev-' + p.dataset.evento) })
+    // data-titulo-paso: el título es el del paso del guion que se está mostrando (antes del primero, el primero).
+    if (s.hasAttribute('data-titulo-paso')) {
+      const vistos = pasos(s).filter((p) => p.classList.contains('visto'))
+      const li = vistos.length ? vistos[vistos.length - 1].closest('li') : s.querySelector('.guion li')
+      const h = s.querySelector('.demo-cabeza h3')
+      if (li && h) h.textContent = li.firstChild.textContent.trim()
+    }
     // El video arranca al llegar a su paso (o al entrar, si es "siempre") y se descarga al volver atrás o al salir de la pantalla.
     s.querySelectorAll('.video-paso iframe').forEach((f) => {
       const ver = (s.classList.contains('ev-video') || f.parentElement.classList.contains('siempre')) && s.classList.contains('activa')
@@ -1923,7 +2004,7 @@
       if (!s.classList.contains('activa')) { if (f.getAttribute('src')) f.removeAttribute('src'); delete f.dataset.n; return }
       const n = Math.max(0, pasos(s).filter((p) => p.classList.contains('visto')).length - 1)
       if (!f.getAttribute('src')) {
-        const lugar = new URLSearchParams({ arriba: num('arriba', 0.13), alto, c: '0.30,0.70' })
+        const lugar = new URLSearchParams({ arriba: num('arriba', 0.115), alto, c: '0.30,0.70' })
         // Los clics de mientras carga le llegan a la página vacía anterior: al cargar se le repite el paso actual.
         f.onload = () => { if (f.dataset.n != null) f.contentWindow.postMessage({ mesh: 'ir', n: +f.dataset.n }, '*') }
         f.src = f.dataset.src + '&' + lugar + '#s=' + (n + 1)
