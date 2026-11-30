@@ -9,7 +9,7 @@ espejados encima de las pantallas de demo (ver *Demo con los celulares*).
 
 **La primera vez:** doble clic en **`Bajar videos.cmd`**. Baja los videos de fondo (unos 58 MB) a `videos/`.
 No vienen en el repo porque su licencia no permite redistribuirlos. Sin ellos la página funciona igual, con fondo negro.
-Para las pantallas 29 y 30 hacen falta además el mapa satelital y la música (ver *Cierre*).
+Para las pantallas 28 y 29 hacen falta además el mapa satelital y la música (ver *Cierre*).
 
 ## Controles
 
@@ -34,12 +34,12 @@ El cursor se esconde solo si nadie mueve el mouse.
 
 | Parte | Pantallas | Contenido |
 |---|---|---|
-| Introducción | 1 a 9 | Las pantallas de `manu-viejo.html` (con "Para quién" unificado y los nombres completos del equipo): el problema, lo que hay hoy, la solución, para quién, el equipo y el pase "Cómo lo construimos" |
-| El proyecto | 10 | Alcance y el cambio de alcance |
-| Organización | 11 a 13 | Scrum, los 13 sprints y velocity |
-| Arquitectura | 14 a 16 | Pase, piezas y tecnologías, motor de eventos |
-| Solución y demo | 17 a 25 | Funcionalidades, el pase y los 7 flujos, cada uno con su guion y un "detrás de escena" |
-| Cierre | 26 a 31 | Pase, lo que logramos y los desafíos, lecciones, la invitación y el Viaje YA que termina en la M de Mesh, y agradecimientos |
+| Introducción | 1 a 8 | Las pantallas de `manu-viejo.html` (con los nombres completos del equipo): el problema, lo que hay hoy, la solución, el equipo y el pase "Cómo lo construimos" |
+| El proyecto | 9 | Alcance y el cambio de alcance |
+| Organización | 10 a 12 | Scrum, los 13 sprints y velocity |
+| Arquitectura | 13 a 15 | Pase, piezas y tecnologías, motor de eventos |
+| Solución y demo | 16 a 24 | Funcionalidades, el pase y los 7 flujos, cada uno con su guion y un "detrás de escena" |
+| Cierre | 25 a 30 | Pase, lo que logramos y los desafíos, lecciones, la invitación y el Viaje YA que termina en la M de Mesh, y agradecimientos |
 
 Las pantallas de pase ("Cómo lo construimos", "Mesh, por dentro", "Lo que nos llevamos") marcan el cambio
 de presentador. En cada pantalla se puede completar `data-quien` con el nombre de quien la presenta.
@@ -60,18 +60,18 @@ técnica.
 - **Pantallas con un solo celular:** `data-celulares="izq"` (o `"der"`). El título suma *· Solo izquierdo*
   (o *derecho*); el script centra ese celular y deja el otro detrás, conectado. Hoy son el viaje
   planificado, la comunidad, el perfil y el superadmin, con el celular del líder; el Viaje Ya usa los dos.
-  El viaje en vivo (pantalla 21) y el entrenamiento (pantalla 22) son grabados, sin celulares.
+  El viaje en vivo (pantalla 20) y el entrenamiento (pantalla 21) son grabados, sin celulares.
 - Si queda un solo celular (`Ctrl+Alt+1/2` del script), se centra y se ocultan las etiquetas.
 - Sin el script (ensayo), se dibuja dónde van a quedar los celulares; la tecla **S** prueba el modo
   de un solo celular.
-- **Entrenamiento grabado (pantalla 22):** no usa celulares. Al entrar arranca `videopepi.html`, una
+- **Entrenamiento grabado (pantalla 21):** no usa celulares. Al entrar arranca `videopepi.html`, una
   simulación de la app de 1:03: la pestaña Entrenar (circuitos y las sesiones de un circuito), la salida
   contra el fantasma y el modo competitivo. Va sin sonido ni controles y se descarga al salir de la
   pantalla. Los pasos del guion se encienden solos: el video le avisa a la página qué parte muestra
   (`postMessage` con `{ mesh: 'video', paso }`) y se encienden los pasos hasta el que tiene ese
   `data-video`. Para que un video aparezca recién con un paso, en vez de al entrar, se saca la clase
   `siempre` de `.video-paso` y se le pone `data-evento="video"` a ese paso.
-- **Viaje en vivo grabado (pantalla 21):** no usa celulares. `video-bau-manu.html?embebido` dibuja solo
+- **Viaje en vivo grabado (pantalla 20):** no usa celulares. `video-bau-manu.html?embebido` dibuja solo
   las dos pantallas de la app (Manu, líder; Bauti, participante) donde irían los espejos, sobre el escenario
   de la demo (halos, etiquetas y la línea "en vivo"). Son 7 partes (alerta con ubicación, parada y cerca mío,
   desvío del grupo, desvío individual, atraso, posible incidente, métricas y gastos), cada una con una foto
@@ -82,10 +82,10 @@ técnica.
 
 ## Cierre
 
-**Pantalla 29 · Invitación.** Pase con video de fondo: "Ahora, los invitamos a acompañarnos en nuestro
+**Pantalla 28 · Invitación.** Pase con video de fondo: "Ahora, los invitamos a acompañarnos en nuestro
 próximo viaje.", con los seis integrantes en caravana sobre una ruta. Acá entra la música, despacio (unos 6 segundos hasta el 10 %).
 
-**Pantalla 30 · Viaje YA y la M de Mesh.** Un celular dibujado con la app (tema claro, mapa satelital)
+**Pantalla 29 · Viaje YA y la M de Mesh.** Un celular dibujado con la app (tema claro, mapa satelital)
 y 11 clics: Inicio → *Viaje YA* → *Auto* → se escribe "Buen Pastor" (las sugerencias reales de Google) →
 sala de espera, donde se unen los seis integrantes uno por clic, con sonido y un cartel grande a cada
 lado → *Arrancar viaje* con la ruta real en auto desde la UTN → la ruta se convierte en la M, sale del
@@ -111,7 +111,7 @@ música no suena nada de fondo.
   `node docs/presentacion-web/bajar-mapa-cierre.mjs`
 - **Música** (`cierre/finale.mp3`): se pasa por fuera del repo y se copia a esa ruta con ese nombre.
 
-**Pantalla 31 · Agradecimientos** es la última (`data-final`). Con `Ctrl+Alt+Q` la pantalla se funde a negro
+**Pantalla 30 · Agradecimientos** es la última (`data-final`). Con `Ctrl+Alt+Q` la pantalla se funde a negro
 y el título pasa a *Mesh · Hasta pronto*: el script cierra todo en ese momento. Si el script está corriendo,
 el primer `Ctrl+Alt+Q` lo atiende él (suelta los celulares y lleva la presentación a la última pantalla) y el
 segundo, la página. Si la pantalla final vuelve a traer `<iframe class="cierre">`, se usa esa animación como

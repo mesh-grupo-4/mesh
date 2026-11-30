@@ -11,13 +11,12 @@ $videos = [ordered]@{
   'moto-aerea-ruta'          = 3
   'moto-frente-ruta'         = 39912
   'bici-pareja-camino'       = 44322
-  'trekking-grupo-nieve'     = 46066
+  'trekking-pareja-montana'  = 43147
   'ruta-cerros'              = 4633
-  'trekking-fila-nieve'      = 46072
+  'trekking-fila-montana'    = 34567
   'moto-sola-desierto'       = 43101
-  'trekking-grupo-contraluz' = 46067
   'mar-de-nubes'             = 4695
-  'caminante-montanas'       = 36996
+  'cumbre-contraluz'         = 34566
 }
 
 $fallas = 0

@@ -1,6 +1,6 @@
 # Guion de la defensa — Mesh
 
-Guion para las 31 pantallas de `index.html`. Duración objetivo: **36 minutos**, con unos 4 de margen.
+Guion para las 30 pantallas de `index.html`. Duración objetivo: **36 minutos**, con unos 4 de margen.
 
 - **Lo que va entre comillas se dice.** No hay que leerlo: es la idea y el tono. Mejor decirlo con
   palabras propias que recitarlo.
@@ -17,11 +17,11 @@ Los cambios de presentador coinciden con las pantallas "Le pasamos el mouse a qu
 
 | Bloque | Pantallas | Tiempo | Presenta |
 |---|---|---|---|
-| 1. El problema y la solución | 1 a 9 | 5:00 | Manuel (PO) |
-| 2. Cómo lo construimos | 10 a 14 | 4:00 | Pedro (SM) |
-| 3. Mesh, por dentro | 15 a 17 | 3:30 | Un dev |
-| 4. Demo en vivo | 18 a 25 | 18:00 | Un narrador con el mouse y dos devs con los celulares (líder y participante) |
-| 5. Cierre | 26 a 31 | 5:30 (con ~2:00 del Viaje YA, a ajustar) | Un dev, Gon en el Viaje YA y Manuel en las gracias |
+| 1. El problema y la solución | 1 a 8 | 4:25 | Manuel (PO) |
+| 2. Cómo lo construimos | 9 a 13 | 4:00 | Pedro (SM) |
+| 3. Mesh, por dentro | 14 a 16 | 3:30 | Un dev |
+| 4. Demo en vivo | 17 a 24 | 18:00 | Un narrador con el mouse y dos devs con los celulares (líder y participante) |
+| 5. Cierre | 25 a 30 | 5:30 (con ~2:00 del Viaje YA, a ajustar) | Un dev, Gon en el Viaje YA y Manuel en las gracias |
 
 **Demo:** quien narra maneja el mouse y nunca toca los celulares. Quienes tienen los teléfonos
 solo hacen lo que el narrador va diciendo. Para avanzar se hace clic **en los costados**: un clic sobre
@@ -29,7 +29,7 @@ la ventana de un celular es un toque en ese teléfono.
 
 ---
 
-## Bloque 1 · El problema y la solución (1 a 9) · 5:00
+## Bloque 1 · El problema y la solución (1 a 8) · 4:25
 
 ### 1 · Portada — 0:20
 "Buenas tardes. Somos el Grupo 4 de 5K1 y les vamos a presentar Mesh: una app de coordinación grupal en
@@ -69,27 +69,20 @@ la ruta planificada y avisa solo, sin que nadie tenga que mandar un mensaje. Det
 ▸ clic "Y un posible incidente: alguien que quedó quieto sin avisar."
 ▸ clic
 
-### 7 · Para quién — 0:35
-"¿Para quién es?"
-▸ clic "Para cinco actividades: moto, auto, bici, running y trekking. Cada una con sus propios parámetros."
-▸ clic "Para adultos de 18 a 65 años, con foco en Córdoba."
-▸ clic "Y con dos roles, nada más: el líder, que arma y guía el viaje, y los participantes."
-▸ clic
-
-### 8 · El equipo — 0:30
+### 7 · El equipo — 0:30
 "Lo hicimos entre seis." (Cada uno levanta la mano cuando aparece su nombre.)
 ▸ clic ×6, uno por integrante
 ▸ clic
 
-### 9 · Cómo lo construimos — 0:10 · **[5:00]**
+### 8 · Cómo lo construimos — 0:10 · **[4:25]**
 "Ahora les cuento cómo lo construimos." → se pasa el mouse.
 ▸ clic
 
 ---
 
-## Bloque 2 · Cómo lo construimos (10 a 14) · 4:00
+## Bloque 2 · Cómo lo construimos (9 a 13) · 4:00
 
-### 10 · Lo que nos propusimos — 1:00
+### 9 · Lo que nos propusimos — 1:00
 "Arrancamos en abril con un estudio inicial y una encuesta a 86 personas que salen en grupo. Lo más
 pedido fue justamente esto: planificar el recorrido, saber si alguien se detiene y ver al grupo en vivo."
 ▸ clic "Eso se convirtió en 87 historias de usuario…"
@@ -100,7 +93,7 @@ nuevas: el backoffice con reportes y la ayuda en línea."
 ▸ clic "La regla fue siempre la misma: primero el núcleo, después lo que suma."
 ▸ clic
 
-### 11 · Scrum — 0:50
+### 10 · Scrum — 0:50
 "Trabajamos con Scrum, en sprints de 15 días."
 ▸ clic "Con ceremonias fijas: planning los lunes, review con el PO y retrospectiva."
 ▸ clic "Todo el backlog en Jira, estimado con Planning Poker; el código en GitHub y la comunicación en
@@ -108,7 +101,7 @@ Discord."
 ▸ clic "Y nada entra a la rama de desarrollo sin code review y sin cumplir la Definition of Done."
 ▸ clic
 
-### 12 · 13 sprints — 0:50
+### 11 · 13 sprints — 0:50
 (La línea se dibuja sola: dejarla terminar.)
 "Fueron 13 sprints, de mayo a noviembre. Las bases en los tres primeros: usuarios, grupos, el mapa. Julio
 fue receso y mesas, sin desarrollo. Del 6 al 9, el núcleo: tiempo real, alertas, offline y el backend en
@@ -116,21 +109,21 @@ la nube. En el 10 hicimos una jornada de muestra con gente real. El 11 y el 12 c
 el 13 fue un sprint entero de testing."
 ▸ clic
 
-### 13 · Velocity — 0:50
+### 12 · Velocity — 0:50
 "Y aprendimos nuestro ritmo. Arrancamos con 11 puntos en el primer sprint y llegamos a 75 en el 11, el
 sprint en que entraron las dos épicas nuevas. En total, 294 puntos, con un promedio de 24,5 por sprint.
 Los huecos no son falta de trabajo: son parciales, receso, mesas y la jornada de muestra."
 ▸ clic
 
-### 14 · Mesh, por dentro — 0:10 · **[9:00]**
+### 13 · Mesh, por dentro — 0:10 · **[8:25]**
 "Ahora, cómo está hecho por dentro." → se pasa el mouse.
 ▸ clic
 
 ---
 
-## Bloque 3 · Mesh, por dentro (15 a 17) · 3:30
+## Bloque 3 · Mesh, por dentro (14 a 16) · 3:30
 
-### 15 · Arquitectura — 1:10
+### 14 · Arquitectura — 1:10
 "La arquitectura son tres piezas y un canal en vivo. Una app móvil hecha con Expo y React Native. Un
 backend en Node con Express, donde toda entrada se valida con Zod. Y una base PostgreSQL con PostGIS en
 Supabase: las distancias y los desvíos se calculan en la base, no en el código. La app y el backend
@@ -140,7 +133,7 @@ para que las claves nunca lleguen al celular, y OpenStreetMap como respaldo auto
 responde. Cada merge corre las pruebas y despliega al VPS."
 ▸ clic
 
-### 16 · Motor de eventos — 1:10
+### 15 · Motor de eventos — 1:10
 "El corazón es el motor de eventos. Cada 5 segundos, cada celular manda su posición. Se valida, se
 identifica a la persona y se aplica la privacidad: si alguien no dio su consentimiento o apagó el
 compartir, la posición se guarda pero no se publica. Después, PostGIS mide la distancia a la ruta y el
@@ -149,7 +142,7 @@ avance de cada uno respecto del grupo. Si hace falta, sale una alerta a todos, e
 quedan en el teléfono y se sincronizan al volver."
 ▸ clic
 
-### 17 · El producto — 1:10 · **[12:30]**
+### 16 · El producto — 1:10 · **[11:55]**
 "Todo eso se traduce en un producto que acompaña la salida completa."
 ▸ clic "Antes: grupos con invitación por QR, el viaje planificado con clima y gastos, o el Viaje Ya para
 salir en el momento."
@@ -163,7 +156,7 @@ seguridad vial, moto y auto quedan afuera de todo ranking y comparación de velo
 
 ---
 
-## Bloque 4 · Demo en vivo (18 a 25) · 18:00
+## Bloque 4 · Demo en vivo (17 a 24) · 18:00
 
 Antes de empezar: los dos teléfonos desbloqueados, con datos y el GPS encendido; la sesión del líder
 y la del participante ya iniciadas. Si algo falla, el script se maneja con las teclas de
@@ -174,12 +167,12 @@ demos grabadas, sin celulares. Los otros cuatro flujos usan
 **uno solo, el del líder (izquierda)**: la presentación lo centra sola y esconde el otro, que sigue
 conectado. Quien tiene el celular del participante puede dejarlo en la mesa mientras tanto.
 
-### 18 · Ahora, en vivo — 0:30
+### 17 · Ahora, en vivo — 0:30
 "Tenemos dos celulares: a la izquierda, el líder; a la derecha, un participante. Vamos a recorrer siete
 flujos."
 ▸ clic (aparecen los 8) ▸ clic
 
-### 19 · Demo 1: Viaje planificado — 3:00 · un celular
+### 18 · Demo 1: Viaje planificado — 3:00 · un celular
 ▸ clic Ruta y paradas: "El líder busca el destino, arma la ruta y agrega paradas."
 ▸ clic Amigos: "Invita al grupo o a amigos sueltos."
 ▸ clic Clima: "Ve el clima del día de la salida."
@@ -190,7 +183,7 @@ se calcula igual con OpenStreetMap." Si hay tiempo: "Y crear, iniciar o finaliza
 líder: el backend lo valida en cada pedido, no solo la pantalla."
 ▸ clic
 
-### 20 · Demo 2: Viaje Ya — 2:00
+### 19 · Demo 2: Viaje Ya — 2:00
 ▸ clic Salir ya: "A veces no hay nada que planificar: Viaje Ya arranca en el momento."
 ▸ clic Invitar: "Invita a quien quiera."
 ▸ clic Sumarse con QR: "O el otro escanea el QR y se suma."
@@ -199,7 +192,7 @@ Detrás de escena: "El QR es único por viaje y vence cuando el viaje arranca. S
 la app, llega a una página que lo guía."
 ▸ clic
 
-### 21 · Demo 3: El viaje en vivo — 4:30 (el flujo más importante) · grabada
+### 20 · Demo 3: El viaje en vivo — 4:30 (el flujo más importante) · grabada
 Esta pantalla es **demo grabada, no en vivo**: no se tocan los celulares. Se ven las dos pantallas de la
 app (`video-bau-manu.html`): a la izquierda Manu, el líder; a la derecha Bauti, participante. Cada parte
 tiene dos clics: el primero enciende el paso y muestra la foto (con lo importante marcado en rojo); el
@@ -218,7 +211,7 @@ Detrás de escena: "Una posición cada 5 segundos. El desvío lo detecta el moto
 no una persona."
 ▸ clic
 
-### 22 · Demo 4: Entrenar y competir — 2:00 · grabada
+### 21 · Demo 4: Entrenar y competir — 2:00 · grabada
 Esta pantalla es **demo grabada, no en vivo**: no se tocan los celulares. Al entrar arranca solo el video
 (`videopepi.html`, una simulación de la app de 1:03) y se narra encima. **Los pasos de la izquierda se
 encienden solos** a medida que avanza el video: no hace falta hacer clic hasta que termina.
@@ -237,7 +230,7 @@ Detrás de escena: "En moto y auto no hay entrenamiento, fantasma ni rankings, p
 es solo la pantalla: el backend lo rechaza."
 ▸ clic (cuando ya está encendido el último paso, pasa a la pantalla siguiente)
 
-### 23 · Demo 5: Rutas de la comunidad — 2:00 · un celular
+### 22 · Demo 5: Rutas de la comunidad — 2:00 · un celular
 ▸ clic Compartir: "Una ruta hecha se puede compartir."
 ▸ clic Explorar: "Se exploran las de otros."
 ▸ clic Valorar: "Se valoran con Recomiendo o No recomiendo."
@@ -245,14 +238,14 @@ es solo la pantalla: el backend lo rechaza."
 Detrás de escena: "Sin comentarios a propósito: no queríamos otra red social, sino rutas útiles."
 ▸ clic
 
-### 24 · Demo 6: Perfil — 1:30 · un celular
+### 23 · Demo 6: Perfil — 1:30 · un celular
 ▸ clic Tus datos ▸ clic Estadísticas e insignias ▸ clic Privacidad
 "En el perfil están los datos, la actividad, las insignias y las rachas, y la privacidad. Sin
 consentimiento vigente, el backend no publica la posición. Pero el recorrido se guarda igual, para no
 perderlo."
 ▸ clic
 
-### 25 · Demo 7: Superadmin — 2:30 · un celular · **[30:30]**
+### 24 · Demo 7: Superadmin — 2:30 · un celular · **[29:55]**
 ▸ clic Usuarios, grupos y viajes: "Para operar la plataforma hay un backoffice de superadmin."
 ▸ clic Auditoría: "Cada acción del administrador queda auditada."
 ▸ clic Reportes: "Y los reportes son solo agregados: sin datos personales, sin posiciones y sin
@@ -262,12 +255,12 @@ velocidades."
 
 ---
 
-## Bloque 5 · Cierre (26 a 31) · 5:30
+## Bloque 5 · Cierre (25 a 30) · 5:30
 
-### 26 · Lo que nos llevamos — 0:10
+### 25 · Lo que nos llevamos — 0:10
 → se pasa el mouse. ▸ clic
 
-### 27 · Conclusiones — 1:30
+### 26 · Conclusiones — 1:30
 "Implementamos las 87 historias. No fue sin costo:"
 ▸ clic "El receso, las mesas y la muestra nos cortaban sprints: ajustamos la capacidad de cada uno, y la
 velocidad creció igual."
@@ -279,7 +272,7 @@ entre dos o tres personas."
 ▸ clic "Y usamos IA como herramienta, siempre con revisión humana: entender todo lo que se integra."
 ▸ clic
 
-### 28 · Lecciones — 1:00
+### 27 · Lecciones — 1:00
 "Si arrancáramos de nuevo…"
 ▸ clic "Repetiríamos: delegar la autenticación en Firebase, diseñar primero la API y desplegar temprano, y
 tener un plan B para los mapas."
@@ -288,11 +281,11 @@ con datos reales antes de diseñar, y registrar cada cambio de alcance en la WBS
 presupuesto."
 ▸ clic
 
-### 29 · Invitación — Gon
+### 28 · Invitación — Gon
 "Ahora, los invitamos a acompañarnos en nuestro próximo viaje." Entra la música, despacio, y sube de a poco con cada clic.
 ▸ clic
 
-### 30 · Viaje YA y la M de Mesh — Gon — ~2:00 (a ajustar)
+### 29 · Viaje YA y la M de Mesh — Gon — ~2:00 (a ajustar)
 Un celular con la app en el centro. Cada clic hace una acción en la app; lo que se dice, a definir.
 ▸ clic toca *Viaje YA*
 ▸ clic elige *Auto*
@@ -305,7 +298,7 @@ y, sola, "El tiempo enseña nuestro andar".
 (La música de fondo sube con cada clic.)
 ▸ clic
 
-### 31 · Gracias — 0:50 — **[36:00]**
+### 30 · Gracias — 0:50 — **[35:25]**
 ▸ clic "A nuestros docentes, Cecilia Ortiz, María Irene Mac William y José Luis D'Agostino."
 ▸ clic "A quienes respondieron la encuesta y salieron a probar la app."
 ▸ clic "Y a nuestras familias, amigos, compañeros y a la UTN."
