@@ -64,20 +64,20 @@ nombres con `data-izq` / `data-der` (si no, se usan los que le pasa el script).
   toque en ese teléfono (y el derecho, "atrás" en Android).
 - **Pantallas con un solo celular:** `data-celulares="izq"` (o `"der"`). El título suma *· Solo izquierdo*
   (o *derecho*); el script centra ese celular y deja el otro detrás, conectado. Hoy son el viaje
-  planificado, la comunidad, el perfil y el superadmin, con el celular del líder; el Viaje Ya usa los dos.
-  El viaje en vivo (pantalla 20) y el entrenamiento (pantalla 21) son grabados, sin celulares.
+  planificado, el entrenamiento (hasta que arranca su video), la comunidad, el perfil y el superadmin, con
+  el celular del líder; el Viaje Ya usa los dos. El viaje en vivo (pantalla 20) es grabado, sin celulares.
 - Si queda un solo celular (`Ctrl+Alt+1/2` del script), se centra y se ocultan las etiquetas. En las
   pantallas con `data-celulares="izq"` (o `"der"`) la etiqueta de ese celular se ve, a su izquierda.
 - Sin el script (ensayo), se dibuja dónde van a quedar los celulares; la tecla **S** prueba el modo
   de un solo celular.
-- **Entrenamiento grabado (pantalla 21):** no usa celulares. Al entrar arranca `videopepi.html`, una
-  simulación de la app de 1:03: la pestaña Entrenar (circuitos y las sesiones de un circuito), la salida
-  contra el fantasma y el modo competitivo. Va sin sonido ni controles y se descarga al salir de la
-  pantalla. Los pasos del guion se encienden solos: el video le avisa a la página qué parte muestra
-  (`postMessage` con `{ mesh: 'video', paso }`) y se encienden los pasos hasta el que tiene ese
-  `data-video`. Para que un video aparezca recién con un paso, en vez de al entrar, se saca la clase
-  `siempre` de `.video-paso` y se le pone `data-evento="video"` a ese paso. Se abre con `?sinEtiqueta`:
-  el nombre no va arriba del celular sino al costado, como en las demás (`data-izq="Lucía Fernández"`).
+- **Entrenamiento (pantalla 21):** empieza en vivo con el celular del líder (pestaña Entrenar: circuitos y
+  sesiones). Desde el paso "Contra el fantasma" (`data-evento="video"`) el celular se esconde (el título
+  deja de pedir celulares) y en su lugar corre `videopepi.html`: la salida contra el fantasma y el modo
+  competitivo. Arranca solo, sin sonido ni controles, y se descarga al volver atrás o al salir de la
+  pantalla. Cada capítulo del video le avisa a la página qué parte muestra (`postMessage` con
+  `{ mesh: 'video', paso }`) y se encienden los pasos hasta el que tiene ese `data-video`: "Modo
+  competitivo" se enciende solo. Para que un video arranque al entrar a la pantalla, sin esperar un
+  paso, se le pone la clase `siempre` a `.video-paso`.
 - **Viaje en vivo grabado (pantalla 20):** no usa celulares. `video-bau-manu.html?embebido` dibuja solo
   las dos pantallas de la app donde irían los espejos, sobre el escenario de la demo, con las etiquetas de
   Manu Viale (líder) y Bauti Casoria (participante) por `data-izq` / `data-der`: del lado de afuera de cada

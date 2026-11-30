@@ -1,6 +1,6 @@
 # Guion de la defensa — Mesh
 
-Guion para las 29 pantallas de `index.html`. Duración objetivo: **36 minutos**, con unos 4 de margen.
+Guion para las 29 pantallas de `index.html`. Duración objetivo: **36 minutos y medio**, con unos 3 y medio de margen.
 
 - **Lo que va entre comillas se dice.** No hay que leerlo: es la idea y el tono. Mejor decirlo con
   palabras propias que recitarlo.
@@ -20,7 +20,7 @@ Los cambios de presentador coinciden con las pantallas "Le pasamos el mouse a qu
 | 1. El problema y la solución | 1 a 8 | 4:25 | Manuel (PO) |
 | 2. Cómo lo construimos | 9 a 13 | 4:00 | Pedro (SM) |
 | 3. Mesh, por dentro | 14 a 16 | 3:30 | Un dev |
-| 4. Demo en vivo | 17 a 24 | 18:00 | Un narrador con el mouse y dos devs con los celulares (líder y participante) |
+| 4. Demo en vivo | 17 a 24 | 18:30 | Un narrador con el mouse y dos devs con los celulares (líder y participante) |
 | 5. Cierre | 25 a 29 | 5:30 (con ~2:30 del Viaje YA, a ajustar) | Un dev; Gon desde la invitación hasta el final |
 
 **Demo:** quien narra maneja el mouse y nunca toca los celulares. Quienes tienen los teléfonos
@@ -156,7 +156,7 @@ seguridad vial, moto y auto quedan afuera de todo ranking y comparación de velo
 
 ---
 
-## Bloque 4 · Demo en vivo (17 a 24) · 18:00
+## Bloque 4 · Demo en vivo (17 a 24) · 18:30
 
 Antes de empezar: los dos teléfonos desbloqueados, con datos y el GPS encendido; la sesión del líder
 y la del participante ya iniciadas. Si algo falla, el script se maneja con las teclas de
@@ -213,21 +213,20 @@ Detrás de escena: "Una posición cada 5 segundos. El desvío lo detecta el moto
 no una persona."
 ▸ clic
 
-### 21 · Demo 4: Entrenar y competir — 2:00 · grabada
-Esta pantalla es **demo grabada, no en vivo**: no se tocan los celulares. Al entrar arranca solo el video
-(`videopepi.html`, una simulación de la app de 1:03) y se narra encima. **Los pasos de la izquierda se
-encienden solos** a medida que avanza el video: no hace falta hacer clic hasta que termina.
-● Circuitos y su evolución: (el video abre en la pestaña **Entrenar**) "Esta es la pestaña de
-entrenamiento. Las salidas que se repiten sobre el mismo recorrido forman un circuito: el mejor ritmo,
-el último y estas barras, que muestran cómo venís evolucionando."
-● Las sesiones de un circuito: (a los 8 segundos, toca el primer circuito) "Adentro de un circuito están
-sus sesiones, cada salida con su distancia, su ritmo y el tiempo en movimiento. Cualquiera se puede
-repetir."
-● Contra el fantasma: (a los 17 segundos pasa a la salida) "Esto no se puede hacer en un aula, así que
-lo mostramos en la simulación: se sale contra el fantasma, una salida anterior, y la app dice en vivo si
-vas adelante o atrás, y por cuánto."
-● Modo competitivo: (a los 47 segundos) "Y en modo competitivo, el grupo tiene una clasificación en vivo
-por distancia. Solo en bici, running y trekking."
+### 21 · Demo 4: Entrenar y competir — 2:30 · un celular, después video
+Primero **en vivo con el celular del líder**, en la pestaña **Entrenar**. Desde "Contra el fantasma" el
+celular se esconde y corre el video (`videopepi.html`, una simulación de la app de 46 segundos).
+▸ clic Circuitos y su evolución: (en el celular, pestaña Entrenar, sección Circuitos) "Esta es la
+pestaña de entrenamiento. Las salidas que se repiten sobre el mismo recorrido forman un circuito: el
+mejor ritmo, el último y estas barras, que muestran cómo venís evolucionando."
+▸ clic Las sesiones de un circuito: (tocar un circuito) "Adentro de un circuito están sus sesiones, cada
+salida con su distancia, su ritmo y el tiempo en movimiento. Cualquiera se puede repetir."
+▸ clic Contra el fantasma: (arranca el video, ya en la salida) "Esto no se puede hacer en un aula, así
+que lo mostramos en una simulación: se sale contra el fantasma, una salida anterior, y la app dice en
+vivo si vas adelante o atrás, y por cuánto."
+● Modo competitivo: **se enciende solo** cuando el video llega a esa parte (a los 30 segundos) "Y en
+modo competitivo, el grupo tiene una clasificación en vivo por distancia. Solo en bici, running y
+trekking."
 Detrás de escena: "En moto y auto no hay entrenamiento, fantasma ni rankings, por seguridad vial. Y no
 es solo la pantalla: el backend lo rechaza."
 ▸ clic (cuando ya está encendido el último paso, pasa a la pantalla siguiente)
@@ -247,7 +246,7 @@ consentimiento vigente, el backend no publica la posición. Pero el recorrido se
 perderlo."
 ▸ clic
 
-### 24 · Demo 7: Superadmin — 2:30 · un celular · **[29:55]**
+### 24 · Demo 7: Superadmin — 2:30 · un celular · **[30:25]**
 ▸ clic Usuarios, grupos y viajes: "Para operar la plataforma hay un backoffice de superadmin."
 ▸ clic Auditoría: "Cada acción del administrador queda auditada."
 ▸ clic Reportes: "Y los reportes son solo agregados: sin datos personales, sin posiciones y sin
@@ -276,8 +275,11 @@ entre dos o tres personas."
 
 ### 27 · Lecciones — 1:00
 "Si arrancáramos de nuevo…"
-▸ clic "Repetiríamos: delegar la autenticación en Firebase, diseñar primero la API y desplegar temprano, y
-tener un plan B para los mapas."
+▸ clic "Repetiríamos: no reinventar lo que ya existe. El login no lo programamos, lo delegamos en
+Firebase; el mapa y las rutas, en Google Maps; los cálculos de distancia, en PostGIS, y la base, en
+Supabase. Así pusimos el tiempo en lo que nadie más tiene: la coordinación del grupo en tiempo real y el
+motor de eventos. También diseñar primero la API y desplegar temprano. Y cuando dependés de un servicio
+externo, tener un plan B, como hicimos con los mapas."
 ▸ clic "Cambiaríamos: planificar con el calendario académico desde el primer día, probar la tecnología
 con datos reales antes de diseñar, y registrar cada cambio de alcance en la WBS, el cronograma y el
 presupuesto."
@@ -290,7 +292,7 @@ Al entrar: "¿Nos regalan un minuto más?"
 ▸ clic "Juntos." (entra la caravana con los seis)
 ▸ clic
 
-### 29 · El Viaje Final y la M de Mesh — Gon — ~2:30 (a ajustar) — **[35:25]**
+### 29 · El Viaje Final y la M de Mesh — Gon — ~2:30 (a ajustar) — **[35:55]**
 Un celular con la app en el centro. Cada clic hace una acción en la app; lo que se dice, a definir.
 El viaje se llama *El Viaje Final*. Es la última pantalla.
 ▸ clic toca *Viaje YA*

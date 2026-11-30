@@ -1424,15 +1424,15 @@
     </ol>
   </section>
 
-  <section class="slide demo" data-seccion="Demo" data-quien="" data-izq="Lucía Fernández">
+  <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares="izq">
     <header class="demo-cabeza"><p class="kicker">Demo · 4 de 7 · Entrenamiento</p><h3>Entrenar y competir</h3></header>
-    <!-- Demo grabada: videopepi.html arranca solo al entrar (pestaña Entrenar → fantasma → modo competitivo).
-         Los pasos se encienden solos con el video: cada parte avisa su data-video. -->
-    <div class="video-paso siempre"><iframe data-src="videopepi.html?auto&sinEtiqueta" tabindex="-1" title="Entrenamiento: circuitos, fantasma y modo competitivo"></iframe></div>
+    <!-- Primero en vivo con el celular del líder (pestaña Entrenar). Desde "Contra el fantasma" (data-evento="video")
+         el celular se esconde y corre videopepi.html; cada capítulo enciende solo su paso (data-video). -->
+    <div class="video-paso"><iframe data-src="videopepi.html?auto&sinEtiqueta" tabindex="-1" title="Entrenamiento: fantasma y modo competitivo"></iframe></div>
     <ol class="guion">
-      <li class="paso" data-video="circuitos">Circuitos y su evolución</li>
-      <li class="paso" data-video="sesiones">Las sesiones de un circuito</li>
-      <li class="paso" data-video="fantasma">Contra el fantasma</li>
+      <li class="paso">Circuitos y su evolución</li>
+      <li class="paso">Las sesiones de un circuito</li>
+      <li class="paso" data-evento="video" data-video="fantasma">Contra el fantasma</li>
       <li class="paso" data-video="competitivo">Modo competitivo</li>
     </ol>
     <aside class="detras"><span>Detrás de escena</span><strong>Sin fantasma en moto ni auto.</strong><p>Seguridad vial: lo bloquea el backend.</p></aside>
@@ -1506,7 +1506,7 @@
       <p class="kicker">Lecciones aprendidas</p>
       <h2 class="cinetico una-linea">Si arrancáramos de nuevo…</h2>
       <div class="dos-listas">
-        <div class="paso"><h3 style="--c: var(--good)">Repetiríamos</h3><ul><li>Firebase para la autenticación</li><li>API primero y deploy temprano</li><li>Un plan B para los mapas</li></ul></div>
+        <div class="paso"><h3 style="--c: var(--good)">Repetiríamos</h3><ul><li>No reinventar lo que ya existe</li><li>API primero y deploy temprano</li><li>Un plan B para los mapas</li></ul></div>
         <div class="paso"><h3 style="--c: var(--amber)">Cambiaríamos</h3><ul><li>Planificar con el calendario académico</li><li>Probar la tecnología antes de diseñar</li><li>Registrar cada cambio de alcance</li></ul></div>
       </div>
     </div>
