@@ -1010,10 +1010,6 @@
       </svg>
       <p class="datos">Proyecto Final · UTN FRC · Grupo 4 · 5K1 · 2026</p>
     </div>
-    <div class="ayuda-inicial">
-      <span><i class="raton der"></i>Clic derecho: avanzar</span>
-      <span><i class="raton izq"></i>Clic izquierdo: volver</span>
-    </div>
   </section>
   <section class="slide" data-seccion="Introducción" data-quien="">
     <div class="triptico">
@@ -1178,7 +1174,6 @@
     <div class="contenido abajo">
       <p class="kicker">A continuación</p>
       <h2>Cómo lo construimos.</h2>
-      <p class="pase"><i class="raton der"></i>Le pasamos el mouse a quien sigue</p>
     </div>
   </section>
 
@@ -1195,7 +1190,6 @@
       <div class="numeros">
         <div class="numero paso"><b class="contador" data-hasta="87">87</b><span>historias de usuario</span></div>
         <div class="numero paso"><b class="contador" data-hasta="14">14</b><span>épicas</span></div>
-        <div class="numero paso"><b>1</b><span>cambio de alcance, acordado con el PO</span></div>
       </div>
       <p class="golpe paso">Primero el núcleo. <span class="marcador">Después, lo que suma.</span></p>
     </div>
@@ -1272,7 +1266,6 @@
       <div class="indice"><i class="hecho"></i><i class="hecho"></i><i class="hecho"></i><i></i><i></i></div>
       <p class="kicker">A continuación</p>
       <h2 class="cinetico">Mesh, <span class="marcador">por dentro.</span></h2>
-      <p class="pase"><i class="raton der"></i>Le pasamos el mouse a quien sigue</p>
     </div>
   </section>
 
@@ -1432,7 +1425,6 @@
       <div class="indice"><i class="hecho"></i><i class="hecho"></i><i class="hecho"></i><i class="hecho"></i><i class="hecho"></i></div>
       <p class="kicker">Para cerrar</p>
       <h2 class="cinetico">Lo que nos <span class="marcador">llevamos.</span></h2>
-      <p class="pase"><i class="raton der"></i>Le pasamos el mouse a quien sigue</p>
     </div>
   </section>
 
@@ -1662,8 +1654,8 @@
   <div>
     <h3>Controles</h3>
     <dl>
-      <dt>Clic derecho</dt><dd>Avanzar o mostrar el próximo punto</dd>
-      <dt>Clic izquierdo</dt><dd>Retroceder</dd>
+      <dt>Clic izquierdo</dt><dd>Avanzar o mostrar el próximo punto</dd>
+      <dt>Clic derecho</dt><dd>Retroceder</dd>
       <dt>→ / Espacio</dt><dd>Avanzar (teclado o puntero)</dd>
       <dt>←</dt><dd>Retroceder</dd>
       <dt>F</dt><dd>Pantalla completa</dd>
@@ -1969,7 +1961,7 @@
     }, 1000)
   }
 
-  /* ---------- Mouse: derecho avanza, izquierdo vuelve ---------- */
+  /* ---------- Mouse: izquierdo avanza, derecho vuelve ---------- */
   let ultimoClic = 0
   document.addEventListener('contextmenu', (e) => e.preventDefault())
   document.addEventListener('mousedown', (e) => {
@@ -1977,8 +1969,8 @@
     const ahora = performance.now()
     if (ahora - ultimoClic < 220) return // evita saltar dos pantallas con un doble clic
     ultimoClic = ahora
-    if (e.button === 2 || e.button === 4) { e.preventDefault(); avanzar() }
-    else if (e.button === 0 || e.button === 3) { e.preventDefault(); retroceder() }
+    if (e.button === 0 || e.button === 4) { e.preventDefault(); avanzar() }
+    else if (e.button === 2 || e.button === 3) { e.preventDefault(); retroceder() }
   })
   // Los botones laterales del mouse (atrás/adelante) no deben navegar el historial.
   document.addEventListener('mouseup', (e) => { if (e.button === 3 || e.button === 4) e.preventDefault() })
