@@ -78,6 +78,10 @@ de ahí a la barra de tareas una vez, para tenerlo a mano.
 
 Si `Ctrl+Alt+Q` no responde, doble clic en **`Cerrar presentacion.cmd`**: hace lo mismo desde afuera, pero sin la animación.
 
+**Pantallas de demo con un solo celular:** si la presentación pide uno solo (su título suma
+*· Solo izquierdo* o *· Solo derecho*, ver `docs/presentacion-web/README.md`), el script centra ese celular
+y deja el otro detrás de la presentación, conectado. Al pasar a una pantalla de dos, vuelven a sus lados.
+
 **Un solo celular:** `Ctrl+Alt+1` o `Ctrl+Alt+2` sacan el espejo de ese lado. El que queda se mueve
 al centro y el fondo saca las etiquetas y el indicador "en vivo": solo el celular, sobre el logo.
 El que se quitó no se reconecta solo hasta que se aprieta el mismo atajo de nuevo; cuando su ventana

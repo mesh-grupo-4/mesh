@@ -11,7 +11,9 @@
      lugar el fondo solo (escenario.html).
   5. Abre una ventana de scrcpy por celular, alineada con los nombres del fondo.
      Con la presentación, los celulares se ven solo en las pantallas de demo:
-     la página lo avisa con su título ("Mesh · Defensa · Celulares").
+     la página lo avisa con su título ("Mesh · Defensa · Celulares"). Si
+     termina en "· Solo izquierdo" o "· Solo derecho", se ve solo ese celular,
+     centrado.
   6. Queda un ícono de Mesh en la bandeja de Windows (al lado del reloj) con
      el menú y los atajos. Si un espejo se corta, se reconecta solo.
 
@@ -83,6 +85,9 @@ $CIERRE_TITULO_FIN = 'Hasta pronto'   # título que pone cierre.html cuando Mesh
 # La página pone esta palabra en su título en las pantallas de demo: ahí se ven
 # los celulares; en el resto quedan detrás de la presentación.
 $DIAPOSITIVAS_TITULO_CELULARES = 'Celulares'
+# Pantallas de demo con un solo celular: el título suma "Solo izquierdo" o
+# "Solo derecho". Ese va al centro y el otro queda detrás (sigue conectado).
+$DIAPOSITIVAS_TITULO_SOLO = 'Solo (izquierdo|derecho)'   # sin anclar: el navegador puede sumar su nombre al título
 
 function Escribir-Paso([string]$texto) { Write-Host "`n> $texto" -ForegroundColor Cyan }
 function Fallar([string]$texto) {
@@ -827,6 +832,15 @@ function Pantalla-Pide-Celulares {
   return ([MeshVentana]::Titulo($hwndEscenario)) -match [regex]::Escape($DIAPOSITIVAS_TITULO_CELULARES)
 }
 
+# Lado que pide la pantalla actual: -1 los dos, 0 el izquierdo, 1 el derecho.
+function Lado-Pedido {
+  if ($SinDiapositivas -or $hwndEscenario -eq [IntPtr]::Zero) { return -1 }
+  if (([MeshVentana]::Titulo($hwndEscenario)) -match $DIAPOSITIVAS_TITULO_SOLO) {
+    if ($Matches[1] -eq 'izquierdo') { return 0 } else { return 1 }
+  }
+  return -1
+}
+
 function Escena-En-Foco {
   $foco = [MeshVentana]::GetForegroundWindow()
   if ($foco -eq [IntPtr]::Zero) { return $false }
@@ -883,6 +897,24 @@ function Actualizar-Disposicion([switch]$Forzar) {
     Calcular-Lugar $v
   }
   Escribir-Estado-Escenario
+}
+
+# Si la pantalla pide un solo celular, ese va al centro y el otro conserva su
+# lugar (queda detrás). Con uno quitado por Ctrl+Alt+1/2 manda Actualizar-Disposicion.
+function Ubicar-Segun-Pantalla([int]$lado) {
+  if ($espejos.Count -ne 2 -or $script:disposicionSolo) { return }
+  $elegido = $null
+  if ($lado -ge 0) { $elegido = @($espejos | Sort-Object CentroBase)[$lado] }
+  foreach ($v in $espejos) {
+    $centro = $v.CentroBase
+    if ($elegido -and $v.Indice -eq $elegido.Indice) { $centro = 0.5 }
+    if ($v.Centro -ne $centro) { $v.Centro = $centro; Calcular-Lugar $v }
+  }
+}
+
+function Se-Muestra($v, [int]$lado) {
+  if ($lado -lt 0 -or $espejos.Count -ne 2 -or $script:disposicionSolo) { return $true }
+  return $v.Centro -eq 0.5
 }
 
 # Con Ctrl+Alt+Q se suma un pedido de cierre numerado: la presentación lo atiende
@@ -1014,9 +1046,11 @@ function Vigilar {
     $script:proximoEscenario = (Get-Date).AddSeconds(2)
   }
 
+  $lado = Lado-Pedido
+  Ubicar-Segun-Pantalla $lado
   $vivos = @($espejos | Where-Object { Espejo-Vivo $_ })
   if ((Escena-En-Foco) -and (Pantalla-Pide-Celulares)) {
-    foreach ($v in $vivos) { Traer-Al-Frente $v }
+    foreach ($v in $vivos) { if (Se-Muestra $v $lado) { Traer-Al-Frente $v } else { Mandar-Atras $v } }
   } else {
     foreach ($v in $vivos) { Mandar-Atras $v }
   }

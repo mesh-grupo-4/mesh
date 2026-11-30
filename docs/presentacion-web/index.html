@@ -25,7 +25,9 @@
   Cómo sumar pantallas: copiar un <section class="slide"> y cambiar su contenido.
     data-seccion="..."      nombre de la parte (se ve abajo a la izquierda)
     data-quien="..."        quién la presenta (opcional; si está vacío no se muestra)
-    data-celulares          pantalla de demo: se ven los celulares espejados (ver más abajo)
+    data-celulares          pantalla de demo: se ven los dos celulares espejados (ver más abajo)
+    data-celulares="izq"    pantalla de demo con un solo celular, centrado: el de la izquierda
+                            (el líder) o, con "der", el de la derecha
     class="paso"            elementos que aparecen de a uno con cada clic derecho
     data-evento="x"         en un paso: al verse, la pantalla suma la clase ev-x (y .ev-x se muestra)
     <video class="fondo">   video de fondo: arranca al entrar, se frena al salir.
@@ -34,6 +36,8 @@
   Celulares: en las pantallas con data-celulares el título de la página pasa a
   "Mesh · Defensa · Celulares". espejar-celulares.ps1 lee ese título y muestra
   los espejos solo ahí; en el resto quedan escondidos detrás de la presentación.
+  Con data-celulares="izq" o "der" el título suma "· Solo izquierdo" o
+  "· Solo derecho": el script centra ese celular y esconde el otro.
   Lugar de los celulares: mismos parámetros que docs/presentacion/escenario.html
   (izq, rolIzq, der, rolDer, arriba, alto, celulares, estado).
 -->
@@ -614,8 +618,10 @@
   @keyframes late { 0%, 100% { box-shadow: 0 0 0 0 rgba(79,180,119,.6); } 50% { box-shadow: 0 0 0 .8vh rgba(79,180,119,0); } }
   /* Un solo celular (Ctrl+Alt+1/2 del script): centrado, sin etiquetas ni "en vivo". */
   .etq, .enlace-vivo, .halo, .guia { transition: opacity .35s ease, left .35s ease; }
-  body.solo .etq, body.solo .enlace-vivo, body.solo #halo2, body.solo #guia2 { opacity: 0; }
-  body.solo #halo1, body.solo #guia1 { left: 50vw !important; }
+  /* Lo mismo en las pantallas que piden un solo celular (data-celulares="izq" o "der"). */
+  body.solo .etq, body.solo .enlace-vivo, body.solo #halo2, body.solo #guia2,
+  body.uno .etq, body.uno .enlace-vivo, body.uno #halo2, body.uno #guia2 { opacity: 0; }
+  body.solo #halo1, body.solo #guia1, body.uno #halo1, body.uno #guia1 { left: 50vw !important; }
   /* Sin el script (ensayo): dónde van a quedar los celulares. */
   .guia {
     display: none; position: absolute; transform: translateX(-50%);
@@ -624,6 +630,20 @@
     background: #1c1c1c; border: 2px dashed #3a3a3a;
   }
   body.ensayo .guia { display: block; }
+
+  /* Video dentro de una pantalla de demo (videopepi.html): aparece con el paso data-evento="video"
+     (o al entrar, con la clase "siempre") y ocupa el lugar del celular. El iframe sube 92 px para dejar afuera el título propio del video. */
+  .video-paso { position: absolute; left: 50%; transform: translateX(-50%); top: calc(var(--arriba) * 100vh); height: calc(var(--alto) * 100vh); width: calc(var(--alto) * 100vh * .47); overflow: hidden; border-radius: 3vh; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+  .video-paso iframe { position: absolute; left: 50%; transform: translateX(-50%); top: -92px; width: 44vw; height: calc(100% + 92px); border: 0; background: transparent; }
+  .slide.ev-video .video-paso, .video-paso.siempre { opacity: 1; }
+
+  /* Demo grabada con dos celulares (video-bau-manu.html?embebido): el iframe cubre la pantalla, transparente,
+     y dibuja solo las dos pantallas de la app donde irían los espejos. Debajo se ve el escenario de la demo. */
+  .video-celulares { position: absolute; inset: 0; pointer-events: none; }
+  .video-celulares iframe { width: 100%; height: 100%; border: 0; background: transparent; }
+  .guion .paso.sub { display: none; }
+  body.con-escenario #escenario { opacity: 1; }
+  body.con-escenario .guia { display: none; }
 
   .demo-cabeza {
     position: absolute; left: 0; right: 0; top: 0; height: calc(var(--arriba) * 100vh);
@@ -664,6 +684,7 @@
     border-radius: 2vh; background: #000; display: none;
   }
   .slide.con-video .video-demo { display: block; }
+  .slide.ev-video .video-demo { display: none; }
   /* Pantallas más cuadradas (4:3, 5:4): los márgenes al costado de los celulares se achican. */
   @media (max-aspect-ratio: 3/2) {
     .guion { left: 1.6vw; width: 14vw; }
@@ -1226,7 +1247,7 @@
       <p class="kicker">Cómo trabajamos</p>
       <h2 class="cinetico una-linea">Scrum, en sprints de <span class="marcador">15 días.</span></h2>
       <div class="fila-pildoras paso"><small>Ritmo</small><div class="pildoras"><span>Planning</span><span>Review con el PO</span><span>Retro</span></div></div>
-      <div class="fila-pildoras paso"><small>Herramientas</small><div class="pildoras"><span>Jira</span><span>Planning Poker</span><span>GitHub</span><span>Discord</span></div></div>
+      <div class="fila-pildoras paso"><small>Herramientas</small><div class="pildoras"><span>Jira</span><span>GitHub</span><span>Discord</span></div></div>
       <div class="fila-pildoras paso"><small>Calidad</small><div class="pildoras"><span class="borde-acento">Code review en cada PR</span><span>Definition of Done</span></div></div>
     </div>
   </section>
@@ -1301,11 +1322,11 @@
       <p class="kicker">Arquitectura</p>
       <h2 class="cinetico una-linea">Tres piezas. <span class="marcador">Un canal en vivo.</span></h2>
       <div class="arq-simple">
-        <div class="bloque entra"><b>App</b><span>Expo · React Native</span></div>
+        <div class="bloque entra"><b>App Mobile</b><span>Expo · React Native</span></div>
         <div class="cable entra"><span>Socket.io</span><i></i><em></em></div>
         <div class="bloque central entra"><b>Backend</b><span>Node · Express · Zod</span></div>
         <div class="cable entra"><span>Prisma</span><i></i><em></em></div>
-        <div class="bloque entra"><b>PostGIS</b><span>PostgreSQL · Supabase</span></div>
+        <div class="bloque entra"><b>Base de Datos</b><span>PostgreSQL · Supabase</span></div>
       </div>
       <div class="pildoras centradas paso"><span>Firebase Auth</span><span>Google Maps</span><span>OpenStreetMap de respaldo</span><span>CI/CD a un VPS</span></div>
     </div>
@@ -1347,24 +1368,14 @@
     <div class="velo izq"></div>
     <div class="contenido abajo">
       <div class="indice"><i class="hecho"></i><i class="hecho"></i><i class="hecho"></i><i class="hecho"></i><i></i></div>
-      <p class="kicker">Demo · Dos celulares</p>
+      <p class="kicker">Demo en vivo</p>
       <h2 class="cinetico">Ahora, <span class="marcador">en vivo.</span></h2>
-      <div class="pildoras numeradas paso"><span><i>1</i>Invitación</span><span><i>2</i>Viaje planificado</span><span><i>3</i>Viaje Ya</span><span><i>4</i>En movimiento</span><span><i>5</i>Fantasma</span><span><i>6</i>Comunidad</span><span><i>7</i>Perfil</span><span><i>8</i>Superadmin</span></div>
+      <div class="pildoras numeradas paso"><span><i>1</i>Viaje planificado</span><span><i>2</i>Viaje Ya</span><span><i>3</i>En movimiento</span><span><i>4</i>Fantasma</span><span><i>5</i>Comunidad</span><span><i>6</i>Perfil</span><span><i>7</i>Superadmin</span></div>
     </div>
   </section>
 
-  <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares>
-    <header class="demo-cabeza"><p class="kicker">Demo · 1 de 8 · Antes de salir</p><h3>Invitación a un grupo</h3></header>
-    <ol class="guion">
-      <li class="paso">Llega la invitación</li>
-      <li class="paso">Ver el grupo antes</li>
-      <li class="paso">Aceptar</li>
-    </ol>
-    <aside class="detras"><span>Detrás de escena</span><strong>Dos roles. Nada más.</strong><p>El backend valida cada acción del líder.</p></aside>
-  </section>
-
-  <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares>
-    <header class="demo-cabeza"><p class="kicker">Demo · 2 de 8 · Antes de salir</p><h3>Crear un viaje planificado</h3></header>
+  <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares="izq">
+    <header class="demo-cabeza"><p class="kicker">Demo · 1 de 7 · Antes de salir</p><h3>Crear un viaje planificado</h3></header>
     <ol class="guion">
       <li class="paso">Ruta y paradas</li>
       <li class="paso">Amigos</li>
@@ -1376,7 +1387,7 @@
   </section>
 
   <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares>
-    <header class="demo-cabeza"><p class="kicker">Demo · 3 de 8 · Antes de salir</p><h3>Viaje Ya</h3></header>
+    <header class="demo-cabeza"><p class="kicker">Demo · 2 de 7 · Antes de salir</p><h3>Viaje Ya</h3></header>
     <ol class="guion">
       <li class="paso">Salir ya</li>
       <li class="paso">Invitar</li>
@@ -1386,31 +1397,40 @@
     <aside class="detras"><span>Detrás de escena</span><strong>Un QR por viaje.</strong><p>Vence cuando el viaje arranca.</p></aside>
   </section>
 
-  <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares>
-    <header class="demo-cabeza"><p class="kicker">Demo · 4 de 8 · En movimiento</p><h3>El viaje en vivo</h3></header>
-    <!-- Opcional: si existe este video (grabado en una salida real), se muestra en lugar de los celulares. -->
-    <video class="video-demo" src="videos/demo-en-movimiento.mp4" muted playsinline preload="auto"></video>
+  <section class="slide demo" data-seccion="Demo" data-quien="">
+    <header class="demo-cabeza"><p class="kicker">Demo · 3 de 7 · En movimiento</p><h3>El viaje en vivo</h3></header>
+    <!-- Demo grabada: video-bau-manu.html con las dos pantallas (Manu, líder; Bauti, participante) donde irían los
+         espejos, sobre el escenario de la demo. Cada clic avanza una diapositiva del video: el paso del guion
+         muestra la foto de esa parte y su .sub, el clip. "Métricas y gastos" es solo foto. -->
+    <div class="video-celulares"><iframe data-src="video-bau-manu.html?embebido" tabindex="-1" title="El viaje en vivo: alertas, paradas, desvíos, atraso e incidente"></iframe></div>
     <ol class="guion">
-      <li class="paso">El grupo en el mapa</li>
-      <li class="paso">Una parada</li>
-      <li class="paso">Alerta de desvío</li>
-      <li class="paso">Cerca mío</li>
+      <li class="paso">Alerta con ubicación<span class="paso sub"></span></li>
+      <li class="paso">Parada y cerca mío<span class="paso sub"></span></li>
+      <li class="paso">Desvío del grupo<span class="paso sub"></span></li>
+      <li class="paso">Desvío individual<span class="paso sub"></span></li>
+      <li class="paso">Atraso<span class="paso sub"></span></li>
+      <li class="paso">Posible incidente<span class="paso sub"></span></li>
+      <li class="paso">Métricas y gastos</li>
     </ol>
     <aside class="detras"><span>Detrás de escena</span><strong>Una posición cada 5 segundos.</strong><p>El desvío lo detecta el motor, no una persona.</p></aside>
   </section>
 
-  <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares>
-    <header class="demo-cabeza"><p class="kicker">Demo · 5 de 8 · En movimiento</p><h3>Entrenamiento contra el fantasma</h3></header>
+  <section class="slide demo" data-seccion="Demo" data-quien="">
+    <header class="demo-cabeza"><p class="kicker">Demo · 4 de 7 · Entrenamiento</p><h3>Entrenar y competir</h3></header>
+    <!-- Demo grabada: videopepi.html arranca solo al entrar (pestaña Entrenar → fantasma → modo competitivo).
+         Los pasos se encienden solos con el video: cada parte avisa su data-video. -->
+    <div class="video-paso siempre"><iframe data-src="videopepi.html?auto" tabindex="-1" title="Entrenamiento: circuitos, fantasma y modo competitivo"></iframe></div>
     <ol class="guion">
-      <li class="paso">Elegir un recorrido</li>
-      <li class="paso">Salir contra el fantasma</li>
-      <li class="paso">¿Adelante o atrás?</li>
+      <li class="paso" data-video="circuitos">Circuitos y su evolución</li>
+      <li class="paso" data-video="sesiones">Las sesiones de un circuito</li>
+      <li class="paso" data-video="fantasma">Contra el fantasma</li>
+      <li class="paso" data-video="competitivo">Modo competitivo</li>
     </ol>
     <aside class="detras"><span>Detrás de escena</span><strong>Sin fantasma en moto ni auto.</strong><p>Seguridad vial: lo bloquea el backend.</p></aside>
   </section>
 
-  <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares>
-    <header class="demo-cabeza"><p class="kicker">Demo · 6 de 8 · Comunidad</p><h3>Rutas de la comunidad</h3></header>
+  <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares="izq">
+    <header class="demo-cabeza"><p class="kicker">Demo · 5 de 7 · Comunidad</p><h3>Rutas de la comunidad</h3></header>
     <ol class="guion">
       <li class="paso">Compartir una ruta</li>
       <li class="paso">Explorar</li>
@@ -1420,8 +1440,8 @@
     <aside class="detras"><span>Detrás de escena</span><strong>Recomiendo / No recomiendo.</strong><p>Sin comentarios: una comunidad acotada a propósito.</p></aside>
   </section>
 
-  <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares>
-    <header class="demo-cabeza"><p class="kicker">Demo · 7 de 8 · Comunidad</p><h3>Perfil</h3></header>
+  <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares="izq">
+    <header class="demo-cabeza"><p class="kicker">Demo · 6 de 7 · Comunidad</p><h3>Perfil</h3></header>
     <ol class="guion">
       <li class="paso">Tus datos</li>
       <li class="paso">Estadísticas e insignias</li>
@@ -1430,8 +1450,8 @@
     <aside class="detras"><span>Detrás de escena</span><strong>Sin consentimiento, no se publica.</strong><p>El recorrido se guarda igual.</p></aside>
   </section>
 
-  <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares>
-    <header class="demo-cabeza"><p class="kicker">Demo · 8 de 8 · Plataforma</p><h3>Superadmin y reportes</h3></header>
+  <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares="izq">
+    <header class="demo-cabeza"><p class="kicker">Demo · 7 de 7 · Plataforma</p><h3>Superadmin y reportes</h3></header>
     <ol class="guion">
       <li class="paso">Usuarios, grupos y viajes</li>
       <li class="paso">Auditoría</li>
@@ -1485,7 +1505,7 @@
   </section>
 
   <!-- Cierre · Invitación al Viaje YA: arranca la música (al 10 %) -->
-  <section class="slide separador ci-invitacion" data-seccion="Cierre" data-quien="Gon Ferraro">
+  <section class="slide separador ci-invitacion" data-seccion="Cierre" data-quien="">
     <video class="fondo" src="videos/ruta-cerros.mp4" muted loop playsinline preload="auto" data-velocidad="0.7"></video>
     <div class="velo abajo"></div>
     <div class="ci-inv-sombra"></div>
@@ -1503,7 +1523,7 @@
   </section>
 
   <!-- Cierre · Viaje YA de la UTN al Buen Pastor y la M de Mesh -->
-  <section class="slide ci-cierre" data-seccion="Cierre" data-quien="Gon Ferraro">
+  <section class="slide ci-cierre" data-seccion="Cierre" data-quien="">
     <div class="malla"></div>
     <div id="ci-lienzo">
 
@@ -1648,7 +1668,7 @@
     </div>
 
     <!-- Música de fondo: sube de volumen con cada paso. -->
-    <audio id="ci-musica" src="cierre/luz.mp3" preload="auto" loop></audio>
+    <audio id="ci-musica" src="cierre/finale.mp3" preload="auto" loop></audio>
 
     <!-- Un .paso por clic: el motor de la presentación los marca y el cierre los escucha. -->
     <div class="ci-pasos" hidden>
@@ -1785,14 +1805,20 @@
     })
   })
 
-  const pideCelulares = (s) => s.hasAttribute('data-celulares') && !s.classList.contains('con-video')
+  const pideCelulares = (s) => s.hasAttribute('data-celulares') && !s.classList.contains('con-video') && !s.classList.contains('ev-video')
+  // data-celulares="izq" / "der": la pantalla se muestra con un solo celular, centrado.
+  const LADOS = { izq: ' · Solo izquierdo', der: ' · Solo derecho' }
+  const ladoSolo = (s) => (dos && LADOS[s.dataset.celulares]) || ''
 
   function pintarEscena() {
     const s = slides[actual]
     const conCelulares = pideCelulares(s)
+    const solo = conCelulares ? ladoSolo(s) : ''
     document.body.classList.toggle('con-celulares', conCelulares)
+    document.body.classList.toggle('uno', !!solo)
+    document.body.classList.toggle('con-escenario', !!s.querySelector('.video-celulares'))
     if (document.title === TITULO_FIN) return
-    document.title = conCelulares ? TITULO_CELULARES : s.hasAttribute('data-final') ? TITULO_CIERRE : TITULO
+    document.title = conCelulares ? TITULO_CELULARES + solo : s.hasAttribute('data-final') ? TITULO_CIERRE : TITULO
   }
 
   /* ---------- Final: la pantalla data-final, que Ctrl+Alt+Q despide ---------- */
@@ -1881,6 +1907,25 @@
   function marcarEventos(s) {
     ;[...s.classList].filter((c) => c.startsWith('ev-')).forEach((c) => s.classList.remove(c))
     pasos(s).forEach((p) => { if (p.dataset.evento && p.classList.contains('visto')) s.classList.add('ev-' + p.dataset.evento) })
+    // El video arranca al llegar a su paso (o al entrar, si es "siempre") y se descarga al volver atrás o al salir de la pantalla.
+    s.querySelectorAll('.video-paso iframe').forEach((f) => {
+      const ver = (s.classList.contains('ev-video') || f.parentElement.classList.contains('siempre')) && s.classList.contains('activa')
+      if (ver) s.querySelectorAll('.video-demo').forEach((v) => v.pause())
+      if (ver && !f.getAttribute('src')) f.src = f.dataset.src
+      else if (!ver && f.getAttribute('src')) f.removeAttribute('src')
+    })
+    // Demo grabada con dos celulares: se carga al entrar, se descarga al salir, y cada paso visto es una diapositiva del video.
+    s.querySelectorAll('.video-celulares iframe').forEach((f) => {
+      if (!s.classList.contains('activa')) { if (f.getAttribute('src')) f.removeAttribute('src'); delete f.dataset.n; return }
+      const n = Math.max(0, pasos(s).filter((p) => p.classList.contains('visto')).length - 1)
+      if (!f.getAttribute('src')) {
+        const lugar = new URLSearchParams({ arriba: num('arriba', 0.13), alto, c: '0.30,0.70' })
+        // Los clics de mientras carga le llegan a la página vacía anterior: al cargar se le repite el paso actual.
+        f.onload = () => { if (f.dataset.n != null) f.contentWindow.postMessage({ mesh: 'ir', n: +f.dataset.n }, '*') }
+        f.src = f.dataset.src + '&' + lugar + '#s=' + (n + 1)
+      } else if (+f.dataset.n !== n) f.contentWindow.postMessage({ mesh: 'ir', n }, '*')
+      f.dataset.n = n
+    })
   }
 
   function ir(i, { todosLosPasos = false } = {}) {
@@ -1889,12 +1934,13 @@
     const s = slides[i]
     if (anterior && anterior !== s) {
       anterior.classList.remove('activa')
+      marcarEventos(anterior)
       anterior.querySelectorAll('video').forEach((v) => { v.pause(); v.currentTime = 0 })
       if (anterior.hasAttribute('data-final')) dejarElCierre()
     }
     pasos(s).forEach((p) => p.classList.toggle('visto', todosLosPasos))
-    marcarEventos(s)
     s.classList.add('activa')
+    marcarEventos(s)
     s.querySelectorAll('video').forEach((v) => {
       v.playbackRate = parseFloat(v.dataset.velocidad || '1')
       v.play().catch(() => {})
@@ -1912,14 +1958,26 @@
     arrancarReloj()
     const s = slides[actual]
     const pendiente = pasos(s).find((p) => !p.classList.contains('visto'))
-    if (pendiente) { pendiente.classList.add('visto'); marcarEventos(s); pendiente.querySelectorAll('.contador').forEach((c) => contar(c)) }
+    if (pendiente) { pendiente.classList.add('visto'); marcarEventos(s); pintarEscena(); pendiente.querySelectorAll('.contador').forEach((c) => contar(c)) }
     else if (actual < slides.length - 1) ir(actual + 1)
   }
+
+  // Un video de demo (videopepi.html) avisa qué parte está mostrando: se encienden los pasos hasta ese.
+  addEventListener('message', (e) => {
+    if (!e.data || e.data.mesh !== 'video') return
+    const s = slides[actual]
+    if (![...s.querySelectorAll('.video-paso iframe')].some((f) => f.contentWindow === e.source)) return
+    const ps = pasos(s)
+    const i = ps.findIndex((p) => p.dataset.video === e.data.paso)
+    if (i < 0) return
+    ps.forEach((p, k) => p.classList.toggle('visto', k <= i))
+    marcarEventos(s); pintarEscena()
+  })
 
   function retroceder() {
     const s = slides[actual]
     const hechos = pasos(s).filter((p) => p.classList.contains('visto'))
-    if (hechos.length) { hechos[hechos.length - 1].classList.remove('visto'); marcarEventos(s) }
+    if (hechos.length) { hechos[hechos.length - 1].classList.remove('visto'); marcarEventos(s); pintarEscena() }
     else if (actual > 0) ir(actual - 1, { todosLosPasos: true })
   }
 
@@ -2420,14 +2478,14 @@
   }
 
   // ===========================================================================
-  // Música de fondo (cierre/luz.mp3): arranca en la invitación y sube con cada paso
+  // Música de fondo (cierre/finale.mp3): arranca en la invitación y sube de a poco con cada paso
   // ===========================================================================
   const musica = $('ci-musica')
-  // Suena cierre/luz.mp3 ("Luz", Ciro y los Persas). Para probar otra sin tocar el archivo:
-  // index.html?musica=nombre usa cierre/nombre.mp3.
+  // Suena cierre/finale.mp3. Para probar otra sin tocar el archivo: index.html?musica=nombre usa
+  // cierre/nombre.mp3 (por ejemplo ?musica=luz, "Luz" de Ciro y los Persas).
   const otraMusica = (q.get('musica') || '').replace(/[^\w-]/g, '')
   if (otraMusica) musica.src = `cierre/${otraMusica}.mp3`
-  const temaMusica = otraMusica || 'luz'
+  const temaMusica = otraMusica || 'finale'
   /**
    * Temas que suenan más bajo: el recorrido de volumen (del 10 % de la invitación al 85 % de la M)
    * se estira a [desde, hasta]. Luz arranca al 50 % y termina al 100 %.
@@ -2441,6 +2499,9 @@
   }
   /** Arranca en la pantalla de invitación con este volumen. */
   const VOLUMEN_INVITACION = 0.1
+  /** Cuánto tarda en llegar a cada volumen: entra despacio y sube de a poco, sin saltos entre clic y clic. */
+  const SUBIDA_INVITACION_MS = 6000
+  const SUBIDA_PASO_MS = 4000
   /** Volumen en cada paso del Viaje YA (0 = Inicio de la app, 11 = la M y MESH). */
   const VOLUMEN_PASO = [0.14, 0.18, 0.22, 0.26, 0.31, 0.36, 0.42, 0.48, 0.54, 0.6, 0.7, 0.85]
   let volCuadro = 0
@@ -2456,18 +2517,18 @@
     }
     volCuadro = requestAnimationFrame(cuadro)
   }
-  function musicaA(v) {
+  function musicaA(v, ms = SUBIDA_PASO_MS) {
     if (musica.paused) {
       musica.volume = 0
       // Sin un clic previo el navegador no deja reproducir: se reintenta en el próximo paso.
       musica.play().catch(() => {})
     }
-    volumenMusica(ajustarVolumen(v))
+    volumenMusica(ajustarVolumen(v), ms)
   }
   const musicaPaso = (n) => musicaA(VOLUMEN_PASO[Math.min(n, VOLUMEN_PASO.length - 1)])
   /** Fuera del Viaje YA: suena bajita en la invitación y se apaga en cualquier otra pantalla. */
   function musicaFueraDelViaje() {
-    if (invitacion?.classList.contains('activa')) musicaA(VOLUMEN_INVITACION)
+    if (invitacion?.classList.contains('activa')) musicaA(VOLUMEN_INVITACION, SUBIDA_INVITACION_MS)
     else volumenMusica(0, 900)
   }
   if (invitacion) {
