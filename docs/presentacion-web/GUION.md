@@ -1,6 +1,6 @@
 # Guion de la defensa — Mesh
 
-Guion para las 30 pantallas de `index.html`. Duración objetivo: **36 minutos**, con unos 4 de margen.
+Guion para las 29 pantallas de `index.html`. Duración objetivo: **36 minutos**, con unos 4 de margen.
 
 - **Lo que va entre comillas se dice.** No hay que leerlo: es la idea y el tono. Mejor decirlo con
   palabras propias que recitarlo.
@@ -21,7 +21,7 @@ Los cambios de presentador coinciden con las pantallas "Le pasamos el mouse a qu
 | 2. Cómo lo construimos | 9 a 13 | 4:00 | Pedro (SM) |
 | 3. Mesh, por dentro | 14 a 16 | 3:30 | Un dev |
 | 4. Demo en vivo | 17 a 24 | 18:00 | Un narrador con el mouse y dos devs con los celulares (líder y participante) |
-| 5. Cierre | 25 a 30 | 5:30 (con ~2:00 del Viaje YA, a ajustar) | Un dev, Gon en el Viaje YA y Manuel en las gracias |
+| 5. Cierre | 25 a 29 | 5:30 (con ~2:30 del Viaje YA, a ajustar) | Un dev; Gon desde la invitación hasta el final |
 
 **Demo:** quien narra maneja el mouse y nunca toca los celulares. Quienes tienen los teléfonos
 solo hacen lo que el narrador va diciendo. Para avanzar se hace clic **en los costados**: un clic sobre
@@ -183,14 +183,16 @@ se calcula igual con OpenStreetMap." Si hay tiempo: "Y crear, iniciar o finaliza
 líder: el backend lo valida en cada pedido, no solo la pantalla."
 ▸ clic
 
-### 19 · Demo 2: Viaje Ya — 2:00
-▸ clic Salir ya: "A veces no hay nada que planificar: Viaje Ya arranca en el momento."
-▸ clic Invitar: "Invita a quien quiera."
-▸ clic Sumarse con QR: "O el otro escanea el QR y se suma."
-▸ clic Sin ruta: "Aunque no haya ruta, el grupo se sigue igual en el mapa."
-Detrás de escena: "El QR es único por viaje y vence cuando el viaje arranca. Si quien lo escanea no tiene
-la app, llega a una página que lo guía."
-▸ clic
+### 19 · Demo 2: Viaje Ya — 2:00 · dos celulares
+En pantalla solo el título y los dos celulares: no hay guion ni "detrás de escena" escritos, todo esto se dice.
+- Salir ya: "A veces no hay nada que planificar: Viaje Ya arranca en el momento."
+- Invitar: "Invita a quien quiera."
+- Sumarse con QR: "O el otro escanea el QR y se suma."
+- Sin ruta: "Aunque no haya ruta, el grupo se sigue igual en el mapa."
+- Detrás de escena: "El QR es único por viaje y vence cuando el viaje arranca. Si quien lo escanea no tiene
+  la app, llega a una página que lo guía."
+
+▸ clic (pasa a la demo 3)
 
 ### 20 · Demo 3: El viaje en vivo — 4:30 (el flujo más importante) · grabada
 Esta pantalla es **demo grabada, no en vivo**: no se tocan los celulares. Se ven las dos pantallas de la
@@ -255,7 +257,7 @@ velocidades."
 
 ---
 
-## Bloque 5 · Cierre (25 a 30) · 5:30
+## Bloque 5 · Cierre (25 a 29) · 5:30
 
 ### 25 · Lo que nos llevamos — 0:10
 → se pasa el mouse. ▸ clic
@@ -282,26 +284,26 @@ presupuesto."
 ▸ clic
 
 ### 28 · Invitación — Gon
-"Ahora, los invitamos a acompañarnos en nuestro próximo viaje." Entra la música, despacio, y sube de a poco con cada clic.
+Tres frases, una por clic; cada una reemplaza a la anterior. Entra la música, despacio, y sube de a poco con cada clic.
+Al entrar: "¿Nos regalan un minuto más?"
+▸ clic "Hagamos un último viaje."
+▸ clic "Juntos." (entra la caravana con los seis)
 ▸ clic
 
-### 29 · Viaje YA y la M de Mesh — Gon — ~2:00 (a ajustar)
+### 29 · El Viaje Final y la M de Mesh — Gon — ~2:30 (a ajustar) — **[35:25]**
 Un celular con la app en el centro. Cada clic hace una acción en la app; lo que se dice, a definir.
+El viaje se llama *El Viaje Final*. Es la última pantalla.
 ▸ clic toca *Viaje YA*
 ▸ clic elige *Auto*
-▸ clic escribe "Buen Pastor" y aparecen las sugerencias
-▸ clic elige el Paseo del Buen Pastor y *Ir a este destino* → sala de espera con Gon
+▸ clic sube el teclado y se escribe "Buen Pastor" (las teclas se iluminan); aparecen las sugerencias
+▸ clic elige el Paseo del Buen Pastor (baja el teclado) e *Ir a este destino* → sala de espera con Gon
 ▸ clic se une Manuel ▸ clic Pedro ▸ clic Joaco ▸ clic Franco ▸ clic Bauti (cada uno suena y aparece su cartel)
 ▸ clic *Arrancar viaje*: la ruta UTN → Buen Pastor y los seis en la UTN
+▸ clic el grupo llega al Buen Pastor: "¡Lo logramos! Llegamos a nuestra meta · 6 de 6 en destino"
 ▸ clic la ruta se convierte en la M, el grupo la recorre y queda *MESH* con "Muchas gracias por su atención."
-y, sola, "El tiempo enseña nuestro andar".
-(La música de fondo sube con cada clic.)
-▸ clic
-
-### 30 · Gracias — 0:50 — **[35:25]**
-▸ clic "A nuestros docentes, Cecilia Ortiz, María Irene Mac William y José Luis D'Agostino."
-▸ clic "A quienes respondieron la encuesta y salieron a probar la app."
-▸ clic "Y a nuestras familias, amigos, compañeros y a la UTN."
+A partir de acá no se toca nada: a los 5 segundos se va el texto, Mesh se achica hacia arriba y entran solos,
+de a uno, "Gracias" · "A nuestros docentes" · "A nuestras familias" · "A nuestros amigos".
+(La música de fondo sube con cada clic hasta el 100 % y sigue sonando: se baja a mano con el volumen de la notebook.)
 Queda esta pantalla para las preguntas. Al terminar: `Ctrl+Alt+Q`, y la pantalla se funde a negro.
 
 ---

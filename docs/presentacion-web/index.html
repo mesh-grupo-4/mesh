@@ -428,9 +428,6 @@
   .desafio p em { font-style: normal; color: var(--good); font-weight: 650; }
 
   /* ---------- Agradecimientos ---------- */
-  .gracias-lista { list-style: none; margin-top: calc(var(--u) * 3.2); display: grid; gap: calc(var(--u) * 1.5); max-width: calc(var(--u) * 70); }
-  .gracias-lista li { font-size: calc(var(--u) * 2.1); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
-  .gracias-lista small { display: block; margin-top: calc(var(--u) * .35); font-size: calc(var(--u) * 1.4); font-weight: 400; color: var(--text-dim); }
 
   /* ---------- Cierre: la animación de Mesh (docs/presentacion/cierre.html) ---------- */
   .final iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; background: transparent; }
@@ -956,11 +953,57 @@
   .ci-inv-linea { fill: none; stroke: rgba(255,255,255,.5); stroke-width: 5; stroke-dasharray: 3 22; stroke-linecap: round; }
   .ci-inv-integrantes text { font: 700 28px var(--font); fill: #fff; text-anchor: middle; dominant-baseline: central; }
   .ci-inv-integrantes g { opacity: 0; transition: opacity .8s ease; }
-  .ci-invitacion.activa .ci-inv-integrantes g { opacity: 1; transition-delay: calc(var(--i) * 140ms + 300ms); }
+  .ci-invitacion.activa:has(.ci-inv-ultima.visto) .ci-inv-integrantes g { opacity: 1; transition-delay: calc(var(--i) * 140ms + 300ms); }
   .ci-invitacion h2.ci-inv-titulo { font-size: calc(var(--u) * 6.2); max-width: 20ch; }
+  /* Las tres frases ocupan el mismo lugar: la nueva entra palabra por palabra y la anterior sube y se va. */
+  .ci-inv-frases { display: grid; align-items: end; }
+  .ci-inv-frase { grid-area: 1 / 1; transition: opacity .45s ease, transform .55s cubic-bezier(.2, .7, .3, 1); }
+  .ci-inv-frase:has(~ .ci-inv-frase.visto) { opacity: 0; transform: translateY(calc(var(--u) * -1.6)); }
+  .ci-inv-frase.paso { transform: none; }
+  .ci-inv-frase.paso:not(.visto) .pal { opacity: 0; filter: blur(8px); transform: translateY(.35em) scale(.96); transition-delay: 0s; }
+  .ci-inv-frase.paso:not(.visto) .marcador { background-size: 0% .085em; transition-delay: 0s; }
 
-  #ci-frase { position: absolute; left: 0; right: 0; top: 880px; text-align: center; font-size: 42px; font-weight: 500; font-style: italic; letter-spacing: .01em; color: var(--text-dim); opacity: 0; }
   #ci-gracias { position: absolute; left: 0; right: 0; top: 770px; text-align: center; font-size: 72px; font-weight: 700; letter-spacing: -0.03em; color: var(--text); opacity: 0; }
+  /* Agradecimientos: debajo de Mesh ya achicado. Cada línea la hace aparecer el JS. */
+  #ci-agradece { position: absolute; left: 0; right: 0; top: 520px; text-align: center; pointer-events: none; }
+  #ci-agradece > * { opacity: 0; }
+  #ci-agradece h3 { font-size: 92px; font-weight: 800; letter-spacing: -0.035em; color: var(--accent); margin-bottom: 34px; }
+  #ci-agradece p { font-size: 58px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.45; color: var(--text); }
+
+  /* Teclado de Android (Gboard claro) en "¿A dónde van?" */
+  .ci-teclado {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; padding: 8px 3px 22px;
+    background: #e9ebee; display: flex; flex-direction: column; gap: 9px;
+    transform: translateY(105%); font-family: Roboto, "Segoe UI", sans-serif;
+  }
+  .ci-teclado .fila { display: flex; gap: 5px; justify-content: center; }
+  .ci-teclado .fila.media { padding: 0 2px; }
+  .ci-tecla {
+    position: relative; flex: 1 1 0; height: 44px; border-radius: 7px; background: #fff; color: #1f1f1f;
+    display: grid; place-items: center; font-size: 22px; font-weight: 400; box-shadow: 0 1px 0 rgba(0,0,0,.13);
+  }
+  .ci-tecla.esp { flex: 1.45 1 0; background: #d3d6db; font-size: 17px; font-weight: 500; }
+  .ci-tecla.barra { flex: 4.6 1 0; }
+  .ci-tecla.accion { flex: 1.45 1 0; background: #0b57d0; }
+  .ci-teclado.mayus .ci-tecla.letra { text-transform: uppercase; }
+  .ci-teclado.mayus .ci-tecla.shift { color: #0b57d0; }
+  .ci-tecla.apretada { background: #c9ccd1; }
+  /* Globito con la letra, como Gboard al apretar una tecla. */
+  .ci-tecla.letra.apretada::after {
+    content: attr(data-k); position: absolute; left: 50%; bottom: calc(100% + 6px); width: 46px; height: 58px; margin-left: -23px;
+    border-radius: 9px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); display: grid; place-items: center; font-size: 30px; color: #1f1f1f;
+  }
+
+  /* Llegada: "¡Lo logramos!" sobre el mapa del viaje en curso */
+  .ci-llegada { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; padding: 0 22px; background: rgba(15,15,15,.42); opacity: 0; pointer-events: none; }
+  .ci-llegada .tarjeta { width: 100%; border-radius: 26px; background: var(--a-surface); padding: 30px 20px 22px; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 10px 34px rgba(0,0,0,.35); }
+  .ci-llegada .bandera { width: 72px; height: 72px; border-radius: 36px; background: var(--a-accent); display: grid; place-items: center; box-shadow: 0 0 0 10px var(--a-accent-weak); margin-bottom: 20px; }
+  .ci-llegada h5 { font-size: 32px; font-weight: 800; letter-spacing: -0.6px; }
+  .ci-llegada p { font-size: 17px; font-weight: 600; color: var(--a-dim); margin: 6px 0 14px; }
+  .ci-llegada .ci-badge { align-self: center; font-size: 12px; }
+  .ci-llegada .datos { align-self: stretch; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--a-border); }
+  .ci-llegada .datos b { display: block; font-size: 21px; font-weight: 800; color: var(--a-text); }
+  .ci-llegada .datos small { font-size: 12px; font-weight: 600; color: var(--a-dim); }
 </style>
 </head>
 <body class="en-portada">
@@ -1341,13 +1384,7 @@
 
   <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares>
     <header class="demo-cabeza"><p class="kicker">Demo · 2 de 7 · Antes de salir</p><h3>Viaje Ya</h3></header>
-    <ol class="guion">
-      <li class="paso">Salir ya</li>
-      <li class="paso">Invitar</li>
-      <li class="paso">Sumarse con QR</li>
-      <li class="paso">Sin ruta, igual en grupo</li>
-    </ol>
-    <aside class="detras"><span>Detrás de escena</span><strong>Un QR por viaje.</strong><p>Vence cuando el viaje arranca.</p></aside>
+    <!-- Sin guion ni "detrás de escena": los dos celulares solos. Lo que se dice está en GUION.md. -->
   </section>
 
   <section class="slide demo" data-seccion="Demo" data-quien="">
@@ -1468,14 +1505,21 @@
       <use href="#ci-inv-ruta" class="ci-inv-linea"/>
       <g class="ci-inv-integrantes"></g>
     </svg>
+    <!-- Tres golpes: la pregunta entra con la pantalla y cada clic la reemplaza por la frase siguiente.
+         La caravana entra con la última. -->
     <div class="contenido abajo">
       <p class="kicker">Antes de despedirnos</p>
-      <h2 class="cinetico ci-inv-titulo">Ahora, los invitamos a acompañarnos en nuestro <span class="marcador">próximo viaje.</span></h2>
+      <div class="ci-inv-frases">
+        <h2 class="cinetico ci-inv-titulo ci-inv-frase">¿Nos regalan un <span class="marcador">minuto más?</span></h2>
+        <h2 class="cinetico ci-inv-titulo ci-inv-frase paso">Hagamos un <span class="marcador">último viaje.</span></h2>
+        <h2 class="cinetico ci-inv-titulo ci-inv-frase paso ci-inv-ultima"><span class="marcador">Juntos.</span></h2>
+      </div>
     </div>
   </section>
 
-  <!-- Cierre · Viaje YA de la UTN al Buen Pastor y la M de Mesh -->
-  <section class="slide ci-cierre" data-seccion="Cierre" data-quien="">
+  <!-- Cierre · Viaje YA de la UTN al Buen Pastor, la M de Mesh y los agradecimientos. Es la última pantalla
+       (data-final): con Ctrl+Alt+Q se funde a negro y el script de los celulares cierra todo. -->
+  <section class="slide ci-cierre" data-seccion="Cierre" data-quien="" data-final>
     <div class="malla"></div>
     <div id="ci-lienzo">
 
@@ -1543,6 +1587,8 @@
               <div class="ci-elegido" id="ci-elegido" hidden></div>
               <div class="ci-btn primario xl" id="ci-ir"><i class="ci-ico" data-ico="flag" data-tam="22" data-color="#fff"></i><span>Ir a este destino</span></div>
             </div>
+            <!-- Teclado de Android: sube al tocar el buscador; las teclas se iluminan mientras se escribe (lo arma el JS). -->
+            <div class="ci-teclado" id="ci-teclado"></div>
           </div>
 
           <!-- Armando el viaje -->
@@ -1565,7 +1611,7 @@
                 </div>
                 <div class="ci-resumen">
                   <div><span class="ic"><span class="ci-tile-act" data-act="auto" data-tam="30"></span></span><span class="tx"><small>Actividad</small><b>Auto</b></span></div>
-                  <div><span class="ic"><i class="ci-ico" data-ico="tag" data-tam="20"></i></span><span class="tx"><small>Nombre</small><b id="ci-nombre-viaje">Viaje rápido · Auto</b></span></div>
+                  <div><span class="ic"><i class="ci-ico" data-ico="tag" data-tam="20"></i></span><span class="tx"><small>Nombre</small><b id="ci-nombre-viaje">El Viaje Final</b></span></div>
                   <div><span class="ic"><i class="ci-ico" data-ico="target" data-tam="20"></i></span><span class="tx"><small>Modo</small><b>Recreativo</b></span></div>
                   <div><span class="ic"><i class="ci-ico" data-ico="map" data-tam="20"></i></span><span class="tx"><small>Destino</small><b>Paseo del Buen Pastor, Avenida Hipólito Yrigoyen, Ciudad de Córdoba, Provincia de Córdoba</b></span><i class="ci-ico" data-ico="edit-2" data-tam="16" data-color="var(--a-mute)"></i></div>
                   <div><span class="ic"><i class="ci-ico" data-ico="users" data-tam="20"></i></span><span class="tx"><small>Con quién</small><b id="ci-con-quien">1 confirmado</b></span><i class="ci-ico" data-ico="edit-2" data-tam="16" data-color="var(--a-mute)"></i></div>
@@ -1585,13 +1631,27 @@
             <div class="ci-mapa" data-mapa="live" style="left:0;top:0;width:360px;height:780px"></div>
             <div class="cabecera" id="ci-live-cab">
               <span class="ci-badge ci-vivo"><i></i>En vivo</span>
-              <b id="ci-live-nombre">Viaje rápido · Auto</b>
+              <b id="ci-live-nombre">El Viaje Final</b>
               <small>6 en el viaje · Paseo del Buen Pastor</small>
             </div>
             <div class="ci-panel" id="ci-live-panel">
               <div><b>3,5 km</b><small>Distancia</small></div>
               <div><b>10 min</b><small>Estimado</small></div>
               <div><b>6</b><small>En el grupo</small></div>
+            </div>
+            <!-- Llegada al Buen Pastor: el fin del viaje es el fin de la defensa. -->
+            <div class="ci-llegada" id="ci-llegada">
+              <div class="tarjeta">
+                <div class="bandera"><i class="ci-ico" data-ico="flag" data-tam="34" data-color="#fff"></i></div>
+                <h5>¡Lo logramos!</h5>
+                <p>Llegamos a nuestra meta</p>
+                <span class="ci-badge listo">6 de 6 en destino</span>
+                <div class="datos">
+                  <div><b>3,5 km</b><small>Distancia</small></div>
+                  <div><b>10 min</b><small>Tiempo</small></div>
+                  <div><b>6</b><small>Llegaron</small></div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -1616,7 +1676,13 @@
         <g id="ci-marcas"></g>
       </svg>
       <div id="ci-gracias">Muchas gracias por su atención.</div>
-      <div id="ci-frase">El tiempo enseña nuestro andar</div>
+      <!-- Agradecimientos: entran solos, de a uno, cuando Mesh se achica hacia arriba. -->
+      <div id="ci-agradece">
+        <h3>Gracias</h3>
+        <p>A nuestros docentes</p>
+        <p>A nuestras familias</p>
+        <p>A nuestros amigos</p>
+      </div>
     </div>
 
     <!-- Música de fondo: sube de volumen con cada paso. -->
@@ -1625,22 +1691,7 @@
     <!-- Un .paso por clic: el motor de la presentación los marca y el cierre los escucha. -->
     <div class="ci-pasos" hidden>
       <i class="paso"></i><i class="paso"></i><i class="paso"></i><i class="paso"></i><i class="paso"></i><i class="paso"></i>
-      <i class="paso"></i><i class="paso"></i><i class="paso"></i><i class="paso"></i><i class="paso"></i>
-    </div>
-  </section>
-
-  <!-- Última pantalla (data-final): con Ctrl+Alt+Q se funde a negro y el script de los celulares cierra todo. -->
-  <section class="slide" data-seccion="Cierre" data-quien="" data-final>
-    <video class="fondo" src="videos/mar-de-nubes.mp4" muted loop playsinline preload="auto" data-velocidad="0.7"></video>
-    <div class="velo total"></div>
-    <div class="contenido">
-      <p class="kicker">Agradecimientos</p>
-      <h2 class="cinetico">Gracias.</h2>
-      <ul class="gracias-lista">
-        <li class="paso">A nuestros docentes<small>Ing. Cecilia Ortiz, Ing. María Irene Mac William e Ing. José Luis D'Agostino.</small></li>
-        <li class="paso">A quienes respondieron la encuesta y salieron a probar<small>Sus respuestas y sus salidas le dieron forma a Mesh.</small></li>
-        <li class="paso">A nuestras familias, amigos y compañeros<small>Y a la UTN Facultad Regional Córdoba.</small></li>
-      </ul>
+      <i class="paso"></i><i class="paso"></i><i class="paso"></i><i class="paso"></i><i class="paso"></i><i class="paso"></i>
     </div>
   </section>
 
@@ -1798,7 +1849,8 @@
   addEventListener('message', (e) => { if (e.data && e.data.mesh === 'fin') terminar() })
   function pedirCierre() {
     if (slides[actual].hasAttribute('data-final')) despedir()
-    else ir(slides.length - 1)
+    // Salta al final ya terminado: Mesh arriba y los agradecimientos.
+    else ir(slides.length - 1, { todosLosPasos: true })
   }
 
   /* ---------- Ritmo: títulos palabra por palabra, contadores y entradas ---------- */
@@ -2447,15 +2499,15 @@
   function ajustarVolumen(v) {
     if (!rangoMusica || v <= 0) return v
     const [desde, hasta] = rangoMusica
-    return Math.min(1, desde + ((v - 0.1) / (0.85 - 0.1)) * (hasta - desde))
+    return Math.min(1, desde + ((v - 0.1) / (1 - 0.1)) * (hasta - desde))
   }
   /** Arranca en la pantalla de invitación con este volumen. */
   const VOLUMEN_INVITACION = 0.1
   /** Cuánto tarda en llegar a cada volumen: entra despacio y sube de a poco, sin saltos entre clic y clic. */
   const SUBIDA_INVITACION_MS = 6000
   const SUBIDA_PASO_MS = 4000
-  /** Volumen en cada paso del Viaje YA (0 = Inicio de la app, 11 = la M y MESH). */
-  const VOLUMEN_PASO = [0.14, 0.18, 0.22, 0.26, 0.31, 0.36, 0.42, 0.48, 0.54, 0.6, 0.7, 0.85]
+  /** Volumen en cada paso del Viaje YA (0 = Inicio de la app, 11 = la llegada, 12 = la M, MESH y los agradecimientos). */
+  const VOLUMEN_PASO = [0.14, 0.18, 0.22, 0.26, 0.31, 0.36, 0.42, 0.48, 0.54, 0.6, 0.68, 0.8, 1]
   let volCuadro = 0
   function volumenMusica(v, ms = 1400) {
     cancelAnimationFrame(volCuadro)
@@ -2602,6 +2654,47 @@
     $('ci-ir').querySelector('span').textContent = 'Ir a este destino'
   }
 
+  // --- Teclado de Android ----------------------------------------------------
+  const teclado = $('ci-teclado')
+  const teclas = {}
+  ;[
+    ['qwertyuiop'],
+    ['asdfghjklñ', 'media'],
+    [[['shift', '⇧'], ...'zxcvbnm', ['borrar', '⌫']]],
+    [[['num', '?123'], ',', ['barra', ''], '.', ['accion', svgIcono('search', 20, '#fff')]]],
+  ].forEach(([fila, clase]) => {
+    const f = document.createElement('div')
+    f.className = 'fila' + (clase ? ' ' + clase : '')
+    for (const t of fila) {
+      const k = document.createElement('span')
+      if (Array.isArray(t)) {
+        const [tipo, rotulo] = t
+        k.className = 'ci-tecla ' + (tipo === 'barra' ? 'barra' : tipo === 'accion' ? 'accion' : 'esp ' + tipo)
+        k.innerHTML = rotulo
+        teclas[tipo === 'barra' ? ' ' : tipo] = k
+      } else {
+        k.className = 'ci-tecla' + (/\p{L}/u.test(t) ? ' letra' : '')
+        k.textContent = k.dataset.k = t
+        teclas[t] = k
+      }
+      f.appendChild(k)
+    }
+    teclado.appendChild(f)
+  })
+  /** u: 0 escondido, 1 arriba. Con el campo vacío, Android arranca en mayúscula. */
+  function pintarTeclado(u, { mayus = true } = {}) {
+    teclado.style.transform = u >= 1 ? 'none' : `translateY(${(1 - u) * 105}%)`
+    teclado.classList.toggle('mayus', mayus)
+    teclado.querySelectorAll('.apretada').forEach((k) => k.classList.remove('apretada'))
+  }
+  /** Ilumina la tecla de esa letra un instante (con su globito). */
+  function pulsarTecla(letra) {
+    const k = teclas[letra.toLowerCase()]
+    if (!k) return
+    k.classList.add('apretada')
+    setTimeout(() => k.classList.remove('apretada'), 110)
+  }
+
   // --- Sala de espera --------------------------------------------------------
   const scroll = $('ci-scroll')
   function filaPersona(m) {
@@ -2624,8 +2717,9 @@
     if (hasta - desde < 1) return
     await tween(ms, (u) => { scroll.scrollTop = lerp(desde, hasta, u) })
   }
+  const NOMBRE_VIAJE = 'El Viaje Final'
   function nombreViaje() {
-    const nombre = `Viaje rápido · Auto · ${pintarHora()}`
+    const nombre = NOMBRE_VIAJE
     $('ci-nombre-viaje').textContent = nombre
     $('ci-live-nombre').textContent = nombre
   }
@@ -2699,6 +2793,9 @@
   function posLive(i, ruta = rutaEnEscenario()) {
     return puntoEnPolilinea(ruta, EN_RUTA_DP[i] * DP)
   }
+  /** Al llegar quedan apretados contra el Buen Pastor, en el mismo orden (Gon en la meta). */
+  const dLlegada = (i, ruta) => ruta.largo - (EN_RUTA_DP[0] - EN_RUTA_DP[i]) * DP * 0.32
+  const posLlegada = (i, ruta = rutaEnEscenario()) => puntoEnPolilinea(ruta, dLlegada(i, ruta))
 
   // ===========================================================================
   // La M (port de docs/presentacion/cierre.html)
@@ -2885,6 +2982,7 @@
 
     // ¿A dónde van?
     pintarBusqueda(n === 3 ? 'Buen Pastor' : '', { foco: n === 3, resultados: n === 3 })
+    pintarTeclado(n === 3 ? 1 : 0, { mayus: false })
     pintarElegido(false)
     mapas.destino.verPunto(UTN, 15)
 
@@ -2899,9 +2997,12 @@
     const r = mapas.live.ruta
     r.style.strokeDasharray = ''
     r.style.strokeDashoffset = ''
+    r.style.opacity = ''
     $('ci-live-cab').style.opacity = ''
     $('ci-live-panel').style.opacity = ''
     $('ci-oscuro').style.opacity = 0
+    pintarPanel(n >= 11 ? 1 : 0)
+    pintarLlegada(n === 11 ? 1 : 0)
 
     // Carteles y marcadores
     const ruta = rutaEnEscenario()
@@ -2910,28 +3011,58 @@
       pintarOnda(i, 0)
       if (n <= 9 && i < unidos) { const [x, y] = posCartel(i); pintarMarca(i, x, y, R_CARTEL) }
       else if (n === 10) { const [x, y] = posLive(i, ruta); pintarMarca(i, x, y, R_LIVE) }
+      else if (n === 11) { const [x, y] = posLlegada(i, ruta); pintarMarca(i, x, y, R_LIVE) }
       else pintarMarca(i, 0, 0, 1, 0)
     })
 
-    // La M
+    // La M y los agradecimientos
     linea.setAttribute('opacity', 0)
     $('ci-cuerpo').setAttribute('opacity', 1)
-    if (n >= 11) {
+    const final = n >= 12
+    if (final) {
       celu.style.opacity = 0
       celu.style.transform = ''
       escena.setAttribute('opacity', 1)
       dibujarM(FIN)
-      $('ci-gracias').style.opacity = 1
-      $('ci-gracias').style.transform = ''
-      $('ci-frase').style.opacity = 1
-      $('ci-frase').style.transform = ''
     } else {
       celu.style.opacity = ''
       celu.style.transform = ''
       escena.setAttribute('opacity', 0)
-      $('ci-gracias').style.opacity = 0
-      $('ci-frase').style.opacity = 0
     }
+    pintarSubida(final ? 1 : 0)
+    $('ci-gracias').style.opacity = 0
+    $('ci-gracias').style.transform = ''
+    agradecimientos.forEach((el) => { el.style.opacity = final ? 1 : 0; el.style.transform = '' })
+  }
+
+  // --- Llegada y agradecimientos --------------------------------------------
+  const panelDatos = [...$('ci-live-panel').querySelectorAll('b')]
+  /** Distancia y tiempo que faltan: u = 0 en la UTN, 1 en el Buen Pastor. */
+  function pintarPanel(u) {
+    panelDatos[0].textContent = (3.5 * (1 - u)).toFixed(1).replace('.', ',') + ' km'
+    panelDatos[1].textContent = Math.round(10 * (1 - u)) + ' min'
+  }
+  const capaLlegada = $('ci-llegada')
+  const tarjetaLlegada = capaLlegada.querySelector('.tarjeta')
+  function pintarLlegada(u, escala = 1) {
+    capaLlegada.style.opacity = u
+    tarjetaLlegada.style.transform = escala === 1 ? '' : `scale(${escala})`
+  }
+  /** Mesh se achica y sube para dejarle lugar a los agradecimientos (u: 0 al centro, 1 arriba). */
+  const ESCENA_CENTRO = { x: ESCENA_X0, y: ESCENA_Y0, s: ESCENA_K }
+  const ESCENA_ARRIBA = { s: 2.7, y: 30 }
+  ESCENA_ARRIBA.x = 960 - 180 * ESCENA_ARRIBA.s
+  function pintarSubida(u) {
+    const x = lerp(ESCENA_CENTRO.x, ESCENA_ARRIBA.x, u)
+    const y = lerp(ESCENA_CENTRO.y, ESCENA_ARRIBA.y, u)
+    const s = lerp(ESCENA_CENTRO.s, ESCENA_ARRIBA.s, u)
+    escena.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${s.toFixed(4)})`)
+  }
+  const agradecimientos = [...$('ci-agradece').children]
+  /** Llegaron todos: tres notas que suben y un acorde. */
+  function sonidoLlegada() {
+    ;[523.25, 659.25, 783.99].forEach((f, i) => nota(f, i * 0.1, 0.5, 0.13))
+    ;[523.25, 783.99, 1046.5, 1318.51].forEach((f, i) => nota(f, 0.32, 1.6 - i * 0.2, i === 0 ? 0.12 : 0.08, i < 1 ? 'triangle' : 'sine'))
   }
 
   // ===========================================================================
@@ -2968,11 +3099,23 @@
     3: async () => {
       await tocar($('ci-buscador'))
       pintarBusqueda('', { foco: true })
-      await esperar(300)
+      // Sube el teclado (en mayúscula, como Android con el campo vacío).
+      await tween(280, (u) => pintarTeclado(u), salidaSuave)
+      await esperar(220)
       const texto = 'Buen Pastor'
       for (let i = 1; i <= texto.length; i++) {
+        const letra = texto[i - 1]
+        const mayuscula = letra !== letra.toLowerCase()
+        // La P de "Pastor" lleva shift.
+        if (mayuscula && !teclado.classList.contains('mayus')) {
+          pulsarTecla('shift')
+          teclado.classList.add('mayus')
+          await esperar(150)
+        }
+        pulsarTecla(letra)
         pintarBusqueda(texto.slice(0, i), { foco: true, buscando: i >= 3 })
-        await esperar(texto[i - 1] === ' ' ? 160 : 85 + Math.random() * 60)
+        teclado.classList.remove('mayus')
+        await esperar(letra === ' ' ? 170 : 110 + Math.random() * 70)
       }
       await esperar(380)
       pintarBusqueda(texto, { foco: true, resultados: true })
@@ -2983,6 +3126,8 @@
     4: async () => {
       await tocar($('ci-resultados').children[ELEGIDA])
       pintarBusqueda('', {})
+      // El teclado baja mientras el mapa va hasta el Buen Pastor.
+      enParalelo(tween(240, (u) => pintarTeclado(1 - u, { mayus: false })))
       pintarElegido(true)
       const m = mapas.destino
       const [x0, y0] = [m.vista.x, m.vista.y]
@@ -3026,15 +3171,34 @@
       await dibujo
       r.style.strokeDasharray = ''
     },
-    // La ruta se convierte en la M, la M sale del celular y el grupo la recorre
+    // El grupo llega al Buen Pastor: "¡Lo logramos!"
     11: async () => {
+      const ruta = rutaEnEscenario()
+      await tween(3200, (u) => {
+        GRUPO.forEach((_, i) => {
+          const [x, y] = puntoEnPolilinea(ruta, lerp(EN_RUTA_DP[i] * DP, dLlegada(i, ruta), u))
+          pintarMarca(i, x, y, R_LIVE)
+        })
+        pintarPanel(u)
+      })
+      await esperar(250)
+      sonidoLlegada()
+      await tween(520, (u, lineal) => {
+        // La tarjeta entra con un pequeño rebote.
+        pintarLlegada(Math.min(1, lineal * 1.6), lineal < 0.7 ? 0.82 + 0.24 * salidaSuave(lineal / 0.7) : 1.06 - 0.06 * suave((lineal - 0.7) / 0.3))
+      }, (u) => u)
+      pintarLlegada(1)
+    },
+    // La ruta se convierte en la M, la M sale del celular y el grupo la recorre
+    12: async () => {
       const ruta = rutaEnEscenario()
       // Ruta remuestreada con la misma cantidad de puntos que la cinta de la M.
       const desde = []
       for (let i = 0; i < N_M; i++) desde.push(puntoEnPolilinea(ruta, (ruta.largo * i) / (N_M - 1)))
       const hasta = []
       for (let i = 0; i < N_M; i++) hasta.push(logoAEscenario([RUTA_M[i * 2], RUTA_M[i * 2 + 1]], X_INICIAL, ESCALA_CELU))
-      const fDesde = EN_RUTA_DP.map((d) => (d * DP) / ruta.largo)
+      // El grupo arranca desde donde llegó, contra el Buen Pastor.
+      const fDesde = GRUPO.map((_, i) => dLlegada(i, ruta) / ruta.largo)
       const fHasta = BASE_M.map((p) => p / RUTA_LARGO)
       const rDesde = R_LIVE, rHasta = MARCADOR_R * ESCALA_CELU * ESCENA_K
       const anchoM = 133 * ESCALA_CELU * ESCENA_K
@@ -3048,6 +3212,7 @@
       await tween(600, (u) => {
         $('ci-live-cab').style.opacity = 1 - u
         $('ci-live-panel').style.opacity = 1 - u
+        capaLlegada.style.opacity = 1 - u
         $('ci-oscuro').style.opacity = u * 0.92
       })
 
@@ -3138,13 +3303,22 @@
         gracias.style.transform = `translateY(${(1 - u) * 24}px)`
       }, salidaSuave)
 
-      // 7) Y sola, un rato después, la frase.
-      await esperar(1600)
-      const frase = $('ci-frase')
-      await tween(1400, (u) => {
-        frase.style.opacity = u
-        frase.style.transform = `translateY(${(1 - u) * 16}px)`
-      }, salidaSuave)
+      // 7) A los 5 segundos se va el "gracias" y Mesh se achica hacia arriba.
+      await esperar(5000)
+      await tween(700, (u) => {
+        gracias.style.opacity = 1 - u
+        gracias.style.transform = `translateY(${-u * 16}px)`
+      })
+      await tween(1500, (u) => pintarSubida(u))
+
+      // 8) Entran los agradecimientos, de a uno.
+      for (const el of agradecimientos) {
+        enParalelo(tween(800, (u) => {
+          el.style.opacity = u
+          el.style.transform = `translateY(${(1 - u) * 20}px)`
+        }, salidaSuave))
+        await esperar(el.tagName === 'H3' ? 1200 : 1000)
+      }
     },
   }
   // 5 a 9: se une uno más por clic.

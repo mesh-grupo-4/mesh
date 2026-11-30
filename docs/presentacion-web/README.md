@@ -25,7 +25,7 @@ Pensados para irse pasando el mouse entre presentadores.
 | ? | Ver u ocultar la ayuda de controles |
 | T | Mostrar u ocultar el cronómetro (arranca con el primer avance) |
 | Inicio / Fin | Primera / última pantalla |
-| Ctrl+Alt+Q | Ir a la última pantalla (Agradecimientos); ya ahí, la pantalla se funde a negro |
+| Ctrl+Alt+Q | Ir a la última pantalla (el final, con Mesh y los agradecimientos); ya ahí, la pantalla se funde a negro |
 
 El número de pantalla queda en la dirección (`index.html#4`): si se recarga, vuelve a la misma.
 El cursor se esconde solo si nadie mueve el mouse.
@@ -39,7 +39,7 @@ El cursor se esconde solo si nadie mueve el mouse.
 | Organización | 10 a 12 | Scrum, los 13 sprints y velocity |
 | Arquitectura | 13 a 15 | Pase, piezas y tecnologías, motor de eventos |
 | Solución y demo | 16 a 24 | Funcionalidades, el pase y los 7 flujos, cada uno con su guion y un "detrás de escena" |
-| Cierre | 25 a 30 | Pase, lo que logramos y los desafíos, lecciones, la invitación y el Viaje YA que termina en la M de Mesh, y agradecimientos |
+| Cierre | 25 a 29 | Pase, lo que logramos y los desafíos, lecciones, la invitación y el Viaje YA que termina en la M de Mesh y los agradecimientos |
 
 Las pantallas de pase ("Cómo lo construimos", "Mesh, por dentro", "Lo que nos llevamos") marcan el cambio
 de presentador. En cada pantalla se puede completar `data-quien` con el nombre de quien la presenta.
@@ -82,18 +82,22 @@ técnica.
 
 ## Cierre
 
-**Pantalla 28 · Invitación.** Pase con video de fondo: "Ahora, los invitamos a acompañarnos en nuestro
-próximo viaje.", con los seis integrantes en caravana sobre una ruta. Acá entra la música, despacio (unos 6 segundos hasta el 10 %).
+**Pantalla 28 · Invitación.** Pase con video de fondo y tres frases, una por clic, que se reemplazan:
+"¿Nos regalan un minuto más?" (al entrar) → "Hagamos un último viaje." → "Juntos.", y con esa entran los
+seis integrantes en caravana sobre una ruta. Acá entra la música, despacio (unos 6 segundos hasta el 10 %).
 
-**Pantalla 29 · Viaje YA y la M de Mesh.** Un celular dibujado con la app (tema claro, mapa satelital)
-y 11 clics: Inicio → *Viaje YA* → *Auto* → se escribe "Buen Pastor" (las sugerencias reales de Google) →
-sala de espera, donde se unen los seis integrantes uno por clic, con sonido y un cartel grande a cada
-lado → *Arrancar viaje* con la ruta real en auto desde la UTN → la ruta se convierte en la M, sale del
-celular, el grupo la recorre y queda *MESH* con "Muchas gracias por su atención." y, sola, "El tiempo
-enseña nuestro andar". El clic izquierdo vuelve un paso; un clic en medio de una animación la completa.
-La música (`cierre/finale.mp3`) sigue desde la invitación y sube de a poco con cada clic, hasta el 85 % en la
-M: cada subida dura unos 4 segundos, así no hay saltos aunque se hagan clics seguidos. Se apaga al pasar a
-Agradecimientos. Para probar otra: `index.html?musica=nombre` usa `cierre/nombre.mp3` (por ejemplo
+**Pantalla 29 · El Viaje Final y la M de Mesh.** Es la última pantalla (`data-final`). Un celular dibujado
+con la app (tema claro, mapa satelital) y 12 clics: Inicio → *Viaje YA* → *Auto* → sube el teclado de Android
+y se escribe "Buen Pastor" con las teclas iluminándose (las sugerencias reales de Google) → sala de espera
+del viaje *El Viaje Final*, donde se unen los seis integrantes uno por clic, con sonido y un cartel grande a
+cada lado → *Arrancar viaje* con la ruta real en auto desde la UTN → el grupo llega al Buen Pastor y aparece
+"¡Lo logramos! Llegamos a nuestra meta" → la ruta se convierte en la M, sale del celular, el grupo la recorre
+y queda *MESH* con "Muchas gracias por su atención.". Desde ahí sigue sola: a los 5 segundos se va el texto,
+Mesh se achica hacia arriba y entran de a uno los agradecimientos (docentes, familias, amigos). El clic izquierdo vuelve un paso; un clic en medio de una animación la completa.
+La música (`cierre/finale.mp3`) sigue desde la invitación y sube de a poco con cada clic, hasta el 100 % en la
+M: cada subida dura unos 4 segundos, así no hay saltos aunque se hagan clics seguidos. En el final sigue
+sonando al 100 % (también durante las preguntas): se baja a mano con el volumen de la notebook. Se apaga al
+volver a otra pantalla. Para probar otra: `index.html?musica=nombre` usa `cierre/nombre.mp3` (por ejemplo
 `?musica=luz`, "Luz" de Ciro y los Persas, que va del 50 % al 100 %).
 
 - Todo lo de esta pantalla está aislado: estilos en `<style id="estilos-cierre">`, lógica en
@@ -111,7 +115,8 @@ música no suena nada de fondo.
   `node docs/presentacion-web/bajar-mapa-cierre.mjs`
 - **Música** (`cierre/finale.mp3`): se pasa por fuera del repo y se copia a esa ruta con ese nombre.
 
-**Pantalla 30 · Agradecimientos** es la última (`data-final`). Con `Ctrl+Alt+Q` la pantalla se funde a negro
+**Final.** La pantalla 29 es la última (`data-final`). Con `Ctrl+Alt+Q` desde otra pantalla se salta a su
+final ya terminado (Mesh arriba y los agradecimientos); estando en ella, la pantalla se funde a negro
 y el título pasa a *Mesh · Hasta pronto*: el script cierra todo en ese momento. Si el script está corriendo,
 el primer `Ctrl+Alt+Q` lo atiende él (suelta los celulares y lleva la presentación a la última pantalla) y el
 segundo, la página. Si la pantalla final vuelve a traer `<iframe class="cierre">`, se usa esa animación como
