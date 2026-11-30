@@ -9,7 +9,7 @@ espejados encima de las pantallas de demo (ver *Demo con los celulares*).
 
 **La primera vez:** doble clic en **`Bajar videos.cmd`**. Baja los videos de fondo (unos 58 MB) a `videos/`.
 No vienen en el repo porque su licencia no permite redistribuirlos. Sin ellos la página funciona igual, con fondo negro.
-Para las pantallas 28 y 29 hacen falta además el mapa satelital y la música (ver *Cierre*).
+Para las pantallas 31 y 32 hacen falta además el mapa satelital y la música (ver *Cierre*).
 
 ## Controles
 
@@ -38,8 +38,8 @@ El cursor se esconde solo si nadie mueve el mouse.
 | El proyecto | 9 | Alcance y el cambio de alcance |
 | Organización | 10 a 12 | Scrum, los 13 sprints y velocity |
 | Arquitectura | 13 a 15 | Pase, piezas y tecnologías, motor de eventos |
-| Solución y demo | 16 a 24 | Funcionalidades, el pase y los 7 flujos, cada uno con su guion y un "detrás de escena" |
-| Cierre | 25 a 29 | Pase, lo que logramos y los desafíos, lecciones, la invitación y el Viaje YA que termina en la M de Mesh y los agradecimientos |
+| Solución y demo | 16 a 27 | Funcionalidades, el pase, las carátulas Antes / Durante / Después y los 7 flujos, cada uno con su guion y un "detrás de escena" |
+| Cierre | 28 a 32 | Pase, lo que logramos y los desafíos, lecciones, la invitación y el Viaje YA que termina en la M de Mesh y los agradecimientos |
 
 Las pantallas de pase ("Cómo lo construimos", "Mesh, por dentro", "Lo que nos llevamos") marcan el cambio
 de presentador. En cada pantalla se puede completar `data-quien` con el nombre de quien la presenta.
@@ -58,6 +58,10 @@ las etiquetas van al costado, a la altura del borde de arriba: con dos celulares
 del participante, debajo de la del líder); con uno solo, a su izquierda. Una pantalla puede traer sus
 nombres con `data-izq` / `data-der` (si no, se usan los que le pasa el script).
 
+- **Carátulas (pantallas 18, 21 y 24):** antes de cada parte de la demo, los tres tiempos de "El producto"
+  (pantalla 16) con el que sigue en acento y los otros apagados; debajo, solo los flujos de esa parte:
+  *Antes* (viaje planificado y Viaje Ya), *Durante* (viaje en vivo y entrenamiento) y *Después* (comunidad,
+  perfil y superadmin). Clase `tres-tiempos caratula`; el tiempo que sigue lleva `actual`.
 - En esas pantallas el título de la página pasa a *Mesh · Defensa · Celulares*. El script de espejado
   lo lee y muestra los celulares solo ahí; en el resto quedan escondidos detrás de la presentación.
 - **En la demo, avanzar con clic en los costados**, no sobre un celular: un clic sobre su ventana es un
@@ -65,41 +69,46 @@ nombres con `data-izq` / `data-der` (si no, se usan los que le pasa el script).
 - **Pantallas con un solo celular:** `data-celulares="izq"` (o `"der"`). El título suma *· Solo izquierdo*
   (o *derecho*); el script centra ese celular y deja el otro detrás, conectado. Hoy son el viaje
   planificado, el entrenamiento (hasta que arranca su video), la comunidad, el perfil y el superadmin, con
-  el celular del líder; el Viaje Ya usa los dos. El viaje en vivo (pantalla 20) es grabado, sin celulares.
+  el celular del líder; el Viaje Ya usa los dos. El viaje en vivo (pantalla 22) es grabado, sin celulares.
 - Si queda un solo celular (`Ctrl+Alt+1/2` del script), se centra y se ocultan las etiquetas. En las
   pantallas con `data-celulares="izq"` (o `"der"`) la etiqueta de ese celular se ve, a su izquierda.
 - Sin el script (ensayo), se dibuja dónde van a quedar los celulares; la tecla **S** prueba el modo
   de un solo celular.
-- **Entrenamiento (pantalla 21):** empieza en vivo con el celular del líder (pestaña Entrenar: circuitos y
+- **Entrenamiento (pantalla 23):** empieza en vivo con el celular del líder (pestaña Entrenar: circuitos y
   sesiones). Desde el paso "Contra el fantasma" (`data-evento="video"`) el celular se esconde (el título
   deja de pedir celulares) y en su lugar corre `videopepi.html`: la salida contra el fantasma y el modo
   competitivo. Arranca solo, sin sonido ni controles, y se descarga al volver atrás o al salir de la
   pantalla. Cada capítulo del video le avisa a la página qué parte muestra (`postMessage` con
   `{ mesh: 'video', paso }`) y se encienden los pasos hasta el que tiene ese `data-video`: "Modo
   competitivo" se enciende solo. Para que un video arranque al entrar a la pantalla, sin esperar un
-  paso, se le pone la clase `siempre` a `.video-paso`.
-- **Viaje en vivo grabado (pantalla 20):** no usa celulares. `video-bau-manu.html?embebido` dibuja solo
+  paso, se le pone la clase `siempre` a `.video-paso`. Se abre con `?sinEtiqueta`: el nombre no va arriba
+  del celular sino al costado, como en las demás.
+- **Viaje en vivo grabado (pantalla 22):** no usa celulares. `video-bau-manu.html?embebido` dibuja solo
   las dos pantallas de la app donde irían los espejos, sobre el escenario de la demo, con las etiquetas de
   Manu Viale (líder) y Bauti Casoria (participante) por `data-izq` / `data-der`: del lado de afuera de cada
   celular (`data-etiquetas="afuera"`) y con el avatar de iniciales que tienen en el mapa (`data-avatares`).
   El guion de la izquierda está escondido (`data-guion-oculto`): sus pasos siguen avanzando con cada clic.
-  En las fotos queda la línea "en vivo" del escenario; en los clips se esconde y en su lugar el video
-  muestra qué pasa de un celular al otro (por ejemplo, *Líder → participante · Alerta de peligro*). El
+  No lleva la línea "en vivo": en las fotos el medio queda vacío y en los clips el video muestra ahí qué
+  pasa de un celular al otro (por ejemplo, *Líder → participante · Alerta de peligro*). El
   título de la pantalla es el de la parte que se está mostrando (`data-titulo-paso`) y no lleva nota
   técnica a la derecha. Son 7 partes (alerta con ubicación, parada y cerca mío,
   desvío del grupo, desvío individual, atraso, posible incidente, métricas y gastos), cada una con una foto
-  y un clip, salvo la última, que es solo foto. Cada clic izquierdo avanza una: el paso del guion muestra la
+  y un clip, salvo la última, que es solo foto y con tres celulares en fila, sin etiquetas (lo que muestran
+  es igual para todos): resumen, gastos compartidos y métricas avanzadas. El video la arma con un tercer
+  celular que solo se prende en ese capítulo (`tercero` en el guion de la app): al llegar, con las
+  pantallas apagadas, los dos celulares se separan y el tercero aparece en el centro (y al volver, al revés); en la página, el paso
+  lleva `data-sin-etiquetas`, que saca los roles y los halos. Cada clic izquierdo avanza una: el paso del guion muestra la
   foto y el `.paso.sub` escondido adentro, el clip. La página le manda `postMessage({ mesh: 'ir', n })` al
   video. Se carga al entrar y se descarga al salir. Abierto solo, sin `?embebido`, el archivo sigue siendo
   la presentación de los dos celulares con su marco, nombres y carteles.
 
 ## Cierre
 
-**Pantalla 28 · Invitación.** Pase con video de fondo y tres frases, una por clic, que se reemplazan:
+**Pantalla 31 · Invitación.** Pase con video de fondo y tres frases, una por clic, que se reemplazan:
 "¿Nos regalan un minuto más?" (al entrar) → "Hagamos un último viaje." → "Juntos.", y con esa entran los
 seis integrantes en caravana sobre una ruta. Acá entra la música, despacio (unos 6 segundos hasta el 10 %).
 
-**Pantalla 29 · El Viaje Final y la M de Mesh.** Es la última pantalla (`data-final`). Un celular dibujado
+**Pantalla 32 · El Viaje Final y la M de Mesh.** Es la última pantalla (`data-final`). Un celular dibujado
 con la app (tema claro, mapa satelital) y 12 clics: Inicio → *Viaje YA* → *Auto* → sube el teclado de Android
 y se escribe "Buen Pastor" con las teclas iluminándose (las sugerencias reales de Google) → sala de espera
 del viaje *El Viaje Final*, donde se unen los seis integrantes uno por clic, con sonido y un cartel grande a
@@ -134,7 +143,7 @@ música no suena nada de fondo.
   `node docs/presentacion-web/bajar-mapa-cierre.mjs`
 - **Música** (`cierre/finale.mp3`): se pasa por fuera del repo y se copia a esa ruta con ese nombre.
 
-**Final.** La pantalla 29 es la última (`data-final`). Con `Ctrl+Alt+Q` desde otra pantalla se salta a su
+**Final.** La pantalla 32 es la última (`data-final`). Con `Ctrl+Alt+Q` desde otra pantalla se salta a su
 final ya terminado (Mesh arriba y los agradecimientos); estando en ella, la pantalla se funde a negro
 y el título pasa a *Mesh · Hasta pronto*: el script cierra todo en ese momento. Si el script está corriendo,
 el primer `Ctrl+Alt+Q` lo atiende él (suelta los celulares y lleva la presentación a la última pantalla) y el

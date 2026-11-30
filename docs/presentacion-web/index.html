@@ -539,6 +539,11 @@
   .tiempo h3 { font-size: calc(var(--u) * 6); font-weight: 750; letter-spacing: -0.04em; line-height: 1; margin-bottom: calc(var(--u) * 2.4); }
   .tiempo .pildoras { flex-direction: column; align-items: flex-start; }
   .tres-tiempos + .fila-pildoras { margin-top: calc(var(--u) * 5); }
+  /* Carátulas de la demo: los tres tiempos de "El producto", con la parte que sigue en acento y las otras
+     apagadas; debajo, solo los flujos de la demo de esa parte. */
+  .tres-tiempos.caratula { min-height: calc(var(--u) * 24); } /* lugar para 3 píldoras: los títulos no saltan entre carátulas */
+  .tres-tiempos.caratula .tiempo h3 { color: var(--text-mute); opacity: .32; }
+  .tres-tiempos.caratula .tiempo.actual h3 { color: var(--accent); opacity: 1; }
 
   /* Demo: el dato fuerte del "detrás de escena" */
   .detras strong { display: block; margin-top: 1.2vh; font-size: 2.7vh; font-weight: 750; line-height: 1.15; letter-spacing: -0.015em; color: var(--text); }
@@ -630,6 +635,8 @@
   /* Un solo celular (Ctrl+Alt+1/2 del script): centrado, sin etiquetas ni "en vivo". */
   .etq, .enlace-vivo, .halo, .guia { transition: opacity .35s ease, left .35s ease; }
   /* Lo mismo en las pantallas que piden un solo celular (data-celulares="izq" o "der"). */
+  /* Paso con data-sin-etiquetas (métricas: tres celulares iguales para todos): sin roles ni halos. */
+  body.sin-etiquetas .etq, body.sin-etiquetas .halo { opacity: 0; }
   body.solo .etq, body.solo .enlace-vivo, body.solo #halo2, body.solo #guia2,
   body.uno .enlace-vivo, body.uno #halo2, body.uno #guia2 { opacity: 0; }
   body.solo #halo1, body.solo #guia1, body.uno #halo1, body.uno #guia1 { left: 50vw !important; }
@@ -655,9 +662,9 @@
   .guion .paso.sub { display: none; }
   body.con-escenario #escenario { opacity: 1; }
   body.con-escenario .guia { display: none; }
-  /* Demo grabada con dos celulares: en las fotos queda la línea "en vivo"; en los clips se esconde y en su
-     lugar el video muestra qué pasa de un celular al otro. */
-  body.con-escenario.en-clip .enlace-vivo { opacity: 0; }
+  /* Demo grabada con dos celulares: sin la línea "en vivo". El medio queda vacío en las fotos y en los
+     clips el video muestra ahí qué pasa de un celular al otro. */
+  body.con-escenario .enlace-vivo { opacity: 0; }
 
   .demo-cabeza {
     position: absolute; left: 0; right: 0; top: 0; height: calc(var(--arriba) * 100vh);
@@ -1389,6 +1396,19 @@
     </div>
   </section>
 
+  <!-- Carátula: antes del viaje (demos 1 y 2) -->
+  <section class="slide" data-seccion="Demo" data-quien="">
+    <div class="malla"></div>
+    <div class="contenido">
+      <p class="kicker">Demo</p>
+      <div class="tres-tiempos caratula">
+        <div class="tiempo actual"><h3>Antes.</h3><div class="pildoras"><span>Viaje planificado</span><span>Viaje Ya</span></div></div>
+        <div class="tiempo"><h3>Durante.</h3></div>
+        <div class="tiempo"><h3>Después.</h3></div>
+      </div>
+    </div>
+  </section>
+
   <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares="izq">
     <header class="demo-cabeza"><p class="kicker">Demo · 1 de 7 · Antes de salir</p><h3>Crear un viaje planificado</h3></header>
     <ol class="guion">
@@ -1406,6 +1426,19 @@
     <!-- Sin guion ni "detrás de escena": los dos celulares solos. Lo que se dice está en GUION.md. -->
   </section>
 
+  <!-- Carátula: durante el viaje (demos 3 y 4) -->
+  <section class="slide" data-seccion="Demo" data-quien="">
+    <div class="malla"></div>
+    <div class="contenido">
+      <p class="kicker">Demo</p>
+      <div class="tres-tiempos caratula">
+        <div class="tiempo"><h3>Antes.</h3></div>
+        <div class="tiempo actual"><h3>Durante.</h3><div class="pildoras"><span>El viaje en vivo</span><span>Entrenar y competir</span></div></div>
+        <div class="tiempo"><h3>Después.</h3></div>
+      </div>
+    </div>
+  </section>
+
   <section class="slide demo" data-seccion="Demo" data-quien="" data-titulo-paso data-guion-oculto data-izq="Manu Viale" data-der="Bauti Casoria" data-etiquetas="afuera" data-avatares>
     <header class="demo-cabeza"><p class="kicker">Demo · 3 de 7 · En movimiento</p><h3>Alerta con ubicación</h3></header>
     <!-- Demo grabada: video-bau-manu.html con las dos pantallas (Manu, líder; Bauti, participante) donde irían los
@@ -1420,7 +1453,7 @@
       <li class="paso">Desvío individual<span class="paso sub"></span></li>
       <li class="paso">Atraso<span class="paso sub"></span></li>
       <li class="paso">Posible incidente<span class="paso sub"></span></li>
-      <li class="paso">Métricas y gastos</li>
+      <li class="paso" data-sin-etiquetas>Métricas y gastos</li>
     </ol>
   </section>
 
@@ -1436,6 +1469,19 @@
       <li class="paso" data-video="competitivo">Modo competitivo</li>
     </ol>
     <aside class="detras"><span>Detrás de escena</span><strong>Sin fantasma en moto ni auto.</strong><p>Seguridad vial: lo bloquea el backend.</p></aside>
+  </section>
+
+  <!-- Carátula: después del viaje (demos 5, 6 y 7) -->
+  <section class="slide" data-seccion="Demo" data-quien="">
+    <div class="malla"></div>
+    <div class="contenido">
+      <p class="kicker">Demo</p>
+      <div class="tres-tiempos caratula">
+        <div class="tiempo"><h3>Antes.</h3></div>
+        <div class="tiempo"><h3>Durante.</h3></div>
+        <div class="tiempo actual"><h3>Después.</h3><div class="pildoras"><span>Rutas de la comunidad</span><span>Perfil</span><span>Superadmin</span></div></div>
+      </div>
+    </div>
   </section>
 
   <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares="izq">
@@ -1891,9 +1937,9 @@
     // Demo grabada con un solo celular (.video-paso): mismo escenario y etiqueta que un celular espejado.
     // Solo mientras el video se ve: al entrar ("siempre") o desde su paso (ev-video); antes va el celular en vivo.
     const videoUno = !!s.querySelector('.video-paso.siempre') || (s.classList.contains('ev-video') && !!s.querySelector('.video-paso'))
-    // En la demo grabada de dos celulares, el último paso visto dice si se ve una foto o un clip (.paso.sub).
-    const vistos = s.querySelector('.video-celulares') ? pasos(s).filter((p) => p.classList.contains('visto')) : []
-    document.body.classList.toggle('en-clip', vistos.length > 0 && vistos[vistos.length - 1].classList.contains('sub'))
+    const vistos = pasos(s).filter((p) => p.classList.contains('visto'))
+    const liActual = vistos.length ? vistos[vistos.length - 1].closest('li') : null
+    document.body.classList.toggle('sin-etiquetas', !!(liActual && liActual.hasAttribute('data-sin-etiquetas')))
     document.body.classList.toggle('con-celulares', conCelulares)
     document.body.classList.toggle('uno', !!solo || videoUno)
     document.body.classList.toggle('con-escenario', !!s.querySelector('.video-celulares') || videoUno)
