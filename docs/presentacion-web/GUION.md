@@ -177,11 +177,12 @@ Pase sin texto propio: *Antes.* en acento y debajo los dos flujos que siguen. "P
 ▸ clic
 
 ### 19 · Demo 1: Viaje planificado — 3:00 · un celular
-▸ clic Ruta y paradas: "El líder busca el destino, arma la ruta y agrega paradas."
-▸ clic Amigos: "Invita al grupo o a amigos sueltos."
-▸ clic Clima: "Ve el clima del día de la salida."
-▸ clic Preparativos: "Define qué tiene que llevar cada uno."
-▸ clic Gastos: "Y los gastos compartidos, para no hacer cuentas después."
+En pantalla solo el título y el celular: no hay guion ni "detrás de escena" escritos, todo esto se dice.
+- Ruta y paradas: "El líder busca el destino, arma la ruta y agrega paradas."
+- Amigos: "Invita al grupo o a amigos sueltos."
+- Clima: "Ve el clima del día de la salida."
+- Preparativos: "Define qué tiene que llevar cada uno."
+- Gastos: "Y los gastos compartidos, para no hacer cuentas después."
 Detrás de escena: "La búsqueda y el trazado van por Google Maps desde el backend; si no responde, la ruta
 se calcula igual con OpenStreetMap." Si hay tiempo: "Y crear, iniciar o finalizar un viaje es cosa del
 líder: el backend lo valida en cada pedido, no solo la pantalla."
