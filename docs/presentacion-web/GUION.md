@@ -1,6 +1,6 @@
 # Guion de la defensa — Mesh
 
-Guion para las 32 pantallas de `index.html`. Duración objetivo: **36 minutos y medio**, con unos 3 y medio de margen.
+Guion para las 36 pantallas de `index.html`. Duración objetivo: **36 minutos y medio**, con unos 3 y medio de margen.
 
 - **Lo que va entre comillas se dice.** No hay que leerlo: es la idea y el tono. Mejor decirlo con
   palabras propias que recitarlo.
@@ -20,8 +20,8 @@ Los cambios de presentador coinciden con las pantallas "Le pasamos el mouse a qu
 | 1. El problema y la solución | 1 a 8 | 4:25 | Manuel (PO) |
 | 2. Cómo lo construimos | 9 a 13 | 4:00 | Pedro (SM) |
 | 3. Mesh, por dentro | 14 a 16 | 3:30 | Un dev |
-| 4. Demo en vivo | 17 a 27 | 18:30 | Un narrador con el mouse y dos devs con los celulares (líder y participante) |
-| 5. Cierre | 28 a 32 | 5:30 (con ~2:30 del Viaje YA, a ajustar) | Un dev; Gon desde la invitación hasta el final |
+| 4. Demo en vivo | 17 a 31 | 18:30 | Un narrador con el mouse y dos devs con los celulares (líder y participante) |
+| 5. Cierre | 32 a 36 | 5:30 (con ~2:30 del Viaje YA, a ajustar) | Un dev; Gon desde la invitación hasta el final |
 
 **Demo:** quien narra maneja el mouse y nunca toca los celulares. Quienes tienen los teléfonos
 solo hacen lo que el narrador va diciendo. Para avanzar se hace clic **en los costados**: un clic sobre
@@ -156,7 +156,7 @@ seguridad vial, moto y auto quedan afuera de todo ranking y comparación de velo
 
 ---
 
-## Bloque 4 · Demo en vivo (17 a 27) · 18:30
+## Bloque 4 · Demo en vivo (17 a 31) · 18:30
 
 Antes de empezar: los dos teléfonos desbloqueados, con datos y el GPS encendido; la sesión del líder
 y la del participante ya iniciadas. Si algo falla, el script se maneja con las teclas de
@@ -203,27 +203,48 @@ En pantalla solo el título y los dos celulares: no hay guion ni "detrás de esc
 Pase sin texto propio: *Durante.* en acento, con el viaje en vivo y el entrenamiento. "Ahora, en movimiento."
 ▸ clic
 
-### 22 · Demo 3: El viaje en vivo — 4:30 (el flujo más importante) · grabada
-Esta pantalla es **demo grabada, no en vivo**: no se tocan los celulares. Se ven las dos pantallas de la
-app (`video-bau-manu.html`): a la izquierda Manu, el líder; a la derecha Bauti, participante. Cada parte
-tiene dos clics: el primero enciende el paso y muestra la foto (con lo importante marcado en rojo); el
-segundo pasa el clip. "Métricas y gastos" es solo foto, con tres celulares y sin líder ni participante. Lo que se dice es una propuesta.
-▸ clic Alerta con ubicación: "El líder avisa al grupo de un peligro en el camino, con su ubicación."
+### 22 a 28 · Demo 3: El viaje en vivo — 4:30 (el flujo más importante) · grabada
+Son **siete pantallas, una por parte**, y es **demo grabada, no en vivo**: no se tocan los celulares. Se ven
+las dos pantallas de la app (`video-bau-manu.html`): a la izquierda Manu, el líder; a la derecha Bauti,
+participante. Al entrar a cada pantalla se ve la foto (con lo importante marcado en rojo); un clic pasa el
+clip y el siguiente va a la parte que sigue. Lo que se dice es una propuesta.
+
+### 22 · Alerta con ubicación
+(foto) "El líder avisa al grupo de un peligro en el camino, con su ubicación."
 ▸ clic (clip) "Y al participante le llega al instante."
-▸ clic Parada y cerca mío: "El participante pide parar, y el líder lo aprueba o lo rechaza."
+▸ clic
+
+### 23 · Parada y cerca mío
+(foto) "El participante pide parar, y el líder lo aprueba o lo rechaza."
 ▸ clic (clip) "Con *Cerca mío* se ve qué hay alrededor y se le propone al grupo."
-▸ clic Desvío del grupo ▸ clic (clip) "Si el grupo se aleja de la ruta, nadie toca nada: llega la alerta."
-▸ clic Desvío individual ▸ clic (clip) "Y si es uno solo el que se desvía, el líder lo sabe."
-▸ clic Atraso ▸ clic (clip) "Si alguien se queda atrás, también avisa el motor."
-▸ clic Posible incidente ▸ clic (clip) "Si alguien queda detenido sin haber avisado una parada, es un posible
-incidente: el grupo se entera y la persona puede decir que está bien."
-▸ clic Métricas y gastos (tres celulares: resumen, gastos compartidos y métricas avanzadas): "Y al terminar,
-lo mismo para todos: el resumen del viaje, los gastos compartidos ya repartidos y las métricas avanzadas."
+▸ clic
+
+### 24 · Desvío del grupo
+▸ clic (clip) "Si el grupo se aleja de la ruta, nadie toca nada: llega la alerta."
+▸ clic
+
+### 25 · Desvío individual
+▸ clic (clip) "Y si es uno solo el que se desvía, el líder lo sabe."
+▸ clic
+
+### 26 · Atraso
+▸ clic (clip) "Si alguien se queda atrás, también avisa el motor."
+▸ clic
+
+### 27 · Posible incidente
+▸ clic (clip) "Si alguien queda detenido sin haber avisado una parada, es un posible incidente: el grupo se
+entera y la persona puede decir que está bien."
+▸ clic
+
+### 28 · Métricas y gastos
+Solo foto, con tres celulares y sin líder ni participante: resumen, gastos compartidos y métricas
+avanzadas. "Y al terminar, lo mismo para todos: el resumen del viaje, los gastos compartidos ya repartidos
+y las métricas avanzadas."
 Detrás de escena: "Una posición cada 5 segundos. El desvío lo detecta el motor comparando contra la ruta,
 no una persona."
 ▸ clic
 
-### 23 · Demo 4: Entrenar y competir — 2:30 · un celular, después video
+### 29 · Demo 4: Entrenar y competir — 2:30 · un celular, después video
 Primero **en vivo con el celular del líder**, en la pestaña **Entrenar**. Desde "Contra el fantasma" el
 celular se esconde y corre el video (`videopepi.html`, una simulación de la app de 46 segundos).
 ▸ clic Circuitos y su evolución: (en el celular, pestaña Entrenar, sección Circuitos) "Esta es la
@@ -241,11 +262,11 @@ Detrás de escena: "En moto y auto no hay entrenamiento, fantasma ni rankings, p
 es solo la pantalla: el backend lo rechaza."
 ▸ clic (cuando ya está encendido el último paso, pasa a la pantalla siguiente)
 
-### 24 · Después — carátula
-Pase sin texto propio: *Después.* en acento, con la comunidad, el perfil y el superadmin. "Y cuando el viaje termina."
+### 30 · Después — carátula
+Pase sin texto propio: *Después.* en acento, con las rutas de la comunidad. "Y cuando el viaje termina."
 ▸ clic
 
-### 25 · Demo 5: Rutas de la comunidad — 2:00 · un celular
+### 31 · Demo 5: Rutas de la comunidad — 2:00 · un celular
 ▸ clic Compartir: "Una ruta hecha se puede compartir."
 ▸ clic Explorar: "Se exploran las de otros."
 ▸ clic Valorar: "Se valoran con Recomiendo o No recomiendo."
@@ -253,14 +274,14 @@ Pase sin texto propio: *Después.* en acento, con la comunidad, el perfil y el s
 Detrás de escena: "Sin comentarios a propósito: no queríamos otra red social, sino rutas útiles."
 ▸ clic
 
-### 26 · Demo 6: Perfil — 1:30 · un celular
+### Demo 6: Perfil (ya no está en `index.html`) — 1:30 · un celular
 ▸ clic Tus datos ▸ clic Estadísticas e insignias ▸ clic Privacidad
 "En el perfil están los datos, la actividad, las insignias y las rachas, y la privacidad. Sin
 consentimiento vigente, el backend no publica la posición. Pero el recorrido se guarda igual, para no
 perderlo."
 ▸ clic
 
-### 27 · Demo 7: Superadmin — 2:30 · un celular · **[30:25]**
+### Demo 7: Superadmin (ya no está en `index.html`) — 2:30 · un celular · **[30:25]**
 ▸ clic Usuarios, grupos y viajes: "Para operar la plataforma hay un backoffice de superadmin."
 ▸ clic Auditoría: "Cada acción del administrador queda auditada."
 ▸ clic Reportes: "Y los reportes son solo agregados: sin datos personales, sin posiciones y sin
@@ -270,12 +291,12 @@ velocidades."
 
 ---
 
-## Bloque 5 · Cierre (28 a 32) · 5:30
+## Bloque 5 · Cierre (32 a 36) · 5:30
 
-### 28 · Lo que nos llevamos — 0:10
+### 32 · Lo que nos llevamos — 0:10
 → se pasa el mouse. ▸ clic
 
-### 29 · Conclusiones — 1:30
+### 33 · Conclusiones — 1:30
 "Implementamos las 87 historias. No fue sin costo:"
 ▸ clic "El receso, las mesas y la muestra nos cortaban sprints: ajustamos la capacidad de cada uno, y la
 velocidad creció igual."
@@ -285,7 +306,7 @@ entre dos o tres personas."
 ▸ clic "El alcance cambió, y lo hicimos de manera formal, con el PO."
 ▸ clic
 
-### 30 · Lecciones — 1:00
+### 34 · Lecciones — 1:00
 "Si arrancáramos de nuevo…"
 ▸ clic "Repetiríamos: no reinventar lo que ya existe. El login no lo programamos, lo delegamos en
 Firebase; el mapa y las rutas, en Google Maps; los cálculos de distancia, en PostGIS, y la base, en
@@ -297,14 +318,14 @@ de alcance en la WBS, el cronograma y el presupuesto, y probar la tecnología co
 diseñar."
 ▸ clic
 
-### 31 · Invitación — Gon
+### 35 · Invitación — Gon
 Tres frases, una por clic; cada una reemplaza a la anterior. Entra la música, despacio, y sube de a poco con cada clic.
 Al entrar: "¿Nos regalan un minuto más?"
 ▸ clic "Hagamos un último viaje."
 ▸ clic "Juntos." (entra la caravana con los seis)
 ▸ clic
 
-### 32 · El Viaje Final y la M de Mesh — Gon — ~2:30 (a ajustar) — **[35:55]**
+### 36 · El Viaje Final y la M de Mesh — Gon — ~2:30 (a ajustar) — **[35:55]**
 Un celular con la app en el centro. Cada clic hace una acción en la app; lo que se dice, a definir.
 El viaje se llama *El Viaje Final*. Es la última pantalla.
 ▸ clic toca *Viaje YA*

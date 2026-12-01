@@ -660,6 +660,11 @@
   .video-celulares { position: absolute; inset: 0; pointer-events: none; }
   .video-celulares iframe { width: 100%; height: 100%; border: 0; background: transparent; }
   .guion .paso.sub { display: none; }
+  /* Viaje en vivo (demo 3): el video de sus siete pantallas, compartido. Va arriba del escenario y debajo de la
+     pantalla activa (que es transparente); se ve solo en las pantallas con data-video-parte. */
+  #video-vivo { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
+  #video-vivo iframe { width: 100%; height: 100%; border: 0; background: transparent; }
+  body.con-video-vivo #video-vivo { opacity: 1; }
   body.con-escenario #escenario { opacity: 1; }
   body.con-escenario .guia { display: none; }
   /* Demo grabada con dos celulares: sin la línea "en vivo". El medio queda vacío en las fotos y en los
@@ -1051,6 +1056,10 @@
   <div class="etq" id="etq2"><strong></strong><span class="rol"></span><span class="av"></span></div>
 </div>
 
+<!-- Viaje en vivo grabado (demo 3): un solo video para sus siete pantallas (data-video-parte). Se carga en la
+     pantalla anterior, queda cargado mientras se pasa entre ellas y se descarga al salir. -->
+<div id="video-vivo" aria-hidden="true"><iframe data-src="video-bau-manu.html?embebido" tabindex="-1" title="El viaje en vivo"></iframe></div>
+
 <main id="deck">
 
   <!-- ===================================================================== -->
@@ -1428,22 +1437,42 @@
     </div>
   </section>
 
-  <section class="slide demo" data-seccion="Demo" data-quien="" data-titulo-paso data-guion-oculto data-izq="Manu Viale" data-der="Bauti Casoria" data-etiquetas="afuera" data-avatares>
+  <!-- Demo 3, grabada: video-bau-manu.html con las pantallas de Manu (líder) y Bauti (participante) donde irían los
+       espejos, sobre el escenario de la demo. Una pantalla por parte (data-video-parte): al entrar, la foto; el
+       clic (el .paso escondido) pasa el clip; el siguiente, a la parte que sigue. "Métricas y gastos" es solo foto,
+       con tres celulares y sin etiquetas (data-sin-etiquetas). El video lo pone #video-vivo, compartido. -->
+  <section class="slide demo" data-seccion="Demo" data-quien="" data-video-parte="0" data-izq="Manu Viale" data-der="Bauti Casoria" data-etiquetas="afuera" data-avatares>
     <header class="demo-cabeza"><p class="kicker">Demo · 3 de 5 · En movimiento</p><h3>Alerta con ubicación</h3></header>
-    <!-- Demo grabada: video-bau-manu.html con las dos pantallas (Manu, líder; Bauti, participante) donde irían los
-         espejos, sobre el escenario de la demo. Cada clic avanza una diapositiva del video: el paso del guion
-         muestra la foto de esa parte y su .sub, el clip. "Métricas y gastos" es solo foto.
-         data-titulo-paso: el título es el de la parte que se está mostrando. -->
-    <div class="video-celulares"><iframe data-src="video-bau-manu.html?embebido" tabindex="-1" title="El viaje en vivo: alertas, paradas, desvíos, atraso e incidente"></iframe></div>
-    <ol class="guion">
-      <li class="paso">Alerta con ubicación<span class="paso sub"></span></li>
-      <li class="paso">Parada y cerca mío<span class="paso sub"></span></li>
-      <li class="paso">Desvío del grupo<span class="paso sub"></span></li>
-      <li class="paso">Desvío individual<span class="paso sub"></span></li>
-      <li class="paso">Atraso<span class="paso sub"></span></li>
-      <li class="paso">Posible incidente<span class="paso sub"></span></li>
-      <li class="paso" data-sin-etiquetas>Métricas y gastos</li>
-    </ol>
+    <i class="paso" hidden></i>
+  </section>
+
+  <section class="slide demo" data-seccion="Demo" data-quien="" data-video-parte="1" data-izq="Manu Viale" data-der="Bauti Casoria" data-etiquetas="afuera" data-avatares>
+    <header class="demo-cabeza"><p class="kicker">Demo · 3 de 5 · En movimiento</p><h3>Parada y cerca mío</h3></header>
+    <i class="paso" hidden></i>
+  </section>
+
+  <section class="slide demo" data-seccion="Demo" data-quien="" data-video-parte="2" data-izq="Manu Viale" data-der="Bauti Casoria" data-etiquetas="afuera" data-avatares>
+    <header class="demo-cabeza"><p class="kicker">Demo · 3 de 5 · En movimiento</p><h3>Desvío del grupo</h3></header>
+    <i class="paso" hidden></i>
+  </section>
+
+  <section class="slide demo" data-seccion="Demo" data-quien="" data-video-parte="3" data-izq="Manu Viale" data-der="Bauti Casoria" data-etiquetas="afuera" data-avatares>
+    <header class="demo-cabeza"><p class="kicker">Demo · 3 de 5 · En movimiento</p><h3>Desvío individual</h3></header>
+    <i class="paso" hidden></i>
+  </section>
+
+  <section class="slide demo" data-seccion="Demo" data-quien="" data-video-parte="4" data-izq="Manu Viale" data-der="Bauti Casoria" data-etiquetas="afuera" data-avatares>
+    <header class="demo-cabeza"><p class="kicker">Demo · 3 de 5 · En movimiento</p><h3>Atraso</h3></header>
+    <i class="paso" hidden></i>
+  </section>
+
+  <section class="slide demo" data-seccion="Demo" data-quien="" data-video-parte="5" data-izq="Manu Viale" data-der="Bauti Casoria" data-etiquetas="afuera" data-avatares>
+    <header class="demo-cabeza"><p class="kicker">Demo · 3 de 5 · En movimiento</p><h3>Posible incidente</h3></header>
+    <i class="paso" hidden></i>
+  </section>
+
+  <section class="slide demo" data-seccion="Demo" data-quien="" data-video-parte="6" data-sin-etiquetas data-izq="Manu Viale" data-der="Bauti Casoria" data-etiquetas="afuera" data-avatares>
+    <header class="demo-cabeza"><p class="kicker">Demo · 3 de 5 · En movimiento</p><h3>Métricas y gastos</h3></header>
   </section>
 
   <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares="izq" data-guion-oculto>
@@ -1886,6 +1915,32 @@
   const LADOS = { izq: ' · Solo izquierdo', der: ' · Solo derecho' }
   const ladoSolo = (s) => (dos && LADOS[s.dataset.celulares]) || ''
 
+  /* Viaje en vivo (demo 3): un solo iframe para sus pantallas (data-video-parte). La diapositiva n del video es
+     2 × parte (la foto) más los pasos vistos (el clip). Se carga ya en la pantalla anterior, para que al llegar
+     esté listo, y se descarga al alejarse. */
+  const videoVivo = document.querySelector('#video-vivo iframe')
+  let descargaVivo = 0
+  function pintarVideoVivo() {
+    if (!videoVivo) return
+    const s = slides[actual], parte = s.dataset.videoParte
+    const proxima = slides[actual + 1] && slides[actual + 1].dataset.videoParte != null
+    document.body.classList.toggle('con-video-vivo', parte != null)
+    clearTimeout(descargaVivo)
+    if (parte == null && !proxima) {
+      // Se descarga cuando ya se fundió (si no, se cortaría a la vista).
+      descargaVivo = setTimeout(() => { videoVivo.removeAttribute('src'); delete videoVivo.dataset.n }, 700)
+      return
+    }
+    const n = parte == null ? 0 : 2 * +parte + pasos(s).filter((p) => p.classList.contains('visto')).length
+    if (!videoVivo.getAttribute('src')) {
+      const lugar = new URLSearchParams({ arriba: num('arriba', 0.115), alto, c: '0.30,0.70' })
+      // Los pedidos de mientras carga le llegan a la página vacía anterior: al cargar se le repite el actual.
+      videoVivo.onload = () => { if (videoVivo.dataset.n != null) videoVivo.contentWindow.postMessage({ mesh: 'ir', n: +videoVivo.dataset.n }, '*') }
+      videoVivo.src = videoVivo.dataset.src + '&' + lugar + '#s=' + (n + 1)
+    } else if (+videoVivo.dataset.n !== n) videoVivo.contentWindow.postMessage({ mesh: 'ir', n }, '*')
+    videoVivo.dataset.n = n
+  }
+
   function pintarEscena() {
     const s = slides[actual]
     const conCelulares = pideCelulares(s)
@@ -1895,12 +1950,13 @@
     const videoUno = !!s.querySelector('.video-paso.siempre') || (s.classList.contains('ev-video') && !!s.querySelector('.video-paso'))
     const vistos = pasos(s).filter((p) => p.classList.contains('visto'))
     const liActual = vistos.length ? vistos[vistos.length - 1].closest('li') : null
-    document.body.classList.toggle('sin-etiquetas', !!(liActual && liActual.hasAttribute('data-sin-etiquetas')))
+    document.body.classList.toggle('sin-etiquetas', s.hasAttribute('data-sin-etiquetas') || !!(liActual && liActual.hasAttribute('data-sin-etiquetas')))
     document.body.classList.toggle('con-celulares', conCelulares)
     document.body.classList.toggle('uno', !!solo || videoUno)
-    document.body.classList.toggle('con-escenario', !!s.querySelector('.video-celulares') || videoUno)
+    document.body.classList.toggle('con-escenario', !!s.querySelector('.video-celulares') || s.dataset.videoParte != null || videoUno)
     const lado = solo ? s.dataset.celulares : videoUno ? 'izq' : ''
     ubicarEtiquetas(lado, [s.dataset.izq, s.dataset.der], { afuera: s.dataset.etiquetas === 'afuera', avatares: s.hasAttribute('data-avatares') })
+    pintarVideoVivo()
     if (document.title === TITULO_FIN) return
     document.title = conCelulares ? TITULO_CELULARES + solo : s.hasAttribute('data-final') ? TITULO_CIERRE : TITULO
   }
