@@ -1392,7 +1392,7 @@
       <div class="indice"><i class="hecho"></i><i class="hecho"></i><i class="hecho"></i><i class="hecho"></i><i></i></div>
       <p class="kicker">Demo en vivo</p>
       <h2 class="cinetico">Ahora, <span class="marcador">en vivo.</span></h2>
-      <div class="pildoras numeradas paso"><span><i>1</i>Viaje planificado</span><span><i>2</i>Viaje Ya</span><span><i>3</i>En movimiento</span><span><i>4</i>Fantasma</span><span><i>5</i>Comunidad</span><span><i>6</i>Perfil</span><span><i>7</i>Superadmin</span></div>
+      <div class="pildoras numeradas paso"><span><i>1</i>Viaje planificado</span><span><i>2</i>Viaje Ya</span><span><i>3</i>En movimiento</span><span><i>4</i>Fantasma</span><span><i>5</i>Comunidad</span></div>
     </div>
   </section>
 
@@ -1403,19 +1403,17 @@
       <p class="kicker">Demo</p>
       <div class="tres-tiempos caratula">
         <div class="tiempo actual"><h3>Antes.</h3><div class="pildoras"><span>Viaje planificado</span><span>Viaje Ya</span></div></div>
-        <div class="tiempo"><h3>Durante.</h3></div>
-        <div class="tiempo"><h3>Después.</h3></div>
       </div>
     </div>
   </section>
 
   <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares="izq">
-    <header class="demo-cabeza"><p class="kicker">Demo · 1 de 7 · Antes de salir</p><h3>Crear un viaje planificado</h3></header>
+    <header class="demo-cabeza"><p class="kicker">Demo · 1 de 5 · Antes de salir</p><h3>Crear un viaje planificado</h3></header>
     <!-- Sin guion ni "detrás de escena": el celular solo. Lo que se dice está en GUION.md. -->
   </section>
 
   <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares>
-    <header class="demo-cabeza"><p class="kicker">Demo · 2 de 7 · Antes de salir</p><h3>Viaje Ya</h3></header>
+    <header class="demo-cabeza"><p class="kicker">Demo · 2 de 5 · Antes de salir</p><h3>Viaje Ya</h3></header>
     <!-- Sin guion ni "detrás de escena": los dos celulares solos. Lo que se dice está en GUION.md. -->
   </section>
 
@@ -1425,15 +1423,13 @@
     <div class="contenido">
       <p class="kicker">Demo</p>
       <div class="tres-tiempos caratula">
-        <div class="tiempo"><h3>Antes.</h3></div>
         <div class="tiempo actual"><h3>Durante.</h3><div class="pildoras"><span>El viaje en vivo</span><span>Entrenar y competir</span></div></div>
-        <div class="tiempo"><h3>Después.</h3></div>
       </div>
     </div>
   </section>
 
   <section class="slide demo" data-seccion="Demo" data-quien="" data-titulo-paso data-guion-oculto data-izq="Manu Viale" data-der="Bauti Casoria" data-etiquetas="afuera" data-avatares>
-    <header class="demo-cabeza"><p class="kicker">Demo · 3 de 7 · En movimiento</p><h3>Alerta con ubicación</h3></header>
+    <header class="demo-cabeza"><p class="kicker">Demo · 3 de 5 · En movimiento</p><h3>Alerta con ubicación</h3></header>
     <!-- Demo grabada: video-bau-manu.html con las dos pantallas (Manu, líder; Bauti, participante) donde irían los
          espejos, sobre el escenario de la demo. Cada clic avanza una diapositiva del video: el paso del guion
          muestra la foto de esa parte y su .sub, el clip. "Métricas y gastos" es solo foto.
@@ -1450,62 +1446,31 @@
     </ol>
   </section>
 
-  <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares="izq">
-    <header class="demo-cabeza"><p class="kicker">Demo · 4 de 7 · Entrenamiento</p><h3>Entrenar y competir</h3></header>
-    <!-- Primero en vivo con el celular del líder (pestaña Entrenar). Desde "Contra el fantasma" (data-evento="video")
-         el celular se esconde y corre videopepi.html; cada capítulo enciende solo su paso (data-video). -->
+  <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares="izq" data-guion-oculto>
+    <header class="demo-cabeza"><p class="kicker">Demo · 4 de 5 · Entrenamiento</p><h3>Entrenar y competir</h3></header>
+    <!-- Primero en vivo con el celular del líder (pestaña Entrenar). El primer clic es "Contra el fantasma" (data-evento="video"):
+         el celular se esconde y corre videopepi.html; cada capítulo enciende solo su paso (data-video).
+         data-guion-oculto: los pasos siguen avanzando con cada clic (manejan el video), pero no se ven. -->
     <div class="video-paso"><iframe data-src="videopepi.html?auto&sinEtiqueta" tabindex="-1" title="Entrenamiento: fantasma y modo competitivo"></iframe></div>
     <ol class="guion">
-      <li class="paso">Circuitos y su evolución</li>
-      <li class="paso">Las sesiones de un circuito</li>
       <li class="paso" data-evento="video" data-video="fantasma">Contra el fantasma</li>
       <li class="paso" data-video="competitivo">Modo competitivo</li>
     </ol>
-    <aside class="detras"><span>Detrás de escena</span><strong>Sin fantasma en moto ni auto.</strong><p>Seguridad vial: lo bloquea el backend.</p></aside>
   </section>
 
-  <!-- Carátula: después del viaje (demos 5, 6 y 7) -->
+  <!-- Carátula: después del viaje (demo 5) -->
   <section class="slide" data-seccion="Demo" data-quien="">
     <div class="malla"></div>
     <div class="contenido">
       <p class="kicker">Demo</p>
       <div class="tres-tiempos caratula">
-        <div class="tiempo"><h3>Antes.</h3></div>
-        <div class="tiempo"><h3>Durante.</h3></div>
-        <div class="tiempo actual"><h3>Después.</h3><div class="pildoras"><span>Rutas de la comunidad</span><span>Perfil</span><span>Superadmin</span></div></div>
+        <div class="tiempo actual"><h3>Después.</h3><div class="pildoras"><span>Rutas de la comunidad</span></div></div>
       </div>
     </div>
   </section>
 
   <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares="izq">
-    <header class="demo-cabeza"><p class="kicker">Demo · 5 de 7 · Comunidad</p><h3>Rutas de la comunidad</h3></header>
-    <ol class="guion">
-      <li class="paso">Compartir una ruta</li>
-      <li class="paso">Explorar</li>
-      <li class="paso">Valorar</li>
-      <li class="paso">Usarla de nuevo</li>
-    </ol>
-    <aside class="detras"><span>Detrás de escena</span><strong>Recomiendo / No recomiendo.</strong><p>Sin comentarios: una comunidad acotada a propósito.</p></aside>
-  </section>
-
-  <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares="izq">
-    <header class="demo-cabeza"><p class="kicker">Demo · 6 de 7 · Comunidad</p><h3>Perfil</h3></header>
-    <ol class="guion">
-      <li class="paso">Tus datos</li>
-      <li class="paso">Estadísticas e insignias</li>
-      <li class="paso">Privacidad</li>
-    </ol>
-    <aside class="detras"><span>Detrás de escena</span><strong>Sin consentimiento, no se publica.</strong><p>El recorrido se guarda igual.</p></aside>
-  </section>
-
-  <section class="slide demo" data-seccion="Demo" data-quien="" data-celulares="izq">
-    <header class="demo-cabeza"><p class="kicker">Demo · 7 de 7 · Plataforma</p><h3>Superadmin y reportes</h3></header>
-    <ol class="guion">
-      <li class="paso">Usuarios, grupos y viajes</li>
-      <li class="paso">Auditoría</li>
-      <li class="paso">Reportes</li>
-    </ol>
-    <aside class="detras"><span>Detrás de escena</span><strong>Solo datos agregados.</strong><p>Sin datos personales, posiciones ni velocidades.</p></aside>
+    <header class="demo-cabeza"><p class="kicker">Demo · 5 de 5 · Comunidad</p><h3>Rutas de la comunidad</h3></header>
   </section>
 
 
@@ -1530,11 +1495,9 @@
       <h2 class="cinetico una-linea mediano"><span class="acento contador" data-hasta="87">87</span> historias. <span class="marcador">Todas implementadas.</span></h2>
       <ul class="golpes">
         <li class="paso"><span class="antes">Receso, mesas y muestra</span><i>→</i><b>ajustamos la capacidad</b></li>
-        <li class="paso"><span class="antes">Un stack nuevo</span><i>→</i><b>historias compartidas</b></li>
+        <li class="paso"><span class="antes">Un stack nuevo</span><i>→</i><b>investigar antes de programar</b></li>
         <li class="paso"><span class="antes">Un mapa que no alcanzaba</span><i>→</i><b>Google Maps + OSM</b></li>
         <li class="paso"><span class="antes">Un alcance que cambió</span><i>→</i><b>cambio formal con el PO</b></li>
-        <li class="paso"><span class="antes">Rutas sin señal</span><i>→</i><b>offline-first</b></li>
-        <li class="paso"><span class="antes">Depender de la IA</span><i>→</i><b>siempre con revisión humana</b></li>
       </ul>
     </div>
   </section>
@@ -1546,7 +1509,7 @@
       <h2 class="cinetico una-linea">Si arrancáramos de nuevo…</h2>
       <div class="dos-listas">
         <div class="paso"><h3 style="--c: var(--good)">Repetiríamos</h3><ul><li>No reinventar lo que ya existe</li><li>API primero y deploy temprano</li><li>Un plan B para los mapas</li></ul></div>
-        <div class="paso"><h3 style="--c: var(--amber)">Cambiaríamos</h3><ul><li>Planificar con el calendario académico</li><li>Probar la tecnología antes de diseñar</li><li>Registrar cada cambio de alcance</li></ul></div>
+        <div class="paso"><h3 style="--c: var(--amber)">Cambiaríamos</h3><ul><li>Planificar con el calendario académico</li><li>Registrar cada cambio de alcance</li><li>Probar la tecnología antes de diseñar</li></ul></div>
       </div>
     </div>
   </section>

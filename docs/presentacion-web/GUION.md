@@ -283,8 +283,6 @@ velocidad creció igual."
 entre dos o tres personas."
 ▸ clic "El primer mapa no alcanzaba: migramos a Google Maps y dejamos OpenStreetMap de respaldo."
 ▸ clic "El alcance cambió, y lo hicimos de manera formal, con el PO."
-▸ clic "Las rutas no tienen señal: por eso todo es offline-first."
-▸ clic "Y usamos IA como herramienta, siempre con revisión humana: entender todo lo que se integra."
 ▸ clic
 
 ### 30 · Lecciones — 1:00
@@ -294,9 +292,9 @@ Firebase; el mapa y las rutas, en Google Maps; los cálculos de distancia, en Po
 Supabase. Así pusimos el tiempo en lo que nadie más tiene: la coordinación del grupo en tiempo real y el
 motor de eventos. También diseñar primero la API y desplegar temprano. Y cuando dependés de un servicio
 externo, tener un plan B, como hicimos con los mapas."
-▸ clic "Cambiaríamos: planificar con el calendario académico desde el primer día, probar la tecnología
-con datos reales antes de diseñar, y registrar cada cambio de alcance en la WBS, el cronograma y el
-presupuesto."
+▸ clic "Cambiaríamos: planificar con el calendario académico desde el primer día, registrar cada cambio
+de alcance en la WBS, el cronograma y el presupuesto, y probar la tecnología con datos reales antes de
+diseñar."
 ▸ clic
 
 ### 31 · Invitación — Gon
