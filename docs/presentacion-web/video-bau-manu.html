@@ -287,7 +287,11 @@ document.addEventListener('mousemove', () => { document.body.style.cursor = 'poi
 window.addEventListener('error', (e) => { document.body.setAttribute('data-err', (document.body.getAttribute('data-err') || '') + ' | ' + e.message) })
 
 function colorFromName(n) {
-  const C = ['#4a9eff', '#6bcb77', '#ffd93d', '#ff6b6b', '#c77dff', '#ff922b', '#20c997', '#748ffc']
+  // Los integrantes, siempre con su color (el mismo que en index.html).
+  const FIJO = { ferraro: '#4a9eff', viale: '#c77dff', gabrielli: '#748ffc', 'peñafort': '#6bcb77', giorda: '#ffd93d', casoria: '#20c997' }
+  const fijo = FIJO[n.trim().split(/\s+/).pop().toLowerCase()]
+  if (fijo) return fijo
+  const C =['#4a9eff', '#6bcb77', '#ffd93d', '#ff6b6b', '#c77dff', '#ff922b', '#20c997', '#748ffc']
   let h = 0; for (let i = 0; i < n.length; i++) h = n.charCodeAt(i) + ((h << 5) - h)
   return C[Math.abs(h) % C.length]
 }

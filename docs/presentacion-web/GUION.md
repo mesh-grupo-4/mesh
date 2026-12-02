@@ -1,6 +1,6 @@
 # Guion de la defensa — Mesh
 
-Guion para las 36 pantallas de `index.html`. Duración objetivo: **36 minutos y medio**, con unos 3 y medio de margen.
+Guion para las 37 pantallas de `index.html`. Duración objetivo: **37 minutos**, con unos 3 de margen.
 
 - **Lo que va entre comillas se dice.** No hay que leerlo: es la idea y el tono. Mejor decirlo con
   palabras propias que recitarlo.
@@ -20,8 +20,8 @@ Los cambios de presentador coinciden con las pantallas "Le pasamos el mouse a qu
 | 1. El problema y la solución | 1 a 8 | 4:25 | Manuel (PO) |
 | 2. Cómo lo construimos | 9 a 13 | 4:00 | Pedro (SM) |
 | 3. Mesh, por dentro | 14 a 16 | 3:30 | Un dev |
-| 4. Demo en vivo | 17 a 31 | 18:30 | Un narrador con el mouse y dos devs con los celulares (líder y participante) |
-| 5. Cierre | 32 a 36 | 5:30 (con ~2:30 del Viaje YA, a ajustar) | Un dev; Gon desde la invitación hasta el final |
+| 4. Demo en vivo | 17 a 32 | 19:00 | Un narrador con el mouse y dos devs con los celulares (líder y participante) |
+| 5. Cierre | 33 a 37 | 5:30 (con ~2:30 del Viaje YA, a ajustar) | Un dev; Gon desde la invitación hasta el final |
 
 **Demo:** quien narra maneja el mouse y nunca toca los celulares. Quienes tienen los teléfonos
 solo hacen lo que el narrador va diciendo. Para avanzar se hace clic **en los costados**: un clic sobre
@@ -156,13 +156,13 @@ seguridad vial, moto y auto quedan afuera de todo ranking y comparación de velo
 
 ---
 
-## Bloque 4 · Demo en vivo (17 a 31) · 18:30
+## Bloque 4 · Demo en vivo (17 a 32) · 19:00
 
 Antes de empezar: los dos teléfonos desbloqueados, con datos y el GPS encendido; la sesión del líder
 y la del participante ya iniciadas. Si algo falla, el script se maneja con las teclas de
 `docs/presentacion/README.md` (`Ctrl+Alt+R` reconecta, `Ctrl+Alt+1/2` deja un solo celular).
 
-Solo el Viaje Ya se muestra con los dos celulares; el viaje en vivo (21) y el entrenamiento (22) son
+Solo el Viaje Ya se muestra con los dos celulares; el viaje en vivo (23 a 29) y el video del entrenamiento (30) son
 demos grabadas, sin celulares. Los otros cuatro flujos usan
 **uno solo, el del líder (izquierda)**: la presentación lo centra sola y esconde el otro, que sigue
 conectado. Quien tiene el celular del participante puede dejarlo en la mesa mientras tanto.
@@ -188,55 +188,76 @@ se calcula igual con OpenStreetMap." Si hay tiempo: "Y crear, iniciar o finaliza
 líder: el backend lo valida en cada pedido, no solo la pantalla."
 ▸ clic
 
-### 20 · Demo 2: Viaje Ya — 2:00 · dos celulares
+### 20 · ¿Y si salimos ya? — pase — Gon — 0:30
+Franco termina el viaje planificado y le pasa el mouse a Gon. Tono distendido, sin apurarse: dejar
+respirar los remates.
+
+Entra con *No todo se planifica.*
+"Bueno, clarísima la explicación de Franco. Pero no todo se planifica. Existe lo espontáneo… y existen
+los poco organizados, que te escriben de la nada:"
+▸ clic → *¿Y si salimos ya?* (dejar que la frase quede en pantalla un segundo)
+"Mesh también pensó en ellos."
+▸ clic
+
+### 21 · Demo 2: Viaje Ya — 2:00 · dos celulares — Gon
 En pantalla solo el título y los dos celulares: no hay guion ni "detrás de escena" escritos, todo esto se dice.
-- Salir ya: "A veces no hay nada que planificar: Viaje Ya arranca en el momento."
-- Invitar: "Invita a quien quiera."
-- Sumarse con QR: "O el otro escanea el QR y se suma."
-- Sin ruta: "Aunque no haya ruta, el grupo se sigue igual en el mapa."
-- Detrás de escena: "El QR es único por viaje y vence cuando el viaje arranca. Si quien lo escanea no tiene
-  la app, llega a una página que lo guía."
+Líder: Gon (izquierda). Participante: Franco (derecha).
+
+"Vení, Franco." *(Franco se acerca con su celular.)* "Hagamos de cuenta que nos agarró una inspiración
+repentina: salir a andar en bici. Ya mismo. Porque si lo planificamos para el sábado… ya sé que el sábado
+no me vas a contestar."
+"Así que acá, ahora, en la calle, empezamos nuestro viaje. Para eso Mesh tiene el **Viaje YA**."
+- Toca *Viaje YA*: "Lo toco, y con unos pocos pasos decidimos qué vamos a hacer…"
+- Elige *Bici*: "…salimos en bici…"
+- Destino: "…y a dónde vamos. En este caso no tenemos destino. No por indecisos: es que no sabemos si nos
+  cansamos a la media cuadra. Así que no definimos recorrido." *(Sin ruta, el grupo se sigue igual en el mapa.)*
+- Sala de espera con el QR: "Y ya estamos listos. Franco se suma escaneando el QR, nada más."
+  *(Franco escanea; aparece en la lista.)* "Perfecto."
+- *Iniciar viaje*: "Arrancamos."
+- *Finalizar*: "…y lo finalizamos sin haber hecho ni medio metro." *(pausa para la risa)*
+- Si preguntan o hay tiempo: "El QR es único por viaje y vence cuando el viaje arranca. Si quien lo escanea
+  no tiene la app, llega a una página que lo guía."
 
 ▸ clic (pasa a la demo 3)
 
-### 21 · Durante — carátula
+### 22 · Durante — carátula
 Pase sin texto propio: *Durante.* en acento, con el viaje en vivo y el entrenamiento. "Ahora, en movimiento."
 ▸ clic
 
-### 22 a 28 · Demo 3: El viaje en vivo — 4:30 (el flujo más importante) · grabada
+### 23 a 29 · Demo 3: El viaje en vivo — 4:30 (el flujo más importante) · grabada
 Son **siete pantallas, una por parte**, y es **demo grabada, no en vivo**: no se tocan los celulares. Se ven
 las dos pantallas de la app (`video-bau-manu.html`): a la izquierda Manu, el líder; a la derecha Bauti,
 participante. Al entrar a cada pantalla se ve la foto (con lo importante marcado en rojo); un clic pasa el
 clip y el siguiente va a la parte que sigue. Lo que se dice es una propuesta.
 
-### 22 · Alerta con ubicación
+### 23 · Alerta con ubicación
 (foto) "El líder avisa al grupo de un peligro en el camino, con su ubicación."
 ▸ clic (clip) "Y al participante le llega al instante."
 ▸ clic
 
-### 23 · Parada y cerca mío
+### 24 · Parada y cerca mío
 (foto) "El participante pide parar, y el líder lo aprueba o lo rechaza."
 ▸ clic (clip) "Con *Cerca mío* se ve qué hay alrededor y se le propone al grupo."
 ▸ clic
 
-### 24 · Desvío del grupo
+### 25 · Desvío del grupo
 ▸ clic (clip) "Si el grupo se aleja de la ruta, nadie toca nada: llega la alerta."
 ▸ clic
 
-### 25 · Desvío individual
+### 26 · Desvío individual
 ▸ clic (clip) "Y si es uno solo el que se desvía, el líder lo sabe."
 ▸ clic
 
-### 26 · Atraso
+### 27 · Atraso
 ▸ clic (clip) "Si alguien se queda atrás, también avisa el motor."
 ▸ clic
 
-### 27 · Posible incidente
+### 28 · Posible incidente
 ▸ clic (clip) "Si alguien queda detenido sin haber avisado una parada, es un posible incidente: el grupo se
 entera y la persona puede decir que está bien."
 ▸ clic
 
-### 28 · Métricas y gastos
+### 29 · Métricas y gastos
 Solo foto, con tres celulares y sin líder ni participante: resumen, gastos compartidos y métricas
 avanzadas. "Y al terminar, lo mismo para todos: el resumen del viaje, los gastos compartidos ya repartidos
 y las métricas avanzadas."
@@ -244,7 +265,7 @@ Detrás de escena: "Una posición cada 5 segundos. El desvío lo detecta el moto
 no una persona."
 ▸ clic
 
-### 29 · Demo 4: Entrenar y competir — 2:30 · un celular, después video
+### 30 · Demo 4: Entrenar y competir — 2:30 · un celular, después video
 Primero **en vivo con el celular del líder**, en la pestaña **Entrenar**. Desde "Contra el fantasma" el
 celular se esconde y corre el video (`videopepi.html`, una simulación de la app de 46 segundos).
 ▸ clic Circuitos y su evolución: (en el celular, pestaña Entrenar, sección Circuitos) "Esta es la
@@ -262,11 +283,11 @@ Detrás de escena: "En moto y auto no hay entrenamiento, fantasma ni rankings, p
 es solo la pantalla: el backend lo rechaza."
 ▸ clic (cuando ya está encendido el último paso, pasa a la pantalla siguiente)
 
-### 30 · Después — carátula
+### 31 · Después — carátula
 Pase sin texto propio: *Después.* en acento, con las rutas de la comunidad. "Y cuando el viaje termina."
 ▸ clic
 
-### 31 · Demo 5: Rutas de la comunidad — 2:00 · un celular
+### 32 · Demo 5: Rutas de la comunidad — 2:00 · un celular
 ▸ clic Compartir: "Una ruta hecha se puede compartir."
 ▸ clic Explorar: "Se exploran las de otros."
 ▸ clic Valorar: "Se valoran con Recomiendo o No recomiendo."
@@ -281,7 +302,7 @@ consentimiento vigente, el backend no publica la posición. Pero el recorrido se
 perderlo."
 ▸ clic
 
-### Demo 7: Superadmin (ya no está en `index.html`) — 2:30 · un celular · **[30:25]**
+### Demo 7: Superadmin (ya no está en `index.html`) — 2:30 · un celular · **[30:55]**
 ▸ clic Usuarios, grupos y viajes: "Para operar la plataforma hay un backoffice de superadmin."
 ▸ clic Auditoría: "Cada acción del administrador queda auditada."
 ▸ clic Reportes: "Y los reportes son solo agregados: sin datos personales, sin posiciones y sin
@@ -291,12 +312,12 @@ velocidades."
 
 ---
 
-## Bloque 5 · Cierre (32 a 36) · 5:30
+## Bloque 5 · Cierre (33 a 37) · 5:30
 
-### 32 · Lo que nos llevamos — 0:10
+### 33 · Lo que nos llevamos — 0:10
 → se pasa el mouse. ▸ clic
 
-### 33 · Conclusiones — 1:30
+### 34 · Conclusiones — 1:30
 "Implementamos las 87 historias. No fue sin costo:"
 ▸ clic "El receso, las mesas y la muestra nos cortaban sprints: ajustamos la capacidad de cada uno, y la
 velocidad creció igual."
@@ -306,7 +327,7 @@ entre dos o tres personas."
 ▸ clic "El alcance cambió, y lo hicimos de manera formal, con el PO."
 ▸ clic
 
-### 34 · Lecciones — 1:00
+### 35 · Lecciones — 1:00
 "Si arrancáramos de nuevo…"
 ▸ clic "Repetiríamos: no reinventar lo que ya existe. El login no lo programamos, lo delegamos en
 Firebase; el mapa y las rutas, en Google Maps; los cálculos de distancia, en PostGIS, y la base, en
@@ -318,25 +339,43 @@ de alcance en la WBS, el cronograma y el presupuesto, y probar la tecnología co
 diseñar."
 ▸ clic
 
-### 35 · Invitación — Gon
-Tres frases, una por clic; cada una reemplaza a la anterior. Entra la música, despacio, y sube de a poco con cada clic.
-Al entrar: "¿Nos regalan un minuto más?"
-▸ clic "Hagamos un último viaje."
-▸ clic "Juntos." (entra la caravana con los seis)
+### 36 · Invitación — Gon
+Joaco termina las lecciones y le pasa el mouse a Gon. Tono emotivo, lento, mirando al público; dejar que la
+música acompañe. Tres frases, una por clic; cada una reemplaza a la anterior. Entra la música, despacio, y
+sube de a poco con cada clic.
+
+**Empezar a hablar todavía en la 35**, antes de pasar: así la pregunta aparece justo cuando se dice.
+"Cada uno de ustedes nos acompañó, paso a paso, en estos cinco largos años de carrera. Por eso sé que les
+puedo decir…"
+▸ clic → entra la 36 con *¿Nos regalan un minuto más?* "…¿nos regalan un minuto más?" *(pausa)*
+"Queremos invitarlos a que nos acompañen en este último viaje."
+▸ clic → *Hagamos un último viaje.*
+"Ustedes y nosotros…"
+▸ clic → *Todos juntos.* (entra la caravana con los seis) "…todos juntos, con Mesh."
 ▸ clic
 
-### 36 · El Viaje Final y la M de Mesh — Gon — ~2:30 (a ajustar) — **[35:55]**
-Un celular con la app en el centro. Cada clic hace una acción en la app; lo que se dice, a definir.
-El viaje se llama *El Viaje Final*. Es la última pantalla.
+### 37 · El Viaje Final y la M de Mesh — Gon — ~2:30 (a ajustar) — **[36:25]**
+Un celular con la app en el centro. Cada clic hace una acción en la app. El viaje se llama *El Viaje Final*.
+Es la última pantalla. Ir con calma: cada clic, después de decir la frase.
+"Largamos nuestro último viaje…"
 ▸ clic toca *Viaje YA*
+"…en auto…"
 ▸ clic elige *Auto*
+"…con destino al Buen Pastor."
 ▸ clic sube el teclado y se escribe "Buen Pastor" (las teclas se iluminan); aparecen las sugerencias
 ▸ clic elige el Paseo del Buen Pastor (baja el teclado) e *Ir a este destino* → sala de espera con Gon
-▸ clic se une Manuel ▸ clic Pedro ▸ clic Joaco ▸ clic Franco ▸ clic Bauti (cada uno suena y aparece su cartel)
-▸ clic *Arrancar viaje*: la ruta UTN → Buen Pastor y los seis en la UTN
+Ya en la sala, Gon llama a cada uno; el nombrado levanta la mano o da un paso al frente, y con el clic aparece
+en la app (suena y sale su cartel):
+"Manu, sumate." ▸ clic se une Manuel
+"Pedro, por favor." ▸ clic Pedro
+"Joaco…" ▸ clic Joaco
+"…gracias. Franco…" ▸ clic Franco
+"…y Bauti." ▸ clic Bauti
+"Estamos todos. Nos vamos."
+▸ clic *Arrancar viaje*: la ruta UTN → Buen Pastor y los seis en la UTN *(no decir nada: que se vea el viaje)*
 ▸ clic el grupo llega al Buen Pastor: "¡Lo logramos! Llegamos a nuestra meta · 6 de 6 en destino"
 ▸ clic los seis vuelven a la UTN, la ruta se convierte en la M y el grupo la recorre desde la salida, de a uno;
-queda *MESH* con "Muchas gracias por su atención."
+queda *MESH* con "Muchas gracias por su atención." **"Muchas gracias."**
 A partir de acá no se toca nada: a los 5 segundos se va el texto, Mesh sube y entran solos, de a uno, los seis
 integrantes con su nombre; después "Gracias a nuestros docentes" · "Gracias a nuestras familias" · "Gracias a
 nuestros amigos" y la firma. La caravana sigue recorriendo la M durante las preguntas.
