@@ -9,6 +9,7 @@ New-Item -ItemType Directory -Force -Path $destino | Out-Null
 
 $videos = [ordered]@{
   'moto-aerea-ruta'          = 3
+  'aventurero-brazos-arriba' = 36985
   'moto-frente-ruta'         = 39912
   'bici-pareja-camino'       = 44322
   'trekking-pareja-montana'  = 43147

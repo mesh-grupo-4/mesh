@@ -124,6 +124,18 @@
   }
   .bajada.chica { font-size: calc(var(--u) * 1.6); margin-top: calc(var(--u) * 1.4); max-width: 60ch; }
   .acento { color: var(--accent); }
+  /* Frases grandes que entran de a una (pantalla "Si hay algo que nos define") */
+  .frases { list-style: none; display: grid; gap: calc(var(--u) * 1.2); margin-top: calc(var(--u) * .6); }
+  .frases li { font-size: calc(var(--u) * 5.2); font-weight: 700; letter-spacing: -0.025em; line-height: 1.05; }
+  /* "Qué es Mesh": un camino que se dibuja de punta a punta y el grupo que lo recorre */
+  .que-es .contenido { justify-content: flex-start; padding-top: calc(var(--u) * 9); }
+  .que-es h2 { max-width: 19ch; }
+  .que-es .bajada { max-width: 46ch; }
+  .camino { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .camino .base { fill: none; stroke: rgba(255,255,255,.12); stroke-width: 14; stroke-linecap: round; }
+  .camino .trazo { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .slide.activa .camino .trazo { stroke-dashoffset: 0; transition: stroke-dashoffset 3.2s cubic-bezier(.4, 0, .2, 1) .3s; }
+  .camino .dot { stroke: var(--bg); stroke-width: 4; }
   .malla {
     position: absolute; inset: 0;
     background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.4px);
@@ -1090,6 +1102,18 @@
     </div>
   </section>
   <section class="slide" data-seccion="Introducción" data-quien="">
+    <video class="fondo" src="videos/aventurero-brazos-arriba.mp4" muted loop playsinline preload="auto" data-velocidad="0.7"></video>
+    <div class="velo izq"></div>
+    <div class="contenido">
+      <p class="kicker">Si hay algo que nos define</p>
+      <ul class="frases">
+        <li class="paso">Somos deportistas.</li>
+        <li class="paso">Somos aventureros.</li>
+        <li class="paso acento">No nos gusta quedarnos quietos.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="slide" data-seccion="Introducción" data-quien="">
     <div class="triptico">
       <header>
         <h2>Salimos <span class="acento">en grupo.</span></h2>
@@ -1102,13 +1126,21 @@
       </div>
     </div>
   </section>
-  <section class="slide" data-seccion="Introducción" data-quien="">
-    <video class="fondo" src="videos/ruta-cerros.mp4" muted loop playsinline preload="auto" data-velocidad="0.7"></video>
-    <div class="velo izq"></div>
+  <section class="slide que-es" data-seccion="Introducción" data-quien="">
+    <div class="malla"></div>
+    <!-- El camino se dibuja al entrar y el grupo lo recorre junto -->
+    <svg class="camino" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path id="caminoQueEs" class="base" d="M-60 760 C 220 690, 420 830, 700 760 S 1060 620, 1300 690 S 1540 640, 1680 590"/>
+      <path class="trazo" pathLength="1" d="M-60 760 C 220 690, 420 830, 700 760 S 1060 620, 1300 690 S 1540 640, 1680 590"/>
+      <circle class="dot" r="12" fill="#e8e3de"><animateMotion dur="16s" begin="0s" repeatCount="indefinite" keyPoints="0.04;0.96" keyTimes="0;1" calcMode="linear"><mpath href="#caminoQueEs"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="16s" begin="0s" repeatCount="indefinite"/></circle>
+      <circle class="dot" r="12" fill="#e8e3de"><animateMotion dur="16s" begin="-0.4s" repeatCount="indefinite" keyPoints="0.04;0.96" keyTimes="0;1" calcMode="linear"><mpath href="#caminoQueEs"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="16s" begin="-0.4s" repeatCount="indefinite"/></circle>
+      <circle class="dot" r="12" fill="#e8e3de"><animateMotion dur="16s" begin="-0.8s" repeatCount="indefinite" keyPoints="0.04;0.96" keyTimes="0;1" calcMode="linear"><mpath href="#caminoQueEs"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="16s" begin="-0.8s" repeatCount="indefinite"/></circle>
+      <circle class="dot" r="14" fill="var(--accent)"><animateMotion dur="16s" begin="-1.2s" repeatCount="indefinite" keyPoints="0.04;0.96" keyTimes="0;1" calcMode="linear"><mpath href="#caminoQueEs"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="16s" begin="-1.2s" repeatCount="indefinite"/></circle>
+    </svg>
     <div class="contenido">
-      <p class="kicker">Rutas, sierras y senderos</p>
-      <h2>Lejos de la ciudad, el plan es el camino.</h2>
-      <p class="bajada">Rutas de montaña, senderos y caminos de tierra. Muchas veces, con poca señal y sin ver a todo el grupo.</p>
+      <p class="kicker">Qué es Mesh</p>
+      <h2>Una app para deportes <span class="acento">en grupo y en movimiento.</span></h2>
+      <p class="bajada">Actividades donde la idea es recorrer un camino: salir de un punto y llegar a otro, todos juntos.</p>
     </div>
   </section>
   <section class="slide" data-seccion="El problema" data-quien="">
