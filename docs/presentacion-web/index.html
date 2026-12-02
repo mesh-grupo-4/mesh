@@ -1622,7 +1622,7 @@
     </div>
   </section>
 
-  <!-- Cierre · Invitación al Viaje YA: arranca la música (al 10 %) -->
+  <!-- Cierre · Invitación al Viaje YA: arranca la música (al 35 % con Finale, ver RANGO_MUSICA) -->
   <section class="slide separador ci-invitacion" data-seccion="Cierre" data-quien="">
     <video class="fondo" src="videos/ruta-cerros.mp4" muted loop playsinline preload="auto" data-velocidad="0.7"></video>
     <div class="velo abajo"></div>
@@ -2722,10 +2722,10 @@
   if (otraMusica) musica.src = `cierre/${otraMusica}.mp3`
   const temaMusica = otraMusica || 'finale'
   /**
-   * Temas que suenan más bajo: el recorrido de volumen (del 10 % de la invitación al 85 % de la M)
-   * se estira a [desde, hasta]. Luz arranca al 50 % y termina al 100 %.
+   * Rango de volumen de cada tema: el recorrido de VOLUMEN_PASO (del 10 % de la invitación al 100 % de la M)
+   * se estira a [desde, hasta]. Finale arranca al 35 % y Luz al 50 %; los dos terminan al 100 %.
    */
-  const RANGO_MUSICA = { luz: [0.5, 1] }
+  const RANGO_MUSICA = { finale: [0.35, 1], 'finale-river': [0.35, 1], luz: [0.5, 1] }
   const rangoMusica = RANGO_MUSICA[temaMusica]
   function ajustarVolumen(v) {
     if (!rangoMusica || v <= 0) return v

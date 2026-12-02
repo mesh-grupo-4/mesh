@@ -113,7 +113,7 @@ nombres con `data-izq` / `data-der` (si no, se usan los que le pasa el script).
 
 **Pantalla 36 · Invitación.** Pase con video de fondo y tres frases, una por clic, que se reemplazan
 justo debajo del kicker: "¿Nos regalan un minuto más?" (al entrar) → "Hagamos un último viaje." → "Todos juntos.",
-y con esa entran los seis integrantes en caravana sobre una ruta naranja. Acá entra la música, despacio (unos 6 segundos hasta el 10 %).
+y con esa entran los seis integrantes en caravana sobre una ruta naranja. Acá entra la música, despacio (unos 6 segundos hasta el 35 % con Finale, el 50 % con Luz).
 
 **Pantalla 37 · El Viaje Final y la M de Mesh.** Es la última pantalla (`data-final`). Un celular dibujado
 con la app (tema claro, mapa satelital) y 12 clics: Inicio → *Viaje YA* → *Auto* → sube el teclado de Android
@@ -133,7 +133,8 @@ La música (`cierre/finale.mp3`) sigue desde la invitación y sube de a poco con
 M: cada subida dura unos 4 segundos, así no hay saltos aunque se hagan clics seguidos. En el final sigue
 sonando al 100 % (también durante las preguntas): se baja a mano con el volumen de la notebook. Se apaga al
 volver a otra pantalla. Para probar otra: `index.html?musica=nombre` usa `cierre/nombre.mp3` (por ejemplo
-`?musica=luz`, "Luz" de Ciro y los Persas, que va del 50 % al 100 %).
+`?musica=luz`, "Luz" de Ciro y los Persas, que va del 50 % al 100 %; Finale va del 35 % al 100 %).
+Con los celulares, el script lo recibe como `-Musica nombre` (por ejemplo `"Presentar por WiFi.cmd" -Musica luz`).
 
 - Todo lo de esta pantalla está aislado: estilos en `<style id="estilos-cierre">`, lógica en
   `<script id="script-cierre">` y clases e ids con prefijo `ci-`. No toca el motor: escucha los `.paso`
