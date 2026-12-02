@@ -563,11 +563,15 @@
   .tiempo h3 { font-size: calc(var(--u) * 6); font-weight: 750; letter-spacing: -0.04em; line-height: 1; margin-bottom: calc(var(--u) * 2.4); }
   .tiempo .pildoras { flex-direction: column; align-items: flex-start; }
   .tres-tiempos + .fila-pildoras { margin-top: calc(var(--u) * 5); }
-  /* Carátulas de la demo: los tres tiempos de "El producto", con la parte que sigue en acento y las otras
-     apagadas; debajo, solo los flujos de la demo de esa parte. */
+  /* Carátulas de la demo: los tres tiempos de "El producto" con los flujos de la demo de cada uno, siempre en el
+     mismo lugar. La parte que sigue queda prendida (título en acento, píldoras con borde de acento) y las otras
+     dos apagadas, así al pasar de una carátula a la otra se ve cómo se prende el tiempo siguiente. */
   .tres-tiempos.caratula { min-height: calc(var(--u) * 24); } /* lugar para 3 píldoras: los títulos no saltan entre carátulas */
-  .tres-tiempos.caratula .tiempo h3 { color: var(--text-mute); opacity: .32; }
-  .tres-tiempos.caratula .tiempo.actual h3 { color: var(--accent); opacity: 1; }
+  .tres-tiempos.caratula .tiempo { opacity: .28; filter: grayscale(1); transition: opacity .6s ease .2s, filter .6s ease .2s; }
+  .tres-tiempos.caratula .tiempo h3 { color: var(--text-mute); }
+  .tres-tiempos.caratula .tiempo.actual { opacity: 1; filter: none; }
+  .tres-tiempos.caratula .tiempo.actual h3 { color: var(--accent); }
+  .tres-tiempos.caratula .tiempo.actual .pildoras span { border-color: var(--accent); background: rgba(215,102,85,.16); color: #fff; }
 
   /* Demo: el dato fuerte del "detrás de escena" */
   .detras strong { display: block; margin-top: 1.2vh; font-size: 2.7vh; font-weight: 750; line-height: 1.15; letter-spacing: -0.015em; color: var(--text); }
@@ -1467,6 +1471,8 @@
       <p class="kicker">Demo</p>
       <div class="tres-tiempos caratula">
         <div class="tiempo actual"><h3>Antes.</h3><div class="pildoras"><span>Viaje planificado</span><span>Viaje Ya</span></div></div>
+        <div class="tiempo"><h3>Durante.</h3><div class="pildoras"><span>El viaje en vivo</span><span>Entrenar y competir</span></div></div>
+        <div class="tiempo"><h3>Después.</h3><div class="pildoras"><span>Rutas de la comunidad</span></div></div>
       </div>
     </div>
   </section>
@@ -1501,7 +1507,9 @@
     <div class="contenido">
       <p class="kicker">Demo</p>
       <div class="tres-tiempos caratula">
+        <div class="tiempo"><h3>Antes.</h3><div class="pildoras"><span>Viaje planificado</span><span>Viaje Ya</span></div></div>
         <div class="tiempo actual"><h3>Durante.</h3><div class="pildoras"><span>El viaje en vivo</span><span>Entrenar y competir</span></div></div>
+        <div class="tiempo"><h3>Después.</h3><div class="pildoras"><span>Rutas de la comunidad</span></div></div>
       </div>
     </div>
   </section>
@@ -1562,6 +1570,8 @@
     <div class="contenido">
       <p class="kicker">Demo</p>
       <div class="tres-tiempos caratula">
+        <div class="tiempo"><h3>Antes.</h3><div class="pildoras"><span>Viaje planificado</span><span>Viaje Ya</span></div></div>
+        <div class="tiempo"><h3>Durante.</h3><div class="pildoras"><span>El viaje en vivo</span><span>Entrenar y competir</span></div></div>
         <div class="tiempo actual"><h3>Después.</h3><div class="pildoras"><span>Rutas de la comunidad</span></div></div>
       </div>
     </div>
