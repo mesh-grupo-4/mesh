@@ -97,7 +97,12 @@ nombres con `data-izq` / `data-der` (si no, se usan los que le pasa el script).
   lado de afuera de cada celular (`data-etiquetas="afuera"`) y con el avatar de iniciales que tienen en el
   mapa (`data-avatares`). No lleva la línea "en vivo": en las fotos el medio queda vacío y en los clips el
   video muestra ahí qué pasa de un celular al otro (por ejemplo, *Líder → participante · Alerta de
-  peligro*). "Métricas y gastos" es solo foto, con tres celulares en fila y sin etiquetas
+  peligro*). **Sonidos** (`sonidos-demo.js`, Web Audio, sin archivos): en los clips suena cada aviso que
+  llega (un soplido mientras cruza de un celular al otro y, al llegar, "pi-pip" si es un aviso, "pip-pip"
+  si lo detecta el motor de eventos, una alarma corta si es urgente —peligro, posible incidente, pedido de
+  ayuda— y un arpegio con "Está bien"), cada toque del dedo en la pantalla y, en la foto, los anillos. El
+  video le pide el sonido a la página con `postMessage({ mesh: 'sonido', tipo })` y suena en `index.html`,
+  que es donde están los clics que habilitan el audio. "Métricas y gastos" es solo foto, con tres celulares en fila y sin etiquetas
   (`data-sin-etiquetas`: lo que muestran es igual para todos): resumen, gastos compartidos y métricas
   avanzadas. El video la arma con un tercer celular que solo se prende en ese capítulo (`tercero` en el
   guion de la app): al llegar, con las pantallas apagadas, los dos celulares se separan y el tercero

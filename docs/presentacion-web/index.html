@@ -1839,6 +1839,7 @@
   </div>
 </div>
 
+<script src="sonidos-demo.js"></script>
 <script>
   const slides = [...document.querySelectorAll('.slide')]
   const barra = document.querySelector('#barra i')
@@ -2011,6 +2012,11 @@
     } else if (+videoVivo.dataset.n !== n) videoVivo.contentWindow.postMessage({ mesh: 'ir', n }, '*')
     videoVivo.dataset.n = n
   }
+  // El viaje en vivo pide sus sonidos (avisos, toques) y suenan acá, donde están los clics que habilitan el audio.
+  addEventListener('message', (e) => {
+    if (!e.data || e.data.mesh !== 'sonido' || !videoVivo || e.source !== videoVivo.contentWindow) return
+    if (slides[actual].dataset.videoParte != null && window.MeshSonidos) MeshSonidos.sonar(e.data.tipo)
+  })
 
   function pintarEscena() {
     const s = slides[actual]
