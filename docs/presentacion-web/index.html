@@ -132,10 +132,23 @@
   .que-es h2 { max-width: 19ch; }
   .que-es .bajada { max-width: 46ch; }
   .camino { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .camino .base { fill: none; stroke: rgba(255,255,255,.12); stroke-width: 14; stroke-linecap: round; }
-  .camino .trazo { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .slide.activa .camino .trazo { stroke-dashoffset: 0; transition: stroke-dashoffset 3.2s cubic-bezier(.4, 0, .2, 1) .3s; }
-  .camino .dot { stroke: var(--bg); stroke-width: 4; }
+  /* La ruta es la misma de la caravana del cierre: asfalto naranja que se dibuja y línea punteada al medio */
+  .camino .trazo { fill: none; stroke: rgba(215,102,85,.6); stroke-width: 54; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .slide.activa .camino .trazo { stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s cubic-bezier(.4, 0, .2, 1) .2s; }
+  /* La línea del medio y el grupo aparecen recién con la ruta dibujada, así nadie queda flotando */
+  .camino .linea, .camino .integrantes { opacity: 0; }
+  .slide.activa .camino .linea, .slide.activa .camino .integrantes { opacity: 1; transition: opacity .6s ease 1.9s; }
+  /* Asfalto y línea al medio, como la caravana de la invitación (ci-inv-asfalto / ci-inv-linea) */
+  svg .asfalto { fill: none; stroke: rgba(215,102,85,.6); stroke-width: 54; stroke-linecap: round; }
+  svg .linea { fill: none; stroke: rgba(255,255,255,.5); stroke-width: 4; stroke-dasharray: 3 18; stroke-linecap: round; }
+  /* Un integrante: círculo con su color e iniciales (el anillo verde marca a Gon, como en la app) */
+  svg .ini > text { font: 700 23px var(--font); fill: #fff; text-anchor: middle; dominant-baseline: central; }
+  .sendero .anillo { fill: none; stroke-width: 5; }
+  .sendero .estado-parada { fill: var(--blue); stroke: var(--bg); stroke-width: 3; }
+  /* El sendero: quien queda en cada situación sale de la cola del grupo */
+  .slide.ev-atraso .sendero .sale-atraso, .slide.ev-parada .sendero .sale-parada,
+  .slide.ev-incidente .sendero .sale-incidente { opacity: 0; }
+  .sendero .sale-atraso, .sendero .sale-parada, .sendero .sale-incidente { transition: opacity .6s ease; }
   .malla {
     position: absolute; inset: 0;
     background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.4px);
@@ -225,7 +238,6 @@
     background: var(--c); box-shadow: 0 0 0 calc(var(--u) * .5) color-mix(in srgb, var(--c) 30%, transparent);
   }
   .sendero { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 4); width: 100%; height: auto; }
-  .sendero .ruta { stroke-width: 10; stroke: rgba(255,255,255,.22); }
 
   /* ---------- Lo que hay hoy: apps ---------- */
   .apps { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 1); margin-top: calc(var(--u) * 3); }
@@ -1128,14 +1140,18 @@
   </section>
   <section class="slide que-es" data-seccion="Introducción" data-quien="">
     <div class="malla"></div>
-    <!-- El camino se dibuja al entrar y el grupo lo recorre junto -->
+    <!-- El camino se dibuja al entrar y el grupo lo recorre junto: los seis, Gon adelante, como la caravana del cierre -->
     <svg class="camino" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path id="caminoQueEs" class="base" d="M-60 760 C 220 690, 420 830, 700 760 S 1060 620, 1300 690 S 1540 640, 1680 590"/>
       <path class="trazo" pathLength="1" d="M-60 760 C 220 690, 420 830, 700 760 S 1060 620, 1300 690 S 1540 640, 1680 590"/>
-      <circle class="dot" r="12" fill="#e8e3de"><animateMotion dur="16s" begin="0s" repeatCount="indefinite" keyPoints="0.04;0.96" keyTimes="0;1" calcMode="linear"><mpath href="#caminoQueEs"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="16s" begin="0s" repeatCount="indefinite"/></circle>
-      <circle class="dot" r="12" fill="#e8e3de"><animateMotion dur="16s" begin="-0.4s" repeatCount="indefinite" keyPoints="0.04;0.96" keyTimes="0;1" calcMode="linear"><mpath href="#caminoQueEs"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="16s" begin="-0.4s" repeatCount="indefinite"/></circle>
-      <circle class="dot" r="12" fill="#e8e3de"><animateMotion dur="16s" begin="-0.8s" repeatCount="indefinite" keyPoints="0.04;0.96" keyTimes="0;1" calcMode="linear"><mpath href="#caminoQueEs"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="16s" begin="-0.8s" repeatCount="indefinite"/></circle>
-      <circle class="dot" r="14" fill="var(--accent)"><animateMotion dur="16s" begin="-1.2s" repeatCount="indefinite" keyPoints="0.04;0.96" keyTimes="0;1" calcMode="linear"><mpath href="#caminoQueEs"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="16s" begin="-1.2s" repeatCount="indefinite"/></circle>
+      <path id="caminoQueEs" class="linea" d="M-60 760 C 220 690, 420 830, 700 760 S 1060 620, 1300 690 S 1540 640, 1680 590"/>
+      <g class="integrantes">
+      <g class="ini"><animateMotion dur="16s" begin="-4.25s" repeatCount="indefinite" keyPoints="0.04;0.96" keyTimes="0;1" calcMode="linear"><mpath href="#caminoQueEs"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="16s" begin="-4.25s" repeatCount="indefinite"/><circle r="35" fill="none" stroke="#15803d" stroke-width="5"/><circle r="30" fill="#4a9eff"/><text>GF</text></g>
+      <g class="ini"><animateMotion dur="16s" begin="-3.40s" repeatCount="indefinite" keyPoints="0.04;0.96" keyTimes="0;1" calcMode="linear"><mpath href="#caminoQueEs"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="16s" begin="-3.40s" repeatCount="indefinite"/><circle r="30" fill="#c77dff"/><text>MV</text></g>
+      <g class="ini"><animateMotion dur="16s" begin="-2.55s" repeatCount="indefinite" keyPoints="0.04;0.96" keyTimes="0;1" calcMode="linear"><mpath href="#caminoQueEs"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="16s" begin="-2.55s" repeatCount="indefinite"/><circle r="30" fill="#748ffc"/><text>PG</text></g>
+      <g class="ini"><animateMotion dur="16s" begin="-1.70s" repeatCount="indefinite" keyPoints="0.04;0.96" keyTimes="0;1" calcMode="linear"><mpath href="#caminoQueEs"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="16s" begin="-1.70s" repeatCount="indefinite"/><circle r="30" fill="#6bcb77"/><text>JP</text></g>
+      <g class="ini"><animateMotion dur="16s" begin="-0.85s" repeatCount="indefinite" keyPoints="0.04;0.96" keyTimes="0;1" calcMode="linear"><mpath href="#caminoQueEs"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="16s" begin="-0.85s" repeatCount="indefinite"/><circle r="30" fill="#ffd93d"/><text>FG</text></g>
+      <g class="ini"><animateMotion dur="16s" begin="0s" repeatCount="indefinite" keyPoints="0.04;0.96" keyTimes="0;1" calcMode="linear"><mpath href="#caminoQueEs"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="16s" begin="0s" repeatCount="indefinite"/><circle r="30" fill="#20c997"/><text>BC</text></g>
+      </g>
     </svg>
     <div class="contenido">
       <p class="kicker">Qué es Mesh</p>
@@ -1156,33 +1172,40 @@
         <li class="paso" data-evento="incidente" style="--c: var(--accent)"><i></i>¿Quién puede estar en problemas?</li>
       </ul>
     </div>
-    <!-- El sendero: el grupo adelante y, según la pregunta, quien quedó en cada situación -->
+    <!-- El sendero: los seis adelante (Gon primero) y, según la pregunta, quien quedó en cada situación
+         sale de la cola del grupo: Bauti se queda atrás, Franco para y Joaco queda quieto. -->
     <svg class="sendero" viewBox="0 0 1600 190" aria-hidden="true">
-      <path id="senderoRuta" class="ruta" d="M-20 140 C 260 110, 460 170, 760 136 S 1260 100, 1620 132"/>
-      <g>
-        <animateMotion dur="14s" repeatCount="indefinite" keyPoints="0.74;0.9" keyTimes="0;1" calcMode="linear"><mpath href="#senderoRuta"/></animateMotion>
-        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="14s" repeatCount="indefinite"/>
-        <circle class="dot" cx="0" r="13" fill="#e8e3de"/>
-        <circle class="dot" cx="-34" r="13" fill="#e8e3de"/>
-        <circle class="dot" cx="-68" r="13" fill="var(--accent)"/>
-        <circle class="dot" cx="-102" r="13" fill="#e8e3de"/>
-      </g>
+      <path id="senderoRuta" fill="none" d="M-20 140 C 260 110, 460 170, 760 136 S 1260 100, 1620 132"/>
+      <use href="#senderoRuta" class="asfalto"/>
+      <use href="#senderoRuta" class="linea"/>
+      <g class="ini"><animateMotion dur="14s" repeatCount="indefinite" keyPoints="0.800;0.950" keyTimes="0;1" calcMode="linear"><mpath href="#senderoRuta"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="14s" repeatCount="indefinite"/><circle r="35" fill="none" stroke="#15803d" stroke-width="5"/><circle r="30" fill="#4a9eff"/><text>GF</text></g>
+      <g class="ini"><animateMotion dur="14s" repeatCount="indefinite" keyPoints="0.758;0.908" keyTimes="0;1" calcMode="linear"><mpath href="#senderoRuta"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="14s" repeatCount="indefinite"/><circle r="30" fill="#c77dff"/><text>MV</text></g>
+      <g class="ini"><animateMotion dur="14s" repeatCount="indefinite" keyPoints="0.716;0.866" keyTimes="0;1" calcMode="linear"><mpath href="#senderoRuta"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="14s" repeatCount="indefinite"/><circle r="30" fill="#748ffc"/><text>PG</text></g>
+      <g class="sale-incidente"><g class="ini"><animateMotion dur="14s" repeatCount="indefinite" keyPoints="0.674;0.824" keyTimes="0;1" calcMode="linear"><mpath href="#senderoRuta"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="14s" repeatCount="indefinite"/><circle r="30" fill="#6bcb77"/><text>JP</text></g></g>
+      <g class="sale-parada"><g class="ini"><animateMotion dur="14s" repeatCount="indefinite" keyPoints="0.632;0.782" keyTimes="0;1" calcMode="linear"><mpath href="#senderoRuta"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="14s" repeatCount="indefinite"/><circle r="30" fill="#ffd93d"/><text>FG</text></g></g>
+      <g class="sale-atraso"><g class="ini"><animateMotion dur="14s" repeatCount="indefinite" keyPoints="0.590;0.740" keyTimes="0;1" calcMode="linear"><mpath href="#senderoRuta"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="14s" repeatCount="indefinite"/><circle r="30" fill="#20c997"/><text>BC</text></g></g>
       <g class="ev ev-atraso">
-        <g>
-          <animateMotion dur="14s" repeatCount="indefinite" keyPoints="0.5;0.56" keyTimes="0;1" calcMode="linear"><mpath href="#senderoRuta"/></animateMotion>
-          <circle class="dot" r="13" fill="var(--amber)"/>
-          <g class="etiqueta" transform="translate(-100 -78)"><rect width="200" height="48" rx="12" stroke="var(--amber)"/><text x="20" y="32">Lejos del grupo</text></g>
+        <g class="ini">
+          <animateMotion dur="14s" repeatCount="indefinite" keyPoints="0.42;0.48" keyTimes="0;1" calcMode="linear"><mpath href="#senderoRuta"/></animateMotion>
+          <circle class="anillo" r="36" stroke="var(--amber)"/>
+          <circle r="30" fill="#20c997"/><text>BC</text>
+          <g class="etiqueta" transform="translate(-100 -96)"><rect width="200" height="48" rx="12" stroke="var(--amber)"/><text x="20" y="32">Lejos del grupo</text></g>
         </g>
       </g>
-      <g class="ev ev-parada" data-ruta="senderoRuta" data-ruta-t="0.33">
-        <circle class="dot" r="15" fill="var(--blue)"/>
-        <rect class="pausa" x="-6" y="-7" width="4" height="14" rx="1"/><rect class="pausa" x="2" y="-7" width="4" height="14" rx="1"/>
-        <g class="etiqueta" transform="translate(-110 -80)"><rect width="220" height="48" rx="12" stroke="var(--blue)"/><text x="20" y="32">Paró a propósito</text></g>
+      <g class="ev ev-parada ini" data-ruta="senderoRuta" data-ruta-t="0.28">
+        <circle class="anillo" r="36" stroke="var(--blue)"/>
+        <circle r="30" fill="#ffd93d"/><text>FG</text>
+        <g transform="translate(26 -26)">
+          <circle class="estado-parada" r="14"/>
+          <rect class="pausa" x="-6" y="-7" width="4" height="14" rx="1"/><rect class="pausa" x="2" y="-7" width="4" height="14" rx="1"/>
+        </g>
+        <g class="etiqueta" transform="translate(-110 -96)"><rect width="220" height="48" rx="12" stroke="var(--blue)"/><text x="20" y="32">Paró a propósito</text></g>
       </g>
-      <g class="ev ev-incidente" data-ruta="senderoRuta" data-ruta-t="0.13">
-        <circle class="onda" r="16" stroke="var(--accent)"/>
-        <circle class="dot" r="13" fill="var(--accent)"/>
-        <g class="etiqueta" transform="translate(-120 -80)"><rect width="240" height="48" rx="12" stroke="var(--accent)"/><text x="20" y="32">Quieto, sin avisar</text></g>
+      <g class="ev ev-incidente ini" data-ruta="senderoRuta" data-ruta-t="0.11">
+        <circle class="onda" r="32" stroke="var(--accent)"/>
+        <circle class="anillo" r="36" stroke="var(--accent)"/>
+        <circle r="30" fill="#6bcb77"/><text>JP</text>
+        <g class="etiqueta" transform="translate(-120 -96)"><rect width="240" height="48" rx="12" stroke="var(--accent)"/><text x="20" y="32">Quieto, sin avisar</text></g>
       </g>
     </svg>
   </section>
