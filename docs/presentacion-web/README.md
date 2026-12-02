@@ -111,17 +111,21 @@ nombres con `data-izq` / `data-der` (si no, se usan los que le pasa el script).
 
 ## Cierre
 
-**Pantalla 36 · Invitación.** Pase con video de fondo y tres frases, una por clic, que se reemplazan
-justo debajo del kicker: "¿Nos regalan un minuto más?" (al entrar) → "Hagamos un último viaje." → "Todos juntos.",
-y con esa entran los seis integrantes en caravana sobre una ruta naranja. Acá entra la música, despacio (unos 6 segundos hasta el 35 % con Finale, el 50 % con Luz).
+**Pantalla 36 · Invitación.** Pase con video de fondo y una ruta naranja por la que ya van docentes, familias y
+amigos (bolitas blancas con un ícono y el nombre arriba). Se entra sin texto; después, tres frases, una por clic,
+que se reemplazan justo debajo del kicker: "¿Nos regalan un minuto más?" → "Hagamos un último viaje." → "Todos
+juntos.", y con esa se suman los seis integrantes adelante de la caravana. Acá entra la música, despacio (unos 6
+segundos hasta el 50 % con Luz, el 35 % con Finale). Si se vuelve a una pantalla anterior se apaga y se rebobina:
+al volver a entrar arranca desde el principio del tema.
 
 **Pantalla 37 · El Viaje Final y la M de Mesh.** Es la última pantalla (`data-final`). Un celular dibujado
-con la app (tema claro, mapa satelital) y 12 clics: Inicio → *Viaje YA* → *Auto* → sube el teclado de Android
-y se escribe "Buen Pastor" con las teclas iluminándose (las sugerencias reales de Google) → sala de espera
-del viaje *El Viaje Final*, donde se unen los seis integrantes uno por clic, con sonido y un cartel grande a
-cada lado → *Arrancar viaje* con la ruta real en auto desde la UTN, donde esperan los seis juntos → salen de a uno (Gon
-primero) y el grupo llega al Buen Pastor y aparece
-"¡Lo logramos! Llegamos a nuestra meta" → los seis vuelven rápido a la UTN, la ruta se convierte en la M
+con la app (tema claro, mapa satelital) y 8 clics: (el primero) desde el Inicio toca *Viaje YA* y *Auto*, sube
+el teclado de Android, se escribe "Buen Pastor" con las teclas iluminándose (las sugerencias reales de Google),
+se elige la sugerencia, el mapa va hasta allá e *Ir a este destino* lleva a la sala de espera del viaje *El Viaje
+Final*, con Gon → se unen los otros cinco uno por clic (Bautista último), con sonido y un cartel grande a cada lado →
+(un clic) *Arrancar viaje* con la ruta real en auto desde la UTN: los seis vuelan a la salida, salen de a uno
+(Gon primero), llegan al Buen Pastor y aparece "¡Lo logramos! Llegamos a nuestra meta" → (último clic) se cierra
+el cartel, los seis vuelven rápido a la UTN, la ruta se convierte en la M
 (cada rueda aparece cuando llega su punta) y el grupo espera junto en la rueda de la salida → la M sale del
 celular y el grupo la recorre completa, saliendo de a uno (Gon primero) → queda *MESH* con "Muchas gracias por
 su atención.". Desde ahí sigue sola: a los 5 segundos se va el texto, Mesh sube (queda grande, arriba), entran
@@ -129,12 +133,12 @@ los seis integrantes con su nombre, después "Gracias a nuestros docentes / fami
 color de acento) y la firma *El Viaje Final · Córdoba, diciembre de 2026 · UTN FRC*. Durante las preguntas la
 caravana sigue recorriendo la M, una sola a la vez (la próxima sale cuando se fue la anterior), y las ruedas
 giran despacio. El clic derecho vuelve un paso; un clic en medio de una animación la completa.
-La música (`cierre/finale.mp3`) sigue desde la invitación y sube de a poco con cada clic, hasta el 100 % en la
-M: cada subida dura unos 4 segundos, así no hay saltos aunque se hagan clics seguidos. En el final sigue
+La música (`cierre/luz.mp3`) sigue desde la invitación y sube de a poco con cada clic, hasta el 100 % cuando se
+une Bautista: cada subida dura unos 4 segundos, así no hay saltos aunque se hagan clics seguidos. En el final sigue
 sonando al 100 % (también durante las preguntas): se baja a mano con el volumen de la notebook. Se apaga al
 volver a otra pantalla. Para probar otra: `index.html?musica=nombre` usa `cierre/nombre.mp3` (por ejemplo
-`?musica=luz`, "Luz" de Ciro y los Persas, que va del 50 % al 100 %; Finale va del 35 % al 100 %).
-Con los celulares, el script lo recibe como `-Musica nombre` (por ejemplo `"Presentar por WiFi.cmd" -Musica luz`).
+`?musica=finale`, que va del 35 % al 100 %; Luz, "Luz" de Ciro y los Persas, va del 50 % al 100 %).
+Con los celulares, el script lo recibe como `-Musica nombre` (por ejemplo `"Presentar por WiFi.cmd" -Musica finale`).
 
 - Todo lo de esta pantalla está aislado: estilos en `<style id="estilos-cierre">`, lógica en
   `<script id="script-cierre">` y clases e ids con prefijo `ci-`. No toca el motor: escucha los `.paso`
@@ -149,7 +153,7 @@ música no suena nada de fondo.
   redistribuirlos. Se bajan una vez, con `frontend/.env` configurado (usa la key con la que la app muestra
   el mapa), desde la raíz del repo:
   `node docs/presentacion-web/bajar-mapa-cierre.mjs`
-- **Música** (`cierre/finale.mp3`): se pasa por fuera del repo y se copia a esa ruta con ese nombre.
+- **Música** (`cierre/luz.mp3`): se pasa por fuera del repo y se copia a esa ruta con ese nombre.
 
 **Final.** La pantalla 36 es la última (`data-final`). Con `Ctrl+Alt+Q` desde otra pantalla se salta a su
 final ya terminado (Mesh arriba y los agradecimientos); estando en ella, la pantalla se funde a negro

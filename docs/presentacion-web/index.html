@@ -1005,12 +1005,19 @@
   #ci-capa .iniciales { font-family: var(--font); font-weight: 700; fill: #fff; text-anchor: middle; dominant-baseline: central; }
   /* ---------- Invitación (pantalla anterior al Viaje YA) ---------- */
   .ci-invitacion .ci-inv-sombra { position: absolute; inset: 0 0 auto 0; height: 55%; background: linear-gradient(180deg, rgba(10,10,10,.55), transparent); }
-  .ci-caravana { position: absolute; left: 0; top: 12%; width: 100%; height: auto; overflow: hidden; }
-  .ci-inv-asfalto { fill: none; stroke: rgba(215,102,85,.6); stroke-width: 64; stroke-linecap: round; }
-  .ci-inv-linea { fill: none; stroke: rgba(255,255,255,.5); stroke-width: 5; stroke-dasharray: 3 22; stroke-linecap: round; }
-  .ci-inv-integrantes text { font: 700 28px var(--font); fill: #fff; text-anchor: middle; dominant-baseline: central; }
-  .ci-inv-integrantes g { opacity: 0; transition: opacity .8s ease; }
-  .ci-invitacion.activa:has(.ci-inv-ultima.visto) .ci-inv-integrantes g { opacity: 1; transition-delay: calc(var(--i) * 140ms + 300ms); }
+  .ci-caravana { position: absolute; left: 0; top: 7%; width: 100%; height: auto; overflow: hidden; }
+  .ci-inv-asfalto { fill: none; stroke: rgba(215,102,85,.6); stroke-width: 104; stroke-linecap: round; }
+  .ci-inv-linea { fill: none; stroke: rgba(255,255,255,.5); stroke-width: 7; stroke-dasharray: 4 34; stroke-linecap: round; }
+  .ci-inv-integrantes text { font: 700 44px var(--font); fill: #fff; text-anchor: middle; dominant-baseline: central; }
+  .ci-inv-integrantes > g { opacity: 0; transition: opacity .8s ease; }
+  .ci-invitacion.activa:has(.ci-inv-ultima.visto) .ci-inv-integrantes > g { opacity: 1; transition-delay: calc(var(--i) * 140ms + 300ms); }
+  /* Docentes, familias y amigos: bolitas blancas con un ícono y el nombre arriba, en la ruta desde que se entra. */
+  .ci-invitacion.activa .ci-inv-integrantes > g.ci-inv-acompana { opacity: 1; transition-delay: calc(var(--i) * 160ms + 500ms); }
+  .ci-inv-icono { fill: none; stroke: #1c1c1c; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+  .ci-inv-integrantes text.ci-inv-nombre { font-size: 34px; letter-spacing: .04em; paint-order: stroke; stroke: rgba(0,0,0,.55); stroke-width: 8px; }
+  /* Se entra sin texto: el kicker aparece con la pregunta. */
+  .ci-invitacion .kicker { transition: opacity .6s ease; }
+  .ci-invitacion:not(:has(.ci-inv-frase.visto)) .kicker { opacity: 0; transition-duration: .2s; }
   .ci-invitacion h2.ci-inv-titulo { font-size: calc(var(--u) * 6.2); max-width: 20ch; }
   /* Las tres frases ocupan el mismo lugar: la nueva entra palabra por palabra y la anterior sube y se va. */
   .ci-inv-frases { display: grid; align-items: start; }
@@ -1622,24 +1629,25 @@
     </div>
   </section>
 
-  <!-- Cierre · Invitación al Viaje YA: arranca la música (al 35 % con Finale, ver RANGO_MUSICA) -->
+  <!-- Cierre · Invitación al Viaje YA: arranca la música (al 50 % con Luz, ver RANGO_MUSICA) -->
   <section class="slide separador ci-invitacion" data-seccion="Cierre" data-quien="">
     <video class="fondo" src="videos/ruta-cerros.mp4" muted loop playsinline preload="auto" data-velocidad="0.7"></video>
     <div class="velo abajo"></div>
     <div class="ci-inv-sombra"></div>
-    <!-- Los seis integrantes en caravana, con los mismos colores e iniciales que en el Viaje YA -->
-    <svg class="ci-caravana" viewBox="0 0 1920 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path id="ci-inv-ruta" d="M-120 230 C 260 120, 560 290, 930 190 S 1540 70, 2040 200" fill="none"/>
+    <!-- Caravana: docentes, familias y amigos desde que se entra; los seis integrantes (mismos colores e
+         iniciales que en el Viaje YA) se suman adelante con "Todos juntos". -->
+    <svg class="ci-caravana" viewBox="0 0 1920 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path id="ci-inv-ruta" d="M-160 300 C 260 170, 560 360, 930 250 S 1540 120, 2080 260" fill="none"/>
       <use href="#ci-inv-ruta" class="ci-inv-asfalto"/>
       <use href="#ci-inv-ruta" class="ci-inv-linea"/>
       <g class="ci-inv-integrantes"></g>
     </svg>
-    <!-- Tres golpes: la pregunta entra con la pantalla y cada clic la reemplaza por la frase siguiente.
-         La caravana entra con la última. -->
+    <!-- Se entra sin texto (solo la ruta con docentes, familias y amigos); el primer clic trae la pregunta y cada
+         clic siguiente la reemplaza por la frase siguiente. Los seis integrantes se suman con la última. -->
     <div class="contenido abajo">
       <p class="kicker">Antes de despedirnos</p>
       <div class="ci-inv-frases">
-        <h2 class="cinetico ci-inv-titulo ci-inv-frase">¿Nos regalan un <span class="marcador">minuto más?</span></h2>
+        <h2 class="cinetico ci-inv-titulo ci-inv-frase paso">¿Nos regalan un <span class="marcador">minuto más?</span></h2>
         <h2 class="cinetico ci-inv-titulo ci-inv-frase paso">Hagamos un <span class="marcador">último viaje.</span></h2>
         <h2 class="cinetico ci-inv-titulo ci-inv-frase paso ci-inv-ultima">Todos <span class="marcador">juntos.</span></h2>
       </div>
@@ -1817,12 +1825,12 @@
     </div>
 
     <!-- Música de fondo: sube de volumen con cada paso. -->
-    <audio id="ci-musica" src="cierre/finale.mp3" preload="auto" loop></audio>
+    <audio id="ci-musica" src="cierre/luz.mp3" preload="auto" loop></audio>
 
     <!-- Un .paso por clic: el motor de la presentación los marca y el cierre los escucha. -->
     <div class="ci-pasos" hidden>
-      <i class="paso"></i><i class="paso"></i><i class="paso"></i><i class="paso"></i><i class="paso"></i><i class="paso"></i>
-      <i class="paso"></i><i class="paso"></i><i class="paso"></i><i class="paso"></i><i class="paso"></i><i class="paso"></i>
+      <i class="paso"></i><i class="paso"></i><i class="paso"></i><i class="paso"></i>
+      <i class="paso"></i><i class="paso"></i><i class="paso"></i><i class="paso"></i>
     </div>
   </section>
 
@@ -2320,17 +2328,39 @@
     { ini: 'FG', nombre: 'Franco Giorda', color: '#ffd93d', lado: 'izq', fila: 2 },
     { ini: 'BC', nombre: 'Bauti Casoria', color: '#20c997', lado: 'der', fila: 2 },
   ]
-  // Pantalla de invitación: los seis en caravana sobre la ruta (el líder adelante).
+  // Pantalla de invitación: caravana sobre la ruta. Adelante los seis (el líder primero), que se suman con
+  // "Todos juntos"; atrás docentes, familias y amigos, que están desde que se entra.
   const invitacion = document.querySelector('.slide.ci-invitacion')
   if (invitacion) {
     const caravana = invitacion.querySelector('.ci-inv-integrantes')
+    const ACOMPANAN = [
+      // Birrete
+      { nombre: 'Docentes', icono: ['M-19 -5 L0 -14 L19 -5 L0 4 Z', 'M-11 -1 V8 Q0 15 11 8 V-1', 'M19 -5 V7'] },
+      // Casa con corazón
+      { nombre: 'Familias', icono: ['M-18 0 L0 -16 L18 0', 'M-12 -5 V15 H12 V-5', 'M0 10 C-9 3 -6 -4 0 0 C6 -4 9 3 0 10 Z'] },
+      // Dos personas
+      { nombre: 'Amigos', icono: ['M-8 -11 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0', 'M8 -11 m-5 0 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0', 'M-19 13 Q-19 -1 -8 -1 Q3 -1 3 13', 'M-3 13 Q-3 -1 8 -1 Q19 -1 19 13'] },
+    ]
+    const total = GRUPO.length + ACOMPANAN.length
+    const moverse = (g, k) => {
+      // Todos con el mismo período y separados lo mismo: k = 0 es el que va más adelante.
+      const mov = nodo('animateMotion', { dur: '24s', repeatCount: 'indefinite', begin: `${-(total - k) * 1.35}s` }, g)
+      nodo('mpath', { href: '#ci-inv-ruta' }, mov)
+    }
     GRUPO.forEach((m, i) => {
       const g = nodo('g', { style: `--i: ${i}` }, caravana)
-      if (m.yo) nodo('circle', { r: 41, fill: 'none', stroke: '#15803d', 'stroke-width': 6 }, g)
-      nodo('circle', { r: 36, fill: m.color }, g)
+      if (m.yo) nodo('circle', { r: 64, fill: 'none', stroke: '#15803d', 'stroke-width': 9 }, g)
+      nodo('circle', { r: 57, fill: m.color }, g)
       nodo('text', {}, g).textContent = m.ini
-      const mov = nodo('animateMotion', { dur: '18s', repeatCount: 'indefinite', begin: `${-(GRUPO.length - i) * 0.85}s` }, g)
-      nodo('mpath', { href: '#ci-inv-ruta' }, mov)
+      moverse(g, i)
+    })
+    ACOMPANAN.forEach((a, j) => {
+      const g = nodo('g', { class: 'ci-inv-acompana', style: `--i: ${j}` }, caravana)
+      nodo('circle', { r: 57, fill: '#fff' }, g)
+      a.icono.forEach((d) => nodo('path', { d, class: 'ci-inv-icono', transform: 'scale(1.6)' }, g))
+      // Los nombres van arriba y abajo, alternados, para que no se pisen.
+      nodo('text', { y: j % 2 ? 94 : -92, class: 'ci-inv-nombre' }, g).textContent = a.nombre
+      moverse(g, GRUPO.length + j)
     })
   }
 
@@ -2713,16 +2743,16 @@
   }
 
   // ===========================================================================
-  // Música de fondo (cierre/finale.mp3): arranca en la invitación y sube de a poco con cada paso
+  // Música de fondo (cierre/luz.mp3): arranca en la invitación y sube de a poco con cada paso
   // ===========================================================================
   const musica = $('ci-musica')
-  // Suena cierre/finale.mp3. Para probar otra sin tocar el archivo: index.html?musica=nombre usa
-  // cierre/nombre.mp3 (por ejemplo ?musica=luz, "Luz" de Ciro y los Persas).
+  // Suena cierre/luz.mp3 ("Luz" de Ciro y los Persas). Para probar otra sin tocar el archivo:
+  // index.html?musica=nombre usa cierre/nombre.mp3 (por ejemplo ?musica=finale).
   const otraMusica = (q.get('musica') || '').replace(/[^\w-]/g, '')
   if (otraMusica) musica.src = `cierre/${otraMusica}.mp3`
-  const temaMusica = otraMusica || 'finale'
+  const temaMusica = otraMusica || 'luz'
   /**
-   * Rango de volumen de cada tema: el recorrido de VOLUMEN_PASO (del 10 % de la invitación al 100 % de la M)
+   * Rango de volumen de cada tema: el recorrido de VOLUMEN_PASO (del 10 % de la invitación al 100 % cuando se une Bautista)
    * se estira a [desde, hasta]. Finale arranca al 35 % y Luz al 50 %; los dos terminan al 100 %.
    */
   const RANGO_MUSICA = { finale: [0.35, 1], 'finale-river': [0.35, 1], luz: [0.5, 1] }
@@ -2737,18 +2767,33 @@
   /** Cuánto tarda en llegar a cada volumen: entra despacio y sube de a poco, sin saltos entre clic y clic. */
   const SUBIDA_INVITACION_MS = 6000
   const SUBIDA_PASO_MS = 4000
-  /** Volumen en cada paso del Viaje YA (0 = Inicio de la app, 11 = la llegada, 12 = la M, MESH y los agradecimientos). */
-  const VOLUMEN_PASO = [0.14, 0.18, 0.22, 0.26, 0.31, 0.36, 0.42, 0.48, 0.54, 0.6, 0.68, 0.8, 1]
-  let volCuadro = 0
-  function volumenMusica(v, ms = 1400) {
+  /**
+   * Volumen en cada paso del Viaje YA: 0 = Inicio de la app, 1 = Viaje YA, Auto, destino y sala con Gon,
+   * 2 a 6 = se une uno más (6 = Bautista, ya al 100 %), 7 = el viaje hasta la llegada, 8 = la M y los agradecimientos.
+   */
+  const VOLUMEN_PASO = [0.14, 0.3, 0.44, 0.58, 0.72, 0.86, 1, 1, 1]
+  let volCuadro = 0, volFin = 0, volObjetivo = 0
+  /** Para y vuelve al principio: la próxima vez que suene arranca desde el comienzo del tema. */
+  function rebobinarMusica() {
     cancelAnimationFrame(volCuadro)
+    clearTimeout(volFin)
+    musica.volume = 0
+    musica.pause()
+    musica.currentTime = 0
+  }
+  function volumenMusica(v, ms = 1400) {
+    volObjetivo = v
+    cancelAnimationFrame(volCuadro)
+    clearTimeout(volFin)
+    // Respaldo por si los cuadros se frenan (ventana tapada, pantalla duplicada): al bajar a 0 igual se rebobina.
+    if (v === 0) volFin = setTimeout(rebobinarMusica, ms + 100)
     const desde = musica.volume, t0 = performance.now()
     const curva = (u) => (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2)
     const cuadro = (ahora) => {
       const u = Math.min(1, (ahora - t0) / ms)
       musica.volume = Math.min(1, Math.max(0, desde + (v - desde) * curva(u)))
       if (u < 1) volCuadro = requestAnimationFrame(cuadro)
-      else if (v === 0) { musica.pause(); musica.currentTime = 0 }
+      else if (v === 0) rebobinarMusica()
     }
     volCuadro = requestAnimationFrame(cuadro)
   }
@@ -2763,13 +2808,17 @@
   const musicaPaso = (n) => musicaA(VOLUMEN_PASO[Math.min(n, VOLUMEN_PASO.length - 1)])
   /** Fuera del Viaje YA: suena bajita en la invitación y se apaga en cualquier otra pantalla. */
   function musicaFueraDelViaje() {
-    if (invitacion?.classList.contains('activa')) musicaA(VOLUMEN_INVITACION, SUBIDA_INVITACION_MS)
-    else volumenMusica(0, 900)
+    if (invitacion?.classList.contains('activa')) {
+      // Si se estaba apagando (se volvió a una pantalla anterior y se vuelve a entrar), arranca de cero.
+      if (volObjetivo === 0) rebobinarMusica()
+      musicaA(VOLUMEN_INVITACION, SUBIDA_INVITACION_MS)
+    } else volumenMusica(0, 900)
   }
   if (invitacion) {
     new MutationObserver(() => {
       if (!seccionCierre.classList.contains('activa')) musicaFueraDelViaje()
-    }).observe(invitacion, { attributes: true, attributeFilter: ['class'] })
+      // También con los clics de las frases: si el navegador no la dejó sonar al entrar, arranca con el primero.
+    }).observe(invitacion, { attributes: true, attributeFilter: ['class'], subtree: true })
   }
 
   // ===========================================================================
@@ -3215,18 +3264,18 @@
     if (cortarSonido) silenciar()
     limpiarToques()
     mostrado = n
-    const sc = n <= 0 ? 'inicio' : n === 1 ? 'viajeya' : n <= 3 ? 'destino' : n <= 9 ? 'sala' : 'live'
+    const sc = n <= 0 ? 'inicio' : n <= 6 ? 'sala' : 'live'
     mostrarPantalla(sc)
 
     // ¿A dónde van?
-    pintarBusqueda(n === 3 ? 'Buen Pastor' : '', { foco: n === 3, resultados: n === 3 })
-    pintarTeclado(n === 3 ? 1 : 0, { mayus: false })
+    pintarBusqueda('', {})
+    pintarTeclado(0, { mayus: false })
     pintarElegido(false)
     mapas.destino.verPunto(UTN, 15)
 
     // Sala
-    const unidos = n >= 4 ? Math.min(GRUPO.length, n - 3) : 0
-    if (n >= 4) nombreViaje()
+    const unidos = n >= 1 ? Math.min(GRUPO.length, n) : 0
+    if (n >= 1) nombreViaje()
     pintarSala(unidos)
     scroll.scrollTop = unidos > 1 ? scrollMaximo() : 0
 
@@ -3239,24 +3288,23 @@
     $('ci-live-cab').style.opacity = ''
     $('ci-live-panel').style.opacity = ''
     $('ci-oscuro').style.opacity = 0
-    pintarPanel(n >= 11 ? 1 : 0)
-    pintarLlegada(n === 11 ? 1 : 0)
+    pintarPanel(n >= 7 ? 1 : 0)
+    pintarLlegada(n === 7 ? 1 : 0)
 
     // Carteles y marcadores
     const ruta = rutaEnEscenario()
     GRUPO.forEach((_, i) => {
-      pintarCartel(i, n <= 9 && i < unidos ? 1 : 0)
+      pintarCartel(i, n <= 6 && i < unidos ? 1 : 0)
       pintarOnda(i, 0)
-      if (n <= 9 && i < unidos) { const [x, y] = posCartel(i); pintarMarca(i, x, y, R_CARTEL) }
-      else if (n === 10) { const [x, y] = posLive(i, ruta); pintarMarca(i, x, y, R_LIVE) }
-      else if (n === 11) { const [x, y] = posLlegada(i, ruta); pintarMarca(i, x, y, R_LIVE) }
+      if (n <= 6 && i < unidos) { const [x, y] = posCartel(i); pintarMarca(i, x, y, R_CARTEL) }
+      else if (n === 7) { const [x, y] = posLlegada(i, ruta); pintarMarca(i, x, y, R_LIVE) }
       else pintarMarca(i, 0, 0, 1, 0)
     })
 
     // La M y los agradecimientos
     linea.setAttribute('opacity', 0)
     $('ci-cuerpo').setAttribute('opacity', 1)
-    const final = n >= 12
+    const final = n >= 8
     if (final) {
       celu.style.opacity = 0
       celu.style.transform = ''
@@ -3380,20 +3428,16 @@
   }
 
   const PASOS = {
-    // Inicio → Viaje YA
+    // Un solo clic: Inicio → Viaje YA → Auto → se escribe "Buen Pastor", se elige la sugerencia y se va a ese
+    // destino → sala de espera con Gon
     1: async () => {
       await tocar($('ci-fab'))
       await pasarA('viajeya')
-    },
-    // Toque en Auto → ¿A dónde van?
-    2: async () => {
-      await esperar(120)
+      await esperar(450)
       await tocar($('ci-tile-auto'), { soltar: false })
       await pasarA('destino')
       $('ci-tile-auto').classList.remove('apretado')
-    },
-    // Se escribe "Buen Pastor" y aparecen las sugerencias
-    3: async () => {
+      await esperar(400)
       await tocar($('ci-buscador'))
       pintarBusqueda('', { foco: true })
       // Sube el teclado (en mayúscula, como Android con el campo vacío).
@@ -3418,9 +3462,8 @@
       pintarBusqueda(texto, { foco: true, resultados: true })
       const lista = $('ci-resultados')
       await tween(220, (u) => { lista.style.opacity = u })
-    },
-    // Toque en el Buen Pastor, el mapa va hasta allá, "Ir a este destino" → sala con Gon
-    4: async () => {
+      await esperar(550)
+      // Toque en el Buen Pastor, el mapa va hasta allá, "Ir a este destino" → sala con Gon
       await tocar($('ci-resultados').children[ELEGIDA])
       pintarBusqueda('', {})
       // El teclado baja mientras el mapa va hasta el Buen Pastor.
@@ -3443,8 +3486,8 @@
       await esperar(250)
       await entrarCartel(0)
     },
-    // Arrancar viaje → mapa con la ruta; los carteles vuelan a la UTN y esperan ahí, juntos
-    10: async () => {
+    // Arrancar viaje → mapa con la ruta; los carteles vuelan a la UTN y el grupo recorre hasta "¡Lo logramos!"
+    7: async () => {
       await tocar($('ci-arrancar'))
       const r = mapas.live.ruta
       const largo = r.getTotalLength()
@@ -3467,10 +3510,8 @@
       }, (u) => u)
       await dibujo
       r.style.strokeDasharray = ''
-    },
-    // El grupo llega al Buen Pastor: "¡Lo logramos!"
-    11: async () => {
-      const ruta = rutaEnEscenario()
+      await esperar(300)
+      // El grupo llega al Buen Pastor: "¡Lo logramos!"
       // Salen de la UTN de a uno (Gon primero) y llegan apretados contra el Buen Pastor.
       const DEMORA = 0.06
       const tramoDe = (i, lineal) => suave(avance(lineal, i * DEMORA, i * DEMORA + 1 - (GRUPO.length - 1) * DEMORA))
@@ -3489,8 +3530,8 @@
       }, (u) => u)
       pintarLlegada(1)
     },
-    // La ruta se convierte en la M, la M sale del celular y el grupo la recorre
-    12: async () => {
+    // Se cierra "¡Lo logramos!", la ruta se convierte en la M, la M sale del celular y el grupo la recorre
+    8: async () => {
       const ruta = rutaEnEscenario()
       // Ruta remuestreada con la misma cantidad de puntos que la cinta de la M.
       const desde = []
@@ -3640,11 +3681,11 @@
       arrancarVivo()
     },
   }
-  // 5 a 9: se une uno más por clic.
-  for (let n = 5; n <= 9; n++) {
+  // 2 a 6: se une uno más por clic (6 = Bautista).
+  for (let n = 2; n <= 6; n++) {
     PASOS[n] = async () => {
-      const i = n - 4
-      if (n === 5) { await bajarScroll(700); await esperar(150) }
+      const i = n - 1
+      if (n === 2) { await bajarScroll(700); await esperar(150) }
       const fila = filaPersona(GRUPO[i])
       $('ci-personas').appendChild(fila)
       const k = i + 1

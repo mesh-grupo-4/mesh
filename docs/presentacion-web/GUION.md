@@ -349,29 +349,27 @@ diseñar."
 
 ### 37 · Invitación — Gon
 Joaco termina las lecciones y le pasa el mouse a Gon. Tono emotivo, lento, mirando al público; dejar que la
-música acompañe. Tres frases, una por clic; cada una reemplaza a la anterior. Entra la música, despacio, y
-sube de a poco con cada clic.
+música acompañe. Se entra sin texto, solo con la ruta por la que van docentes, familias y amigos; después,
+tres frases, una por clic, y cada una reemplaza a la anterior. Entra la música, despacio, y sube de a poco con
+cada clic.
 
 **Empezar a hablar todavía en la 35**, antes de pasar: así la pregunta aparece justo cuando se dice.
 "Cada uno de ustedes nos acompañó, paso a paso, en estos cinco largos años de carrera. Por eso sé que les
 puedo decir…"
-▸ clic → entra la 36 con *¿Nos regalan un minuto más?* "…¿nos regalan un minuto más?" *(pausa)*
+▸ clic → entra la 36, sin texto (la ruta con docentes, familias y amigos)
+▸ clic → *¿Nos regalan un minuto más?* "…¿nos regalan un minuto más?" *(pausa)*
 "Queremos invitarlos a que nos acompañen en este último viaje."
 ▸ clic → *Hagamos un último viaje.*
 "Ustedes y nosotros…"
-▸ clic → *Todos juntos.* (entra la caravana con los seis) "…todos juntos, con Mesh."
+▸ clic → *Todos juntos.* (los seis se suman adelante de docentes, familias y amigos) "…todos juntos, con Mesh."
 ▸ clic
 
 ### 38 · El Viaje Final y la M de Mesh — Gon — ~2:30 (a ajustar) — **[36:45]**
 Un celular con la app en el centro. Cada clic hace una acción en la app. El viaje se llama *El Viaje Final*.
-Es la última pantalla. Ir con calma: cada clic, después de decir la frase.
-"Largamos nuestro último viaje…"
-▸ clic toca *Viaje YA*
-"…en auto…"
-▸ clic elige *Auto*
-"…con destino al Buen Pastor."
-▸ clic sube el teclado y se escribe "Buen Pastor" (las teclas se iluminan); aparecen las sugerencias
-▸ clic elige el Paseo del Buen Pastor (baja el teclado) e *Ir a este destino* → sala de espera con Gon
+Es la última pantalla. Ir con calma: cada clic, después de decir la frase. Son 8 clics.
+▸ clic (uno solo, que dura unos segundos) toca *Viaje YA*, elige *Auto*, sube el teclado y se escribe "Buen
+Pastor" (las teclas se iluminan), elige el Paseo del Buen Pastor e *Ir a este destino* → sala de espera con Gon.
+Mientras pasa: "Largamos nuestro último viaje… en auto… con destino al Buen Pastor."
 Ya en la sala, Gon llama a cada uno; el nombrado levanta la mano o da un paso al frente, y con el clic aparece
 en la app (suena y sale su cartel):
 "Manu, sumate." ▸ clic se une Manuel
@@ -380,14 +378,14 @@ en la app (suena y sale su cartel):
 "…gracias. Franco…" ▸ clic Franco
 "…y Bauti." ▸ clic Bauti
 "Estamos todos. Nos vamos."
-▸ clic *Arrancar viaje*: la ruta UTN → Buen Pastor y los seis en la UTN *(no decir nada: que se vea el viaje)*
-▸ clic el grupo llega al Buen Pastor: "¡Lo logramos! Llegamos a nuestra meta · 6 de 6 en destino"
-▸ clic los seis vuelven a la UTN, la ruta se convierte en la M y el grupo la recorre desde la salida, de a uno;
+▸ clic *Arrancar viaje*: la ruta UTN → Buen Pastor, los seis van a la UTN y salen de a uno hasta que el grupo
+llega: "¡Lo logramos! Llegamos a nuestra meta · 6 de 6 en destino" *(no decir nada: que se vea el viaje)*
+▸ clic se cierra el cartel, los seis vuelven a la UTN, la ruta se convierte en la M y el grupo la recorre desde la salida, de a uno;
 queda *MESH* con "Muchas gracias por su atención." **"Muchas gracias."**
 A partir de acá no se toca nada: a los 5 segundos se va el texto, Mesh sube y entran solos, de a uno, los seis
 integrantes con su nombre; después "Gracias a nuestros docentes" · "Gracias a nuestras familias" · "Gracias a
 nuestros amigos" y la firma. La caravana sigue recorriendo la M durante las preguntas.
-(La música de fondo sube con cada clic hasta el 100 % y sigue sonando: se baja a mano con el volumen de la notebook.)
+(La música de fondo sube con cada clic hasta el 100 % cuando se une Bauti y sigue sonando: se baja a mano con el volumen de la notebook.)
 Queda esta pantalla para las preguntas. Al terminar: `Ctrl+Alt+Q`, y la pantalla se funde a negro.
 
 ---

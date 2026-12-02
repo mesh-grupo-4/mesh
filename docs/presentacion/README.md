@@ -119,7 +119,7 @@ celular: ahí el clic es un toque en el teléfono, y el clic derecho es "atrás"
 .\espejar-celulares.ps1 -SinDiapositivas                  # solo el fondo (escenario.html), sin la presentación
 .\espejar-celulares.ps1 -SinEscenario -ConBordes          # solo las ventanas, movibles
 .\espejar-celulares.ps1 -Cerrar                           # lo mismo que Cerrar presentacion.cmd
-.\espejar-celulares.ps1 -Musica luz                       # el cierre suena con presentacion-web/cierre/luz.mp3
+.\espejar-celulares.ps1 -Musica finale                    # el cierre suena con presentacion-web/cierre/finale.mp3 (sin él, luz)
 ```
 
 La presentación se abre en Chrome (si no está, en Edge).

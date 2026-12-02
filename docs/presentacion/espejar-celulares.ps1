@@ -46,7 +46,7 @@
 .EXAMPLE
   .\espejar-celulares.ps1 -Cerrar         # cierra una presentación abierta (lo usa "Cerrar presentacion.cmd")
 .EXAMPLE
-  .\espejar-celulares.ps1 -Musica luz     # el cierre suena con cierre/luz.mp3 en vez de finale.mp3
+  .\espejar-celulares.ps1 -Musica finale  # el cierre suena con cierre/finale.mp3 en vez de luz.mp3
 #>
 param(
   [string]$Izquierda = '',            # nombres opcionales: sin ellos solo se ve el rol
@@ -63,7 +63,7 @@ param(
   [switch]$SinPreparar,
   [switch]$Cerrar,
   [switch]$Liviano,     # video más liviano: para redes cargadas, como el hotspot de un celular
-  [string]$Musica = '',  # tema del cierre: usa presentacion-web/cierre/<nombre>.mp3 (sin él, finale)
+  [string]$Musica = '',  # tema del cierre: usa presentacion-web/cierre/<nombre>.mp3 (sin él, luz)
   [string]$Paquete = 'com.frangiorda1.frontend',
   [int]$Pantalla = -1
 )
@@ -691,11 +691,14 @@ if ($Pantalla -ge 0) {
 }
 $b = $destino.Bounds
 Escribir-Paso ("Pantalla {0}x{1} en ({2},{3})" -f $b.Width, $b.Height, $b.X, $b.Y)
-# Con la pantalla duplicada (más monitores prendidos que escritorios), en notebooks cuya
-# salida HDMI va por otra placa de video la presentación se congela hasta un Alt+Tab.
-$monitores = @(Get-CimInstance -Namespace root\wmi -ClassName WmiMonitorBasicDisplayParams -ErrorAction SilentlyContinue |
-  Where-Object Active).Count
-if ($monitores -gt $pantallas.Count) {
+# Con la pantalla duplicada (más salidas de video activas que escritorios), en notebooks
+# cuya salida HDMI va por otra placa de video la presentación se congela hasta un Alt+Tab.
+# Las salidas se cuentan con QueryDisplayConfig: WMI da por activa la pantalla interna
+# aunque esté apagada con "Solo segunda pantalla".
+Add-Type -Name MeshSalidas -Namespace Mesh -MemberDefinition '[DllImport("user32.dll")] public static extern int GetDisplayConfigBufferSizes(uint flags, out uint paths, out uint modes);'
+$salidas = [uint32]0; $modosPantalla = [uint32]0
+[void][Mesh.MeshSalidas]::GetDisplayConfigBufferSizes(2, [ref]$salidas, [ref]$modosPantalla)   # QDC_ONLY_ACTIVE_PATHS
+if ($salidas -gt $pantallas.Count) {
   Write-Host '  Ojo: la pantalla está duplicada y los videos se pueden trabar.' -ForegroundColor Yellow
   Write-Host '  Win+P > Solo segunda pantalla, cerrá con "Cerrar presentacion.cmd" y volvé a lanzarla.' -ForegroundColor Yellow
 }
@@ -1112,7 +1115,7 @@ try {
       if ($Musica) {
         $mp3 = Join-Path $PSScriptRoot "..\presentacion-web\cierre\$Musica.mp3"
         if (Test-Path $mp3) { $q.musica = $Musica }
-        else { Write-Host "  No encontré cierre/$Musica.mp3: el cierre suena con finale." -ForegroundColor Yellow }
+        else { Write-Host "  No encontré cierre/$Musica.mp3: el cierre suena con luz." -ForegroundColor Yellow }
       }
       Escribir-Estado-Escenario
       $query = ($q.GetEnumerator() | ForEach-Object {
