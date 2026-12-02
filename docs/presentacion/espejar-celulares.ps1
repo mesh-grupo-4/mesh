@@ -7,7 +7,7 @@
   2. Detecta los celulares conectados por USB (o los pasa a WiFi con -Wifi).
   3. Prepara los teléfonos: No molestar, Mesh abierta, pantalla despierta.
   4. Abre la presentación de la defensa (docs/presentacion-web/index.html) en
-     pantalla completa (Edge en modo kiosco). Con -SinDiapositivas abre en su
+     pantalla completa (Chrome en modo kiosco; si no está, Edge). Con -SinDiapositivas abre en su
      lugar el fondo solo (escenario.html).
   5. Abre una ventana de scrcpy por celular, alineada con los nombres del fondo.
      Con la presentación, los celulares se ven solo en las pantallas de demo:
@@ -45,6 +45,8 @@
   .\espejar-celulares.ps1 -SinDiapositivas   # solo el fondo con los celulares, sin la presentación
 .EXAMPLE
   .\espejar-celulares.ps1 -Cerrar         # cierra una presentación abierta (lo usa "Cerrar presentacion.cmd")
+.EXAMPLE
+  .\espejar-celulares.ps1 -Musica luz     # el cierre suena con cierre/luz.mp3 en vez de finale.mp3
 #>
 param(
   [string]$Izquierda = '',            # nombres opcionales: sin ellos solo se ve el rol
@@ -61,6 +63,7 @@ param(
   [switch]$SinPreparar,
   [switch]$Cerrar,
   [switch]$Liviano,     # video más liviano: para redes cargadas, como el hotspot de un celular
+  [string]$Musica = '',  # tema del cierre: usa presentacion-web/cierre/<nombre>.mp3 (sin él, finale)
   [string]$Paquete = 'com.frangiorda1.frontend',
   [int]$Pantalla = -1
 )
@@ -244,21 +247,26 @@ function Titulo-Navegador([string]$dir) {
   return ''
 }
 
+# Chrome primero; Edge queda de respaldo (viene con Windows).
 function Buscar-Navegador {
   @(
-    "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe",
-    "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe",
     "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
-    "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe"
+    "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe",
+    "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe",
+    "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe"
   ) | Where-Object { Test-Path $_ } | Select-Object -First 1
 }
 
 # Pantalla completa sin barras, con un perfil propio para poder cerrarlo después.
+# Sin los --disable-*-backgrounding, el navegador pasaba la página a prioridad mínima (modo
+# eficiencia) cuando otra ventana tenía el foco o los espejos la tapaban.
 function Abrir-Kiosco([string]$navegador, [string]$url, [string]$dir) {
   $argsNav = @(
     "--kiosk", "`"$url`"", "--edge-kiosk-type=fullscreen",
     "--user-data-dir=`"$dir`"", "--no-first-run", "--no-default-browser-check",
-    "--lang=es-AR", "--disable-features=Translate,msEdgeTranslate",
+    "--lang=es-AR", "--disable-features=Translate,msEdgeTranslate,CalculateNativeWinOcclusion",
+    "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows",
+    "--disable-background-timer-throttling",
     "--window-position=$($b.X + 40),$($b.Y + 40)"
   )
   Start-Process -FilePath $navegador -ArgumentList $argsNav | Out-Null
@@ -683,6 +691,14 @@ if ($Pantalla -ge 0) {
 }
 $b = $destino.Bounds
 Escribir-Paso ("Pantalla {0}x{1} en ({2},{3})" -f $b.Width, $b.Height, $b.X, $b.Y)
+# Con la pantalla duplicada (más monitores prendidos que escritorios), en notebooks cuya
+# salida HDMI va por otra placa de video la presentación se congela hasta un Alt+Tab.
+$monitores = @(Get-CimInstance -Namespace root\wmi -ClassName WmiMonitorBasicDisplayParams -ErrorAction SilentlyContinue |
+  Where-Object Active).Count
+if ($monitores -gt $pantallas.Count) {
+  Write-Host '  Ojo: la pantalla está duplicada y los videos se pueden trabar.' -ForegroundColor Yellow
+  Write-Host '  Win+P > Solo segunda pantalla, cerrá con "Cerrar presentacion.cmd" y volvé a lanzarla.' -ForegroundColor Yellow
+}
 
 # --- Espejos -----------------------------------------------------------------
 $espejos = @()
@@ -1092,6 +1108,11 @@ try {
         der = $etiquetas[1].Nombre; rolDer = $etiquetas[1].Rol
         arriba = $FRACCION_ARRIBA; alto = $FRACCION_ALTO; celulares = $celulares.Count
         estado = ([uri]$archivoEstado).AbsoluteUri
+      }
+      if ($Musica) {
+        $mp3 = Join-Path $PSScriptRoot "..\presentacion-web\cierre\$Musica.mp3"
+        if (Test-Path $mp3) { $q.musica = $Musica }
+        else { Write-Host "  No encontré cierre/$Musica.mp3: el cierre suena con finale." -ForegroundColor Yellow }
       }
       Escribir-Estado-Escenario
       $query = ($q.GetEnumerator() | ForEach-Object {

@@ -119,7 +119,10 @@ celular: ahí el clic es un toque en el teléfono, y el clic derecho es "atrás"
 .\espejar-celulares.ps1 -SinDiapositivas                  # solo el fondo (escenario.html), sin la presentación
 .\espejar-celulares.ps1 -SinEscenario -ConBordes          # solo las ventanas, movibles
 .\espejar-celulares.ps1 -Cerrar                           # lo mismo que Cerrar presentacion.cmd
+.\espejar-celulares.ps1 -Musica luz                       # el cierre suena con presentacion-web/cierre/luz.mp3
 ```
+
+La presentación se abre en Chrome (si no está, en Edge).
 
 ## 3. Sin cables (WiFi)
 
@@ -232,6 +235,7 @@ Acepta `?lento=3.5&espera=1.5`.
 - [ ] Ubicación activada y permiso de ubicación de Mesh en *Permitir siempre*.
 - [ ] Datos móviles como respaldo del WiFi de la facultad.
 - [ ] Notebook: notificaciones de Windows silenciadas (*No molestar*), cargador enchufado, escala de pantalla sin tocar entre el ensayo y la presentación.
+- [ ] **Proyector o TV por HDMI en *Solo segunda pantalla*** (`Win+P`), **antes** de abrir la presentación. Duplicada, la presentación se congela hasta un Alt+Tab: en notebooks con dos placas de video, la salida HDMI va por otra placa que la pantalla interna. El script avisa si la encuentra duplicada.
 
 **Durante**
 - Manejar los celulares en la mano: el script activa *mostrar toques*, así el público ve dónde se toca.
@@ -245,6 +249,7 @@ Acepta `?lento=3.5&espera=1.5`.
 | "No hay celulares listos" | Cable de datos (no de solo carga), celular desbloqueado, aceptar el aviso de depuración |
 | Aparece como *sin autorizar* | El script reinicia adb para que vuelva el aviso y espera un minuto. Si igual no aparece: desenchufar, volver a enchufar y correrlo de nuevo; último recurso, Opciones de desarrollador › *Revocar autorizaciones* |
 | Ventana negra | Desbloquear el celular; algunas apps bancarias bloquean la captura, Mesh no |
+| La presentación se congela y vuelve con Alt+Tab | Pantalla duplicada por HDMI: `Win+P` › *Solo segunda pantalla*, `Cerrar presentacion.cmd` y volver a abrir |
 | Se ve entrecortado por WiFi | Usar la red propia de la notebook (zona con cobertura móvil) o volver al cable |
 | "No pude prender la zona" | La notebook no tiene conexión: conectarla a una red. Si sigue, usar *Presentar por cable* |
 | Un celular "sigue por cable" | No llegó a la zona: dejarlo enchufado, o conectarlo a mano a la zona (la red que figura en el mensaje) y volver a abrir |
