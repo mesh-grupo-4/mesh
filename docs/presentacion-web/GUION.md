@@ -119,8 +119,9 @@ el 13 fue un sprint entero de testing."
 
 ### 13 · Velocity — 0:50
 "Y aprendimos nuestro ritmo. Arrancamos con 11 puntos en el primer sprint y llegamos a 75 en el 11, el
-sprint en que entraron las dos épicas nuevas. En total, 294 puntos, con un promedio de 24,5 por sprint.
-Los huecos no son falta de trabajo: son parciales, receso, mesas y la jornada de muestra."
+sprint en que entraron las dos épicas nuevas. En total, 294 puntos: 32,7 de promedio en los 9 sprints de desarrollo.
+En el 3 arrancamos los viajes y el mapa en vivo, pero esas historias se cerraron recién en el 6. Los otros
+huecos son receso, mesas, la jornada de muestra y el testing."
 ▸ clic
 
 ### 14 · Mesh, por dentro — 0:10 · **[8:45]**

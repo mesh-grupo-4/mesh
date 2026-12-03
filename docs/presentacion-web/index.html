@@ -1374,11 +1374,12 @@
       <h2 class="cinetico una-linea">De <span class="contador" data-hasta="11">11</span> a <span class="acento contador" data-hasta="75">75</span> puntos por sprint.</h2>
       <svg class="velocity ancha" preserveAspectRatio="xMinYMax meet" viewBox="0 0 1000 420" aria-label="Velocity por sprint">
           <line class="base" x1="20" y1="340" x2="990" y2="340"/>
-          <line class="promedio" x1="20" y1="242" x2="990" y2="242"/>
-          <text class="t-promedio" x="20" y="232">Promedio 24,5</text>
+          <!-- Promedio de los 9 sprints de desarrollo (S1-S3, S6-S9, S11, S12): 294 / 9 = 32,7. 4 px por punto desde y = 340. -->
+          <line class="promedio" x1="20" y1="209" x2="990" y2="209"/>
+          <text class="t-promedio" x="20" y="199">Promedio 32,7 · sprints de desarrollo</text>
           <rect class="barra" style="--i: 0" x="30"  y="296" width="50" height="44"  rx="5"/><text class="valor" x="55"  y="286">11</text>
           <rect class="barra" style="--i: 1" x="104" y="268" width="50" height="72"  rx="5"/><text class="valor" x="129" y="258">18</text>
-          <rect class="vacia" x="178" y="300" width="50" height="40" rx="5"/><text class="motivo" x="203" y="290">Parciales</text>
+          <rect class="vacia" x="178" y="300" width="50" height="40" rx="5"/><text class="motivo" x="203" y="290">Arrastre</text>
           <rect class="vacia" x="252" y="300" width="50" height="40" rx="5"/><text class="motivo" x="277" y="290">Receso</text>
           <rect class="vacia" x="326" y="300" width="50" height="40" rx="5"/><text class="motivo" x="351" y="290">Mesas</text>
           <rect class="barra" style="--i: 2" x="400" y="224" width="50" height="116" rx="5"/><text class="valor" x="425" y="214">29</text>
